@@ -1,0 +1,20 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+
+import adapter from '../styles/orchestra-material.css?raw'
+
+<Meta title="Adapters/Angular Material" />
+
+# Angular Material adapter
+
+`src/styles/orchestra-material.css` sets the Angular Material system roles (`--mat-sys-*`) and component tokens (`--mat-<component>-*`) from Orchestra semantic tokens. Every value is a `var()` of an Orchestra token, so Material follows the active theme. The Material theme mixin in `styles.scss` only provides structure, density and the type scale.
+
+The `--mat-<component>-*` values are a component-level token layer for Material, built as described in [component-layer.md](../../../themes/guidance/component-layer.md). Each one aliases a single semantic token. A consumer project that uses Material would keep this layer in its own styles, and would create a component token only where a setting has a range of semantic tokens to choose from.
+
+## How to adapt tokens to Angular Material
+
+1. Import the light and dark theme CSS once, in the global stylesheet.
+2. Set the Material system roles and component tokens from the semantic tokens, as this file does.
+3. Keep the Material theme mixin for structure, density and typography only.
+4. Check contrast in both themes.
+
+<Source code={adapter} language="css" />

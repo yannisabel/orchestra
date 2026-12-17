@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orchestra Design System</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 40rem;
+        padding: 3rem 1.5rem;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 1rem;
+      }
+      a {
+        display: block;
+        padding: 1rem 1.25rem;
+        border: 1px solid currentColor;
+        border-radius: 0.5rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus-visible {
+        text-decoration: underline;
+      }
+      span {
+        display: block;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Orchestra Design System</h1>
+      <p>
+        Orchestra is a Design System driven by design tokens. It is stack
+        agnostic and ready for AI-assisted development.
+      </p>
+      <h2>Official documentation</h2>
+      <ul>
+        <li>
+          <a href="docs/">
+            Orchestra documentation
+            <span>
+              Design tokens, guidance, tools and infrastructure. Start here.
+            </span>
+          </a>
+        </li>
+      </ul>
+      <h2>Adapters</h2>
+      <p>
+        <strong>Reference Storybooks</strong> (private, not published) that
+        apply the tokens to the same components.
+      </p>
+      <ul>
+        <li>
+          <a href="next-shadcn/">
+            Next.js and shadcn/ui
+            <span
+              >Tailwind adapter with Button, input, select, checkbox, alert and
+              card.</span
+            >
+          </a>
+        </li>
+        <li>
+          <a href="angular-material/">
+            Angular and Angular Material
+            <span
+              >Material adapter with Button, input, select, checkbox, alert and
+              card.</span
+            >
+          </a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

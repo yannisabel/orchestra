@@ -1,30 +1,493 @@
 {
   "color": {
+    "global": {
+      "primary": {
+        "$description": "The primary accent of the app (container) and the text on it (content). Used by the Material primary role, so it is a global variant, not an action token.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.purple.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.white}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$description": "The secondary accent of the app (container) and the text on it (content). Used by the Material secondary-container role, so it is a global variant, not an action token.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.200}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.950}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      },
+      "page": {
+        "$description": "The base surface of a page or app and the text and borders that sit directly on it.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.white}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.900}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "muted": {
+            "$type": "color",
+            "$value": "{color.grey.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.500}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      },
+      "raised": {
+        "$description": "A surface that sits above the page, such as a popup, menu or card, and the text and borders on it.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.900}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "muted": {
+            "$type": "color",
+            "$value": "{color.grey.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.500}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      }
+    },
+    "surface": {
+      "code": {
+        "$description": "Code and preformatted text: inline code, code blocks and terminal output, with the text and border on them.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.900}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "comment": {
+            "$type": "color",
+            "$value": "{color.grey.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "keyword": {
+            "$type": "color",
+            "$value": "{color.purple.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "string": {
+            "$type": "color",
+            "$value": "{color.green.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "number": {
+            "$type": "color",
+            "$value": "{color.yellow.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "function": {
+            "$type": "color",
+            "$value": "{color.blue.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "attribute": {
+            "$type": "color",
+            "$value": "{color.red.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.500}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      }
+    },
+    "feedback": {
+      "error": {
+        "$description": "Something went wrong or a value is invalid. Pair with an icon or message: do not rely on color alone.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.red.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.red.700}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.red.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      },
+      "success": {
+        "$description": "An action completed or a value is confirmed. Pair with an icon or message: do not rely on color alone.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.green.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.green.700}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.green.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      },
+      "warning": {
+        "$description": "Something needs attention but is not an error. Pair with an icon or message: do not rely on color alone.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.yellow.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.yellow.700}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.yellow.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      },
+      "info": {
+        "$description": "Neutral information that is not an action result or a problem. Pair with an icon or message: do not rely on color alone.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.blue.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.blue.700}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.blue.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      }
+    },
+    "edition": {
+      "field": {
+        "$description": "Editable fields such as inputs, text areas and select triggers: the field fill (container), its text (content, with muted for placeholders and hints) and its edge (border). Use the border for the 3:1 boundary of the field.",
+        "container": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.50}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.grey.100}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{color.grey.200}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{color.grey.200}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "readonly": {
+            "$type": "color",
+            "$value": "{color.grey.100}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "content": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.900}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.grey.900}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{color.grey.950}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{color.grey.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "readonly": {
+            "$type": "color",
+            "$value": "{color.grey.700}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "muted": {
+            "$description": "Placeholder and hint text. Readable on the default, hover, active and readonly fills.",
+            "$type": "color",
+            "$value": "{color.grey.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.grey.500}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.grey.600}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{color.grey.700}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{color.grey.300}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          },
+          "readonly": {
+            "$type": "color",
+            "$value": "{color.grey.500}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      }
+    },
     "action": {
-      "inner-ring": {
-        "$extensions": {
-          "com.figma.scopes": ["ALL_SCOPES"],
-          "com.figma.hiddenFromPublishing": false
-        },
-        "$type": "color",
-        "$value": "{color.grey.50}"
-      },
-      "outer-ring": {
-        "$extensions": {
-          "com.figma.scopes": ["ALL_SCOPES"],
-          "com.figma.hiddenFromPublishing": false
-        },
-        "$type": "color",
-        "$value": "{color.blue.400}"
-      },
-      "default": {
-        "$extensions": {
-          "com.figma.scopes": ["ALL_SCOPES"],
-          "com.figma.hiddenFromPublishing": false
-        },
-        "$type": "color",
-        "$value": "{color.grey.transparent}"
-      },
       "tertiary": {
         "content": {
           "default": {
@@ -33,7 +496,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.200}"
+            "$value": "{color.grey.900}"
           },
           "hover": {
             "$extensions": {
@@ -41,7 +504,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.200}"
+            "$value": "{color.grey.900}"
           },
           "disabled": {
             "$extensions": {
@@ -49,7 +512,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.400}"
+            "$value": "{color.grey.500}"
           },
           "active": {
             "$extensions": {
@@ -57,15 +520,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.200}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.grey.200}"
+            "$value": "{color.grey.950}"
           },
           "readonly": {
             "$extensions": {
@@ -73,7 +528,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.400}"
+            "$value": "{color.grey.600}"
           }
         },
         "container": {
@@ -83,7 +538,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.transparent}"
+            "$value": "{color.transparent}"
           },
           "hover": {
             "$extensions": {
@@ -91,7 +546,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.800}"
+            "$value": "{color.grey.100}"
           },
           "active": {
             "$extensions": {
@@ -99,15 +554,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.900}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.grey.800}"
+            "$value": "{color.grey.200}"
           },
           "disabled": {
             "$extensions": {
@@ -115,7 +562,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.transparent}"
+            "$value": "{color.transparent}"
           },
           "readonly": {
             "$extensions": {
@@ -123,7 +570,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.transparent}"
+            "$value": "{color.transparent}"
           }
         }
       },
@@ -135,7 +582,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.blue.200}"
+            "$value": "{color.blue.700}"
           },
           "hover": {
             "$extensions": {
@@ -143,7 +590,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.blue.300}"
+            "$value": "{color.blue.800}"
           },
           "active": {
             "$extensions": {
@@ -151,15 +598,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.blue.600}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.blue.300}"
+            "$value": "{color.blue.900}"
           }
         }
       },
@@ -195,7 +634,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.purple.400}"
+            "$value": "{color.purple.300}"
           },
           "readonly": {
             "$extensions": {
@@ -204,14 +643,6 @@
             },
             "$type": "color",
             "$value": "{color.purple.400}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.purple.700}"
           }
         },
         "content": {
@@ -221,7 +652,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.0}"
+            "$value": "{color.white}"
           },
           "hover": {
             "$extensions": {
@@ -229,7 +660,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.0}"
+            "$value": "{color.white}"
           },
           "active": {
             "$extensions": {
@@ -237,15 +668,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.0}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.grey.0}"
+            "$value": "{color.white}"
           },
           "disabled": {
             "$extensions": {
@@ -253,7 +676,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.300}"
+            "$value": "{color.purple.50}"
           },
           "readonly": {
             "$extensions": {
@@ -261,7 +684,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.200}"
+            "$value": "{color.grey.950}"
           }
         }
       },
@@ -297,7 +720,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.400}"
+            "$value": "{color.white}"
           },
           "readonly": {
             "$extensions": {
@@ -306,14 +729,6 @@
             },
             "$type": "color",
             "$value": "{color.grey.700}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.grey.300}"
           }
         },
         "content": {
@@ -339,15 +754,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.1000}"
-          },
-          "focus": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "color",
-            "$value": "{color.grey.950}"
+            "$value": "{color.black}"
           },
           "disabled": {
             "$extensions": {
@@ -355,7 +762,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.900}"
+            "$value": "{color.grey.500}"
           },
           "readonly": {
             "$extensions": {
@@ -363,7 +770,7 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "color",
-            "$value": "{color.grey.900}"
+            "$value": "{color.white}"
           }
         }
       },
@@ -376,7 +783,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.transparent}"
+              "$value": "{color.grey.50}"
             },
             "hover": {
               "$extensions": {
@@ -393,14 +800,6 @@
               },
               "$type": "color",
               "$value": "{color.purple.300}"
-            },
-            "focus": {
-              "$extensions": {
-                "com.figma.scopes": ["ALL_SCOPES"],
-                "com.figma.hiddenFromPublishing": false
-              },
-              "$type": "color",
-              "$value": "{color.purple.200}"
             },
             "disabled": {
               "$extensions": {
@@ -436,21 +835,13 @@
               "$type": "color",
               "$value": "{color.grey.700}"
             },
-            "focus": {
-              "$extensions": {
-                "com.figma.scopes": ["ALL_SCOPES"],
-                "com.figma.hiddenFromPublishing": false
-              },
-              "$type": "color",
-              "$value": "{color.grey.900}"
-            },
             "highlight": {
               "$extensions": {
                 "com.figma.scopes": ["ALL_SCOPES"],
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.900}"
+              "$value": "{color.white}"
             },
             "active": {
               "$extensions": {
@@ -484,7 +875,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.700}"
+              "$value": "{color.grey.500}"
             },
             "highlight": {
               "$extensions": {
@@ -495,14 +886,6 @@
               "$value": "{color.grey.900}"
             },
             "active": {
-              "$extensions": {
-                "com.figma.scopes": ["ALL_SCOPES"],
-                "com.figma.hiddenFromPublishing": false
-              },
-              "$type": "color",
-              "$value": "{color.grey.900}"
-            },
-            "focus": {
               "$extensions": {
                 "com.figma.scopes": ["ALL_SCOPES"],
                 "com.figma.hiddenFromPublishing": false
@@ -546,14 +929,6 @@
               "$type": "color",
               "$value": "{color.purple.800}"
             },
-            "focus": {
-              "$extensions": {
-                "com.figma.scopes": ["ALL_SCOPES"],
-                "com.figma.hiddenFromPublishing": false
-              },
-              "$type": "color",
-              "$value": "{color.purple.700}"
-            },
             "disabled": {
               "$extensions": {
                 "com.figma.scopes": ["ALL_SCOPES"],
@@ -578,7 +953,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.100}"
+              "$value": "{color.grey.950}"
             },
             "disabled": {
               "$extensions": {
@@ -586,15 +961,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.400}"
-            },
-            "focus": {
-              "$extensions": {
-                "com.figma.scopes": ["ALL_SCOPES"],
-                "com.figma.hiddenFromPublishing": false
-              },
-              "$type": "color",
-              "$value": "{color.grey.100}"
+              "$value": "{color.white}"
             },
             "hover": {
               "$extensions": {
@@ -628,15 +995,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.500}"
-            },
-            "focus": {
-              "$extensions": {
-                "com.figma.scopes": ["ALL_SCOPES"],
-                "com.figma.hiddenFromPublishing": false
-              },
-              "$type": "color",
-              "$value": "{color.grey.200}"
+              "$value": "{color.grey.300}"
             },
             "highlight": {
               "$extensions": {
@@ -644,7 +1003,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.purple.400}"
+              "$value": "{color.purple.500}"
             },
             "active": {
               "$extensions": {
@@ -652,7 +1011,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.200}"
+              "$value": "{color.grey.600}"
             },
             "hover": {
               "$extensions": {
@@ -660,7 +1019,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.200}"
+              "$value": "{color.grey.600}"
             },
             "default": {
               "$extensions": {
@@ -668,7 +1027,7 @@
                 "com.figma.hiddenFromPublishing": false
               },
               "$type": "color",
-              "$value": "{color.grey.200}"
+              "$value": "{color.grey.500}"
             }
           }
         }
@@ -715,14 +1074,6 @@
         "$type": "color",
         "$value": "{color.purple.800}"
       },
-      "focus": {
-        "$extensions": {
-          "com.figma.scopes": ["ALL_SCOPES"],
-          "com.figma.hiddenFromPublishing": false
-        },
-        "$type": "color",
-        "$value": "{color.purple.700}"
-      },
       "readonly": {
         "$extensions": {
           "com.figma.scopes": ["ALL_SCOPES"],
@@ -733,7 +1084,125 @@
       }
     }
   },
+  "popover": {
+    "depth-1": {
+      "$description": "Resting cards and raised surfaces with the lowest lift.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow-light.1}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.none}",
+          "blur": "{scale.none}",
+          "spread": "{scale.x0-125}"
+        },
+        {
+          "color": "{color.shadow-light.2}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.x0-125}",
+          "blur": "{scale.x0-25}",
+          "spread": "{scale.none}"
+        }
+      ],
+      "$extensions": {
+        "com.figma.scopes": ["ALL_SCOPES"],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "depth-2": {
+      "$description": "Raised cards and the hover state of cards.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow-light.1}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.none}",
+          "blur": "{scale.none}",
+          "spread": "{scale.x0-125}"
+        },
+        {
+          "color": "{color.shadow-light.3}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.x0-25}",
+          "blur": "{scale.x0-5}",
+          "spread": "{scale.none}"
+        },
+        {
+          "color": "{color.shadow-light.2}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.x0-375}",
+          "blur": "{scale.x1-5}",
+          "spread": "{scale.none}"
+        }
+      ],
+      "$extensions": {
+        "com.figma.scopes": ["ALL_SCOPES"],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "depth-3": {
+      "$description": "Menus, popups, select lists and sticky panels: the highest lift.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow-light.3}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.none}",
+          "blur": "{scale.none}",
+          "spread": "{scale.x0-125}"
+        },
+        {
+          "color": "{color.shadow-light.3}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.x0-375}",
+          "blur": "{scale.x1-5}",
+          "spread": "{scale.none}"
+        },
+        {
+          "color": "{color.shadow-light.4}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.x0-875}",
+          "blur": "{scale.x3-5}",
+          "spread": "{scale.none}"
+        },
+        {
+          "color": "{color.shadow-light.5}",
+          "offsetX": "{scale.none}",
+          "offsetY": "{scale.x4}",
+          "blur": "{scale.x7-5}",
+          "spread": "{scale.none}"
+        }
+      ],
+      "$extensions": {
+        "com.figma.scopes": ["ALL_SCOPES"],
+        "com.figma.hiddenFromPublishing": false
+      }
+    }
+  },
   "spacing": {
+    "edition": {
+      "field": {
+        "container": {
+          "inline": {
+            "$type": "dimension",
+            "$value": "{scale.x1-5}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      }
+    },
+    "surface": {
+      "code": {
+        "container": {
+          "$description": "Padding inside code surfaces: code blocks and terminal output.",
+          "$type": "dimension",
+          "$value": "{scale.x1}"
+        }
+      }
+    },
     "action": {
       "primary": {
         "container": {
@@ -864,6 +1333,37 @@
     }
   },
   "radius": {
+    "edition": {
+      "field": {
+        "container": {
+          "$type": "dimension",
+          "$value": "{scale.x0-375}",
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          }
+        }
+      }
+    },
+    "selection": {
+      "container": {
+        "$type": "dimension",
+        "$value": "{scale.x0-1875}",
+        "$extensions": {
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.hiddenFromPublishing": false
+        }
+      }
+    },
+    "surface": {
+      "code": {
+        "container": {
+          "$description": "Corner radius of code surfaces: inline code, code blocks and terminal output.",
+          "$type": "dimension",
+          "$value": "{scale.x0-5}"
+        }
+      }
+    },
     "action": {
       "primary": {
         "container": {
@@ -898,6 +1398,49 @@
     }
   },
   "size": {
+    "edition": {
+      "field": {
+        "border-width": {
+          "default": {
+            "$type": "dimension",
+            "$value": "{scale.x0-125}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        },
+        "container": {
+          "medium": {
+            "$type": "dimension",
+            "$value": "{scale.x4}",
+            "$extensions": {
+              "com.figma.scopes": ["ALL_SCOPES"],
+              "com.figma.hiddenFromPublishing": false
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "container": {
+        "$type": "dimension",
+        "$value": "{scale.x2}",
+        "$extensions": {
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.hiddenFromPublishing": false
+        }
+      }
+    },
+    "surface": {
+      "code": {
+        "border-width": {
+          "$description": "Border width of code surfaces: inline code, code blocks and terminal output.",
+          "$type": "dimension",
+          "$value": "{scale.x0-125}"
+        }
+      }
+    },
     "action": {
       "primary": {
         "border-width": {
@@ -926,14 +1469,6 @@
             "$value": "{scale.x0-25}"
           },
           "active": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "dimension",
-            "$value": "{scale.x0-25}"
-          },
-          "focus": {
             "$extensions": {
               "com.figma.scopes": ["ALL_SCOPES"],
               "com.figma.hiddenFromPublishing": false
@@ -983,17 +1518,9 @@
               "com.figma.hiddenFromPublishing": false
             },
             "$type": "dimension",
-            "$value": "{scale.x1}"
-          },
-          "active": {
-            "$extensions": {
-              "com.figma.scopes": ["ALL_SCOPES"],
-              "com.figma.hiddenFromPublishing": false
-            },
-            "$type": "dimension",
             "$value": "{scale.x0-25}"
           },
-          "focus": {
+          "active": {
             "$extensions": {
               "com.figma.scopes": ["ALL_SCOPES"],
               "com.figma.hiddenFromPublishing": false
@@ -1063,6 +1590,296 @@
             "$type": "dimension",
             "$value": "{scale.x2}"
           }
+        }
+      }
+    }
+  },
+  "font": {
+    "text": {
+      "font-family": {
+        "sans": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontFamily",
+          "$value": "{font.family.sans}"
+        }
+      },
+      "font-size": {
+        "caption": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x1-5}"
+        },
+        "paragraph": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x2}"
+        },
+        "title-1": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x6}"
+        },
+        "title-2": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x5}"
+        },
+        "title-3": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x4}"
+        },
+        "title-4": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x3-5}"
+        },
+        "title-5": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x3}"
+        },
+        "title-6": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x2-5}"
+        }
+      },
+      "line-height": {
+        "caption": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x2}"
+        },
+        "paragraph": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x2-5}"
+        },
+        "title-1": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x6-5}"
+        },
+        "title-2": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x5-5}"
+        },
+        "title-3": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x4-5}"
+        },
+        "title-4": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x4}"
+        },
+        "title-5": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x3-5}"
+        },
+        "title-6": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{scale.x3}"
+        }
+      },
+      "font-weight": {
+        "caption": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.400}"
+        },
+        "paragraph": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.400}"
+        },
+        "title-1": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.700}"
+        },
+        "title-2": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.700}"
+        },
+        "title-3": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.700}"
+        },
+        "title-4": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.600}"
+        },
+        "title-5": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.600}"
+        },
+        "title-6": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontWeight",
+          "$value": "{font.weight.600}"
+        }
+      },
+      "letter-spacing": {
+        "caption": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.wide}"
+        },
+        "paragraph": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.normal}"
+        },
+        "title-1": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.tight}"
+        },
+        "title-2": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.tight}"
+        },
+        "title-3": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.tight}"
+        },
+        "title-4": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.normal}"
+        },
+        "title-5": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.normal}"
+        },
+        "title-6": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.normal}"
+        }
+      }
+    },
+    "code": {
+      "font-family": {
+        "mono": {
+          "$extensions": {
+            "com.figma.scopes": ["ALL_SCOPES"],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "fontFamily",
+          "$value": "{font.family.mono}"
         }
       }
     }

@@ -1,0 +1,13 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import skill from '../../../../.github/skills/token-adapter/SKILL.md?raw'
+
+export const guide = resolveDocLinks(
+  skill.slice(skill.indexOf('---', 3) + 3).trimStart(), // Drops the YAML frontmatter.
+  '.github/skills/token-adapter/SKILL.md',
+)
+
+<Meta title="Adapters/Writing an adapter" />
+
+<Markdown>{guide}</Markdown>

@@ -1,0 +1,22 @@
+{
+  "name": "@orchestra-design-system/storybook-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official Orchestra Design System documentation: design tokens, adapters, tools and infrastructure",
+  "scripts": {
+    "storybook": "storybook dev -p 6007",
+    "build": "storybook build -o storybook-static",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@orchestra-design-system/themes": "*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/html-vite": "^11.0.7",
+    "mermaid": "^13.0.0",
+    "storybook": "^11.0.7",
+    "vite": "^8.4.4"
+  }
+}

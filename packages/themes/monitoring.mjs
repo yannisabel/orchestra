@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const PREFIX = 'orchestra'
 const PAGE_TITLE = 'Orchestra design tokens monitoring'
+const CATALOG_PATH = resolve(__dirname, 'dist/catalog.json')
 const TEMPLATE_PATH = resolve(
   __dirname,
   'monitoring/template/design-tokens-monitoring.template.html',
@@ -24,16 +25,22 @@ const TEMPLATE_PATH = resolve(
 
 /**
  * A naming level: its columns, source token files, whether it is exported to CSS, and how to build its name.
- * @typedef {{ title: string, columns: NamingColumn[], sources: string[], inCss: boolean, toName: (parts: string[]) => string }} NamingLevel
+ * @typedef {{ title: string, columns: NamingColumn[], sources: string[], inCss: boolean, requiresOneOf?: string[], toName: (parts: string[]) => string }} NamingLevel
  */
 
 /**
  * A classified token row. Theme values are undefined when the token is not in that theme.
+ * `group` and `groupStatus` come from the guidance of the catalog, and `findings` lists contrast
+ * ratings that are not approved.
  * @typedef {{
  *   name: string,
  *   cells: Record<string, string[]>,
  *   notApplicable: Array<{ word: string, root: boolean }>,
  *   usedBy: string[],
+ *   group: string | undefined,
+ *   groupStatus: string | undefined,
+ *   findings: string[],
+ *   similar: string[],
  *   sameLayer: string[],
  *   light: string | undefined,
  *   dark: string | undefined,
@@ -47,11 +54,19 @@ const TEMPLATE_PATH = resolve(
  * @typedef {{ level: NamingLevel, rows: Row[] }} Section
  */
 
-const SEMANTIC_COMPONENT_COLUMNS = [
+const SEMANTIC_WORD_COLUMNS = [
   {
-    key: 'domain',
-    label: 'Domain',
-    words: ['global', 'neutral', 'action', 'selection', 'edition'],
+    key: 'pattern',
+    label: 'Pattern',
+    words: [
+      'global',
+      'surface',
+      'neutral',
+      'action',
+      'selection',
+      'edition',
+      'feedback',
+    ],
   },
   {
     key: 'variant',
@@ -64,19 +79,24 @@ const SEMANTIC_COMPONENT_COLUMNS = [
       'inline',
       'common',
       'toggle',
+      'page',
+      'raised',
+      'depth-1',
+      'depth-2',
+      'depth-3',
+      'code',
+      'text',
+      'field',
+      'error',
+      'success',
+      'warning',
+      'info',
     ],
   },
   {
     key: 'target',
     label: 'Target',
-    words: [
-      'container',
-      'content',
-      'border',
-      'size',
-      'inner-ring',
-      'outer-ring',
-    ],
+    words: ['container', 'surface', 'content', 'border', 'size'],
   },
   {
     key: 'property',
@@ -93,6 +113,11 @@ const SEMANTIC_COMPONENT_COLUMNS = [
       'width',
       'height',
       'color',
+      'font-size',
+      'line-height',
+      'font-family',
+      'font-weight',
+      'letter-spacing',
     ],
   },
   {
@@ -102,15 +127,31 @@ const SEMANTIC_COMPONENT_COLUMNS = [
       'default',
       'hover',
       'active',
-      'focus',
       'disabled',
       'readonly',
       'highlight',
       'on',
       'off',
+      'muted',
+      'comment',
+      'keyword',
+      'string',
+      'number',
+      'function',
+      'attribute',
+      'caption',
+      'paragraph',
+      'title-1',
+      'title-2',
+      'title-3',
+      'title-4',
+      'title-5',
+      'title-6',
       'small',
       'medium',
       'large',
+      'sans',
+      'mono',
     ],
   },
 ]
@@ -119,27 +160,40 @@ const SEMANTIC_COLUMNS = [
   {
     key: 'category',
     label: 'Category',
-    root: ['color', 'spacing', 'radius', 'size'],
+    root: ['color', 'spacing', 'radius', 'size', 'font', 'popover'],
   },
-  ...SEMANTIC_COMPONENT_COLUMNS,
-]
-
-const COMPONENT_COLUMNS = [
-  { key: 'component', label: 'Component', root: ['button', 'checkbox'] },
-  ...SEMANTIC_COMPONENT_COLUMNS,
+  ...SEMANTIC_WORD_COLUMNS,
 ]
 
 const PRIMITIVE_COLUMNS = [
-  { key: 'category', label: 'Category', root: ['color', 'scale'] },
+  { key: 'category', label: 'Category', root: ['color', 'scale', 'font'] },
   {
     key: 'family',
     label: 'Family',
-    words: ['purple', 'grey', 'green', 'yellow', 'red', 'blue'],
+    words: [
+      'purple',
+      'grey',
+      'white',
+      'black',
+      'transparent',
+      'green',
+      'yellow',
+      'red',
+      'blue',
+      'shadow-light',
+      'shadow-dark',
+      'shadow-highlight',
+    ],
+  },
+  {
+    key: 'property',
+    label: 'Property',
+    words: ['family', 'weight', 'letter-spacing'],
   },
   {
     key: 'step',
     label: 'Step',
-    pattern: /^(\d+|x\d+(-\d+)?|none|full|transparent)$/,
+    pattern: /^(\d+|x\d+(-\d+)?|none|full|sans|mono|tight|normal|wide|wider)$/,
   },
 ]
 
@@ -167,12 +221,11 @@ const escapeHtml = (value) =>
   )
 
 /**
- * Drops the alias and component wrapper segments from a token path.
+ * Drops the alias wrapper segments from a token path.
  * @param {string[]} path
  * @returns {string[]}
  */
-const toTokenParts = (path) =>
-  path.filter((part) => part !== 'alias' && part !== 'component')
+const toTokenParts = (path) => path.filter((part) => part !== 'alias')
 
 /**
  * Builds the CSS custom property name for token parts.
@@ -198,13 +251,7 @@ const NAMING_LEVELS = [
     columns: SEMANTIC_COLUMNS,
     sources: ['./tokens/semantic.light.json', './tokens/semantic.dark.json'],
     inCss: true,
-    toName: toCssName,
-  },
-  {
-    title: 'Component',
-    columns: COMPONENT_COLUMNS,
-    sources: ['./tokens/component.light.json', './tokens/component.dark.json'],
-    inCss: true,
+    requiresOneOf: ['variant', 'target'],
     toName: toCssName,
   },
 ]
@@ -235,7 +282,7 @@ const forEachTokenLeaf = (files, visit) => {
 const referenceOf = (value) => String(value).match(/^\{(.+)\}$/)?.[1]
 
 /**
- * Reads tokens keyed by dotted path, with alias and component segments removed.
+ * Reads tokens keyed by dotted path, with alias segments removed.
  * @param {string[]} files
  * @returns {Map<string, { parts: string[], value: unknown, references: Set<string> }>}
  */
@@ -272,6 +319,59 @@ const readTokenUsers = () => {
 }
 
 /**
+ * Reads the token catalog generated by `catalog.mjs` (guidance, contrast ratings and gaps).
+ * @returns {any}
+ */
+const readCatalog = () => {
+  try {
+    return JSON.parse(readFileSync(CATALOG_PATH, 'utf8'))
+  } catch {
+    throw new Error(
+      'Token catalog not found at dist/catalog.json. Run `npm run build` first.',
+    )
+  }
+}
+
+/**
+ * Lists the contrast ratings that are not approved, by foreground token. Text
+ * needs 4.5:1 and borders 3:1; a pair that depends on the
+ * surface behind it is not approved either. Disabled states are exempt.
+ * @param {any} catalog
+ * @returns {Map<string, string[]>}
+ */
+export const readContrastFindings = (catalog) => {
+  const findings = new Map()
+  const add = (token, text) =>
+    findings.set(token, [...(findings.get(token) ?? []), text])
+  const describe = (ratio) =>
+    ratio === null ? 'depends on the surface' : `${ratio}:1`
+
+  for (const pair of catalog.contrast) {
+    if (pair.foreground.includes('.disabled')) continue
+    for (const [theme, { ratio, rating }] of Object.entries(pair.themes)) {
+      if (rating === 'below-3' || rating === 'depends-on-surface') {
+        add(
+          pair.foreground,
+          `On ${pair.background}, ${theme}: ${describe(ratio)} (${rating}).`,
+        )
+      }
+    }
+  }
+  for (const pair of catalog.contrastOnSurface) {
+    if (pair.foreground.includes('.disabled')) continue
+    for (const [theme, { ratio }] of Object.entries(pair.themes)) {
+      if (ratio === null || ratio < pair.required) {
+        add(
+          pair.foreground,
+          `${pair.kind === 'text' ? 'Text' : 'Border'} on ${pair.surface}, ${theme}: ${describe(ratio)}, needs ${pair.required}:1.`,
+        )
+      }
+    }
+  }
+  return findings
+}
+
+/**
  * Reads CSS custom property declarations from a generated theme file.
  * @param {string} file
  * @returns {Map<string, string>}
@@ -279,36 +379,11 @@ const readTokenUsers = () => {
 const readCssValues = (file) => {
   const values = new Map()
   for (const [, name, value] of readFileSync(file, 'utf8').matchAll(
-    /^\s*(--[\w-]+):\s*(.+?);\s*$/gm,
+    /^\s*(--[\w-]+):\s*(.+?);(?:\s*\/\*.*?\*\/)?\s*$/gm,
   )) {
     values.set(name, value)
   }
   return values
-}
-
-const COMPONENTS_DIR = resolve(__dirname, '../core/src/components')
-
-/**
- * Maps each CSS custom property to the component folders in core that reference it with `var(...)`.
- * @returns {Map<string, Set<string>>}
- */
-const readComponentUsage = () => {
-  const usage = new Map()
-  for (const component of readdirSync(COMPONENTS_DIR, {
-    withFileTypes: true,
-  })) {
-    if (!component.isDirectory()) continue
-    const dir = resolve(COMPONENTS_DIR, component.name)
-    for (const file of readdirSync(dir)) {
-      if (!/\.(css|ts|tsx)$/.test(file)) continue
-      const source = readFileSync(resolve(dir, file), 'utf8')
-      for (const [, name] of source.matchAll(/var\((--[\w-]+)/g)) {
-        if (!usage.has(name)) usage.set(name, new Set())
-        usage.get(name).add(component.name)
-      }
-    }
-  }
-  return usage
 }
 
 /**
@@ -388,7 +463,7 @@ const adviceFor = (word, root, columns) => {
   if (root) {
     const owner = allowed.find((item) => item.value === word)
     return owner
-      ? `Move it after the category or component. It is a ${owner.label} word.`
+      ? `Move it after the category. It is a ${owner.label} word.`
       : 'Start the name with a valid root for this token level, or add this root to the corresponding naming columns.'
   }
 
@@ -413,6 +488,70 @@ const adviceFor = (word, root, columns) => {
 
 const SAME_LAYER_ADVICE =
   'Avoid cannibalism, a design token should always never consume a design token from the same layer.'
+const CONTRAST_ADVICE =
+  'Text needs 4.5:1, borders 3:1. Fix the value, or record the exception in the guidance group and report it. Disabled states are exempt.'
+const NO_GROUP_ADVICE =
+  'Add the token to a group in guidance/token-groups.json: use, avoid and pairing guidance must cover every token.'
+const INCOMPLETE_ADVICE =
+  'A semantic token needs a variant or a target after its pattern, so the name says which role it plays. Rename it, or remove it if it duplicates another token.'
+const SIMILAR_ADVICE =
+  'A disabled color must be a visible step away from its default (OKLab distance of at least 12 in dark, 5 in light, scaled by 100). Pick a primitive further from the default, or a neutral one.'
+
+/**
+ * Smallest OKLab distance (times 100) between a disabled color and its default, per theme.
+ * Light is lower because its default content is white, which leaves little room for a light disabled label.
+ */
+export const DISABLED_MIN_DELTA_E = { light: 5, dark: 12 }
+
+/**
+ * Reads a `#rrggbb`, `#rrggbbaa` or `rgb()`/`rgba()` color. Returns undefined
+ * for anything else and for colors that are not fully opaque.
+ * @param {string | undefined} value
+ * @returns {[number, number, number] | undefined}
+ */
+const parseOpaqueColor = (value) => {
+  const text = value?.trim() ?? ''
+  const hex = /^#([\da-f]{6})([\da-f]{2})?$/i.exec(text)
+  if (hex) {
+    if (hex[2] && Number.parseInt(hex[2], 16) < 255) return undefined
+    return [0, 2, 4].map((i) => Number.parseInt(hex[1].slice(i, i + 2), 16))
+  }
+  const numbers = /^rgba?\(([^)]+)\)$/i.exec(text)?.[1].split(/[\s,/]+/)
+  if (!numbers || numbers.length < 3) return undefined
+  if (numbers[3] !== undefined && Number(numbers[3]) < 1) return undefined
+  return numbers.slice(0, 3).map(Number)
+}
+
+/**
+ * Perceptual distance between two colors: the OKLab distance times 100, so a
+ * step between two neighbouring greys of the scale is about 10. Returns null
+ * when a color is missing, transparent or not understood.
+ * @param {string | undefined} a
+ * @param {string | undefined} b
+ * @returns {number | null}
+ */
+export const colorDistance = (a, b) => {
+  const first = parseOpaqueColor(a)
+  const second = parseOpaqueColor(b)
+  if (!first || !second) return null
+  const toOklab = (rgb) => {
+    const [r, g, bl] = rgb.map((channel) => {
+      const value = channel / 255
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    })
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl)
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl)
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl)
+    return [
+      0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    ]
+  }
+  const [l1, a1, b1] = toOklab(first)
+  const [l2, a2, b2] = toOklab(second)
+  return Math.round(Math.hypot(l1 - l2, a1 - a2, b1 - b2) * 1000) / 10
+}
 const THEME_PAIR_ADVICE =
   'A design token value in one theme should have its pair in other themes.'
 
@@ -452,6 +591,30 @@ const renderAdvice = (rows, columns) => {
         issue: `Missing ${theme} value`,
         position: 'Theme',
         advice: THEME_PAIR_ADVICE,
+      })
+    }
+    for (const finding of row.findings) {
+      addEntry(`contrast:${finding}`, {
+        type: 'Contrast not approved',
+        issue: `${row.name}: ${finding}`,
+        position: 'Guidance',
+        advice: CONTRAST_ADVICE,
+      })
+    }
+    for (const finding of row.similar) {
+      addEntry(`similar:${row.name}:${finding}`, {
+        type: 'Disabled too close to default',
+        issue: `${row.name}: ${finding}`,
+        position: 'Guidance',
+        advice: SIMILAR_ADVICE,
+      })
+    }
+    if (!row.group) {
+      addEntry('no-group', {
+        type: 'No guidance group',
+        issue: row.name,
+        position: 'Guidance',
+        advice: NO_GROUP_ADVICE,
       })
     }
   }
@@ -503,7 +666,13 @@ const renderValue = (value) => {
  * @returns {number}
  */
 const issueCount = (row) =>
-  row.notApplicable.length + row.sameLayer.length + row.missingThemes.length
+  row.notApplicable.length +
+  (row.incomplete ? 1 : 0) +
+  row.sameLayer.length +
+  row.missingThemes.length +
+  row.findings.length +
+  row.similar.length +
+  (row.group ? 0 : 1)
 
 /**
  * Renders one level as an HTML section with its token table.
@@ -517,7 +686,7 @@ const renderSection = ({ level, rows }) => {
   const headers = level.columns
     .map((column) => `<th scope="col">${escapeHtml(column.label)}</th>`)
     .join('')
-  const usedHeaders = '<th scope="col">Used by</th>'
+  const usedHeaders = `<th scope="col">Guidance</th>${isPrimitive ? '<th scope="col">Used by</th>' : ''}`
   const valueHeaders = isPrimitive
     ? '<th scope="col">Value</th>'
     : '<th scope="col">Light Theme</th><th scope="col">Dark Theme</th>'
@@ -543,13 +712,35 @@ const renderSection = ({ level, rows }) => {
             `<small>Missing ${escapeHtml(theme)} theme value. ${escapeHtml(THEME_PAIR_ADVICE)}</small>`,
         )
         .join('')
+      const findingNotes = row.findings
+        .map(
+          (finding) =>
+            `<small>Contrast not approved. ${escapeHtml(finding)}</small>`,
+        )
+        .join('')
+      const similarNotes = row.similar
+        .map(
+          (finding) =>
+            `<small>Disabled too close to default. ${escapeHtml(finding)}</small>`,
+        )
+        .join('')
+      const incompleteNote = row.incomplete
+        ? `<small>No variant or target. ${escapeHtml(INCOMPLETE_ADVICE)}</small>`
+        : ''
+      const noGroupNote = row.group
+        ? ''
+        : `<small>No guidance group. ${escapeHtml(NO_GROUP_ADVICE)}</small>`
       const usedBy = row.usedBy.length
         ? `<ul>${row.usedBy.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
         : 'Not used'
+      const guidance = row.group
+        ? `<code>${escapeHtml(row.group)}</code> (${escapeHtml(row.groupStatus ?? '')})`
+        : 'None'
       const valueCells = isPrimitive
         ? `<td>${renderValue(row.value)}</td>`
         : `<td>${renderValue(row.light)}</td><td>${renderValue(row.dark)}</td>`
-      return `<tr><td><code>${escapeHtml(row.name)}</code></td>${cells}<td${issueClass}>${issueText}${sameLayerNote}${missingThemeNote}</td><td>${usedBy}</td>${valueCells}</tr>`
+      const usedCell = isPrimitive ? `<td>${usedBy}</td>` : ''
+      return `<tr><td><code>${escapeHtml(row.name)}</code></td>${cells}<td${issueClass}>${issueText}${sameLayerNote}${missingThemeNote}${findingNotes}${similarNotes}${incompleteNote}${noGroupNote}</td><td>${guidance}</td>${usedCell}${valueCells}</tr>`
     })
     .join('\n')
 
@@ -598,11 +789,86 @@ const countSections = (sections) =>
   )
 
 /**
- * Renders the full HTML report from the template.
- * @param {Section[]} sections
+ * Renders a table from plain header names and rows of already escaped HTML cells.
+ * @param {string[]} headers
+ * @param {string[][]} rows
  * @returns {string}
  */
-const renderNamingMonitor = (sections) => {
+const renderTable = (headers, rows) => `<div class="table-wrap">
+<table>
+<thead>
+<tr>${headers.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join('')}</tr>
+</thead>
+<tbody>
+${rows.map((cells) => `<tr>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('\n')}
+</tbody>
+</table>
+</div>`
+
+/**
+ * Renders a list of plain texts, or a dash when empty.
+ * @param {string[]} items
+ * @returns {string}
+ */
+const renderList = (items) =>
+  items.length
+    ? `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+    : '-'
+
+/**
+ * Renders the guidance groups: status, size, and the questions still open.
+ * @param {any} catalog
+ * @returns {string}
+ */
+const renderGuidance = (catalog) => {
+  const draft = catalog.groups.filter((group) => group.status === 'draft')
+  const questions = catalog.groups.reduce(
+    (sum, group) => sum + (group.openQuestions?.length ?? 0),
+    0,
+  )
+  const rows = catalog.groups.map((group) => [
+    `<code>${escapeHtml(group.id)}</code>`,
+    escapeHtml(group.status),
+    String(catalog.tokens.filter((token) => token.group === group.id).length),
+    escapeHtml(group.summary),
+    renderList(group.openQuestions ?? []),
+  ])
+  return `<section>
+<h2>Guidance groups</h2>
+<p class="meta">${catalog.groups.length} groups, ${draft.length} draft, ${questions} open questions. A group becomes reviewed once the design owner has answered its questions.</p>
+${renderTable(['Group', 'Status', 'Tokens', 'Summary', 'Open questions'], rows)}
+</section>`
+}
+
+/**
+ * Renders the gaps: what the system does not tokenize yet and who needs it.
+ * @param {any} catalog
+ * @returns {string}
+ */
+const renderGaps = (catalog) => {
+  const rows = catalog.gaps.map((gap) => [
+    `<code>${escapeHtml(gap.id)}</code>`,
+    escapeHtml(gap.description),
+    renderList(
+      (gap.reportedBy ?? []).map(
+        (report) => `${report.app}, ${report.component}: ${report.need}`,
+      ),
+    ),
+  ])
+  return `<section>
+<h2>Gaps</h2>
+<p class="meta">${catalog.gaps.length} gaps. Use a clearly marked local value and report the gap instead of inventing a token.</p>
+${renderTable(['Gap', 'Description', 'Reported by'], rows)}
+</section>`
+}
+
+/**
+ * Renders the full HTML report from the template.
+ * @param {Section[]} sections
+ * @param {any} catalog
+ * @returns {string}
+ */
+const renderNamingMonitor = (sections, catalog) => {
   const totals = countSections(sections)
   const template = readFileSync(TEMPLATE_PATH, 'utf8')
   const values = {
@@ -610,7 +876,11 @@ const renderNamingMonitor = (sections) => {
     GENERATED_AT: escapeHtml(new Date().toISOString()),
     TOTAL_TOKENS: totals.tokens,
     TOTAL_ISSUES: totals.issues,
-    SECTIONS: sections.map(renderSection).join('\n'),
+    SECTIONS: [
+      ...sections.map(renderSection),
+      renderGuidance(catalog),
+      renderGaps(catalog),
+    ].join('\n'),
   }
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in values))
@@ -620,21 +890,34 @@ const renderNamingMonitor = (sections) => {
 }
 
 /**
- * Prints the totals per level and the path to the HTML report.
+ * Prints the totals per level, the guidance figures and the path to the HTML report.
  * @param {Section[]} sections
+ * @param {any} catalog
  * @param {string} reportPath
  */
-const printSummary = (sections, reportPath) => {
+const printSummary = (sections, catalog, reportPath) => {
   const totals = countSections(sections)
+  const rows = sections.flatMap(({ rows: sectionRows }) => sectionRows)
+  const findings = rows.reduce((sum, row) => sum + row.findings.length, 0)
+  const draft = catalog.groups.filter((group) => group.status === 'draft')
+  const questions = catalog.groups.reduce(
+    (sum, group) => sum + (group.openQuestions?.length ?? 0),
+    0,
+  )
   const lines = [
     'Design tokens monitoring',
     `Tokens: ${totals.tokens}`,
     `Issues: ${totals.issues}`,
     '',
-    ...sections.map(({ level, rows }) => {
-      const counts = countRows(rows)
+    ...sections.map(({ level, rows: sectionRows }) => {
+      const counts = countRows(sectionRows)
       return `${level.title}: ${counts.tokens} tokens, ${counts.issues} issues`
     }),
+    '',
+    `Contrast not approved: ${findings} (counted in the issues)`,
+    `Disabled too close to default: ${rows.reduce((sum, row) => sum + row.similar.length, 0)} (counted in the issues)`,
+    `Guidance: ${catalog.groups.length} groups, ${draft.length} draft, ${questions} open questions`,
+    `Gaps: ${catalog.gaps.length}`,
     '',
     `For more infos check the design tokens monitoring report: ${reportPath}`,
   ]
@@ -642,14 +925,20 @@ const printSummary = (sections, reportPath) => {
 }
 
 /**
- * Builds the rows of every naming level, comparing light and dark theme values.
+ * Builds the rows of every naming level, comparing light and dark theme values
+ * and adding the guidance and contrast data of the catalog.
  * @param {Map<string, string>} light
  * @param {Map<string, string>} dark
+ * @param {any} catalog
  * @returns {Section[]}
  */
-const buildSections = (light, dark) => {
-  const components = readComponentUsage()
+const buildSections = (light, dark, catalog) => {
   const users = readTokenUsers()
+  const findings = readContrastFindings(catalog)
+  const catalogTokens = new Map(
+    catalog.tokens.map((token) => [token.path, token]),
+  )
+  const groups = new Map(catalog.groups.map((group) => [group.id, group]))
   const themes = { light, dark }
   return NAMING_LEVELS.map((level) => {
     const tokens = readTokens(level.sources)
@@ -659,15 +948,36 @@ const buildSections = (light, dark) => {
         const missingThemes = level.inCss
           ? Object.keys(themes).filter((theme) => !themes[theme].has(cssName))
           : []
-        const consumers = level.inCss
-          ? [...(components.get(cssName) ?? [])].map(
-              (name) => `component: ${name}`,
+        const group = catalogTokens.get(path)?.group
+        const similar = []
+        if (level.inCss && path.endsWith('.disabled')) {
+          const defaultName = toCssName([...parts.slice(0, -1), 'default'])
+          for (const [theme, values] of Object.entries(themes)) {
+            const delta = colorDistance(
+              values.get(defaultName),
+              values.get(cssName),
             )
-          : []
+            const minDelta = DISABLED_MIN_DELTA_E[theme]
+            if (delta !== null && delta < minDelta) {
+              similar.push(
+                `${theme}: ${delta} from the default, needs at least ${minDelta}.`,
+              )
+            }
+          }
+        }
+        const classified = classifyName(parts, level.columns)
+        const incomplete =
+          Boolean(level.requiresOneOf) &&
+          !level.requiresOneOf.some((key) => classified.cells[key].length > 0)
         return {
           name: level.toName(parts),
-          ...classifyName(parts, level.columns),
-          usedBy: [...(users.get(path) ?? []), ...consumers].toSorted(),
+          ...classified,
+          incomplete,
+          usedBy: [...(users.get(path) ?? [])].toSorted(),
+          group,
+          groupStatus: groups.get(group)?.status,
+          findings: findings.get(path) ?? [],
+          similar,
           sameLayer: [...references]
             .filter((target) => tokens.has(target))
             .map((target) => level.toName(target.split('.')))
@@ -687,12 +997,19 @@ const buildSections = (light, dark) => {
 const writeNamingMonitor = () => {
   const light = readCssValues(resolve(__dirname, 'dist/css/light.css'))
   const dark = readCssValues(resolve(__dirname, 'dist/css/dark.css'))
-  const sections = buildSections(light, dark)
+  const catalog = readCatalog()
+  const sections = buildSections(light, dark, catalog)
   const monitoringDir = resolve(__dirname, 'monitoring')
   const reportPath = resolve(monitoringDir, 'design-tokens-monitoring.html')
   mkdirSync(monitoringDir, { recursive: true })
-  writeFileSync(reportPath, renderNamingMonitor(sections))
-  printSummary(sections, reportPath)
+  writeFileSync(reportPath, renderNamingMonitor(sections, catalog))
+  printSummary(sections, catalog, reportPath)
 }
 
-writeNamingMonitor()
+// Only run as a script, so the helpers above can be imported by tests.
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  writeNamingMonitor()
+}
