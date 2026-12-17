@@ -1,0 +1,34 @@
+{
+  "name": "@orchestra-design-system/design-tokens-cli",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "description": "CLI for a project's own design tokens built on the Orchestra semantic tokens: component-level tokens and brand overrides",
+  "bin": {
+    "design-tokens-cli": "./generator.mjs"
+  },
+  "files": [
+    "generator.mjs",
+    "terminal.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "generate": "node generator.mjs",
+    "test": "node --test generator.test.mjs"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.7.3"
+  },
+  "peerDependencies": {
+    "@orchestra-design-system/themes": ">=0.2.0"
+  },
+  "devDependencies": {
+    "@orchestra-design-system/themes": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yannisabel/orchestra.git"
+  },
+  "author": "Yann Isabel",
+  "license": "MIT"
+}

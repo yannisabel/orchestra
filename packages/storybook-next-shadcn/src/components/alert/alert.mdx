@@ -1,0 +1,32 @@
+import { Meta, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './alert.stories'
+import readme from './README.md?raw'
+
+<Meta of={Stories} />
+
+<Markdown>{readme}</Markdown>
+
+## Info
+
+<Canvas of={Stories.Info} />
+
+## Success
+
+<Canvas of={Stories.Success} />
+
+## Warning
+
+<Canvas of={Stories.Warning} />
+
+## Error
+
+<Canvas of={Stories.Error} />
+
+## All variants
+
+<Canvas of={Stories.AllVariants} />
+
+## Props
+
+<Controls of={Stories.Info} />

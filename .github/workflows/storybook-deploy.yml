@@ -25,13 +25,13 @@ jobs:
           node-version-file: '.nvmrc'
       - name: Install dependencies (retry)
         uses: ./.github/actions/npm-ci-retry
-      - name: Build packages
+      - name: Build tokens, theme CSS and catalog
         run: npm run build
-      - name: Build Storybook
-        run: npm run build:storybook
+      - name: Build both Storybooks and the landing page
+        run: npm run build:pages
       - name: Strip source maps from branch previews
-        # The addon-coverage preset forces build.sourcemap=true, so maps are stripped here; they are ~60% of gh-pages size.
-        run: find packages/storybook/storybook-static -name '*.map' -delete
+        # Source maps are a large share of gh-pages size and are not needed for previews.
+        run: find pages -name '*.map' -delete
       - name: Sanitize branch name
         id: sanitize
         run: |
@@ -42,7 +42,7 @@ jobs:
         if: github.ref_name == 'main'
         run: |
           echo "Skipping main deployment in this workflow."
-          echo "Main Storybook is deployed from the Release workflow after a successful non-dry release, or from the Deploy Main Storybook workflow."
+          echo "Main Storybooks are deployed from the Release workflow after a successful non-dry release, or from the Deploy Main Storybook workflow."
       - name: Record deploy start time
         id: start
         run: echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_OUTPUT
@@ -51,7 +51,7 @@ jobs:
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./packages/storybook/storybook-static
+          publish_dir: ./pages
           destination_dir: branches/${{ steps.sanitize.outputs.branch }}
           keep_files: true
   # Kept separate so a Pages timeout fails only this job, not the deploy job that already pushed the files.

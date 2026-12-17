@@ -1,0 +1,28 @@
+import { Meta, Canvas, Markdown } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './checkbox.stories'
+import readme from './README.md?raw'
+
+<Meta of={Stories} />
+
+<Markdown>{readme}</Markdown>
+
+## Default
+
+<Canvas of={Stories.Default} />
+
+## Checked
+
+<Canvas of={Stories.Checked} />
+
+## Indeterminate
+
+<Canvas of={Stories.Indeterminate} />
+
+## Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## Group
+
+<Canvas of={Stories.Group} />

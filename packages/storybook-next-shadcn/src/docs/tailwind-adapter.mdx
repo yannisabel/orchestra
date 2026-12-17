@@ -1,0 +1,18 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+
+import adapter from '../styles/orchestra-theme.css?raw'
+
+<Meta title="Adapters/Tailwind" />
+
+# Tailwind adapter
+
+`src/styles/orchestra-theme.css` maps Orchestra semantic tokens to Tailwind colors, so components read `bg-field` and `text-field-fg-muted` instead of long `var(--orchestra-...)` values. Every value is a `var()` of an Orchestra token, so it follows the active theme.
+
+## How to adapt tokens to Tailwind
+
+1. Import the light and dark theme CSS once, in the global stylesheet.
+2. Map each needed semantic token to a color in `@theme inline`, as this file does.
+3. Use the mapped names in components. Token gaps stay as local values until Orchestra adds the tokens.
+4. Check contrast in both themes.
+
+<Source code={adapter} language="css" />

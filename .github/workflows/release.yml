@@ -48,9 +48,9 @@ jobs:
             exit 1
           fi
 
-          npm_scope=$(node -p "require('./packages/core/package.json').name.split('/')[0]")
+          npm_scope=$(node -p "require('./packages/themes/package.json').name.split('/')[0]")
           if [ -z "${npm_scope}" ] || [ "${npm_scope#@}" = "${npm_scope}" ]; then
-            echo "No scoped package name detected in packages/core/package.json."
+            echo "No scoped package name detected in packages/themes/package.json."
             exit 1
           fi
 
@@ -72,47 +72,15 @@ jobs:
           echo "npm and GitHub permission checks passed."
       - name: Install dependencies (retry)
         uses: ./.github/actions/npm-ci-retry
-      - name: Build packages
-        id: build_packages
+      - name: Build tokens, theme CSS and catalog
         run: npm run build
+      - name: Run token catalog and generator tests
+        run: npm test
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-      - name: Validate internal version alignment
-        run: |
-          node .github/scripts/validate-internal-version-alignment.cjs
-      - name: Preflight dry-run release (advisory)
-        id: preflight_release
-        if: inputs.dry-run == false
-        continue-on-error: true
-        run: |
-          node .github/scripts/release-packages.cjs
-        env:
-          DRY_RUN: true
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: Preflight dry-run workspace diff
-        if: inputs.dry-run == false
-        run: |
-          set -euo pipefail
-          echo "Changed files after preflight dry-run:"
-          git status --short
-          echo
-          echo "Changed tracked files:"
-          git diff --name-only
-      - name: Preflight result
-        if: inputs.dry-run == false && steps.preflight_release.outcome == 'failure'
-        run: |
-          echo "Preflight dry-run failed, continuing to real release."
-          echo "Check preflight logs for package-level dry-run issues."
-      - name: Normalize generated hydrate artifacts
-        if: steps.build_packages.outcome == 'success'
-        run: |
-          set -euo pipefail
-          git restore --worktree packages/core/hydrate/index.js packages/core/hydrate/index.mjs || true
       - name: Preflight working tree cleanliness
-        if: steps.build_packages.outcome == 'success'
         run: |
           set -euo pipefail
           git status --short
@@ -122,12 +90,25 @@ jobs:
             echo "A previous step modified files. Inspect logs above."
             exit 1
           fi
-      - name: Release packages
-        if: steps.build_packages.outcome == 'success'
+      - name: Release themes package
         run: |
-          node .github/scripts/release-packages.cjs
+          if [ "${{ inputs.dry-run }}" = "true" ]; then
+            npm run release:themes:dry -- --ci
+          else
+            npm run release:themes -- --ci
+          fi
         env:
-          DRY_RUN: ${{ inputs.dry-run }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # After themes: the CLI needs the themes catalog it peers on.
+      - name: Release design tokens CLI package
+        run: |
+          if [ "${{ inputs.dry-run }}" = "true" ]; then
+            npm run release:design-tokens-cli:dry -- --ci
+          else
+            npm run release:design-tokens-cli -- --ci
+          fi
+        env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -144,13 +125,13 @@ jobs:
           node-version-file: '.nvmrc'
       - name: Install dependencies (retry)
         uses: ./.github/actions/npm-ci-retry
-      - name: Build packages
+      - name: Build tokens, theme CSS and catalog
         run: npm run build
-      - name: Build Storybook
-        run: npm run build:storybook
-      - name: Deploy Storybook to GitHub Pages (main)
+      - name: Build both Storybooks and the landing page
+        run: npm run build:pages
+      - name: Deploy Storybooks to GitHub Pages (main)
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./packages/storybook/storybook-static
+          publish_dir: ./pages
           keep_files: true

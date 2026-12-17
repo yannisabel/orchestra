@@ -1,0 +1,155 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import {
+  cssName,
+  sectionsFor,
+  swatchStyle,
+  typographyRoles,
+  typographyToken,
+  valueOf,
+} from './token-data'
+
+<Meta title="Design tokens/Semantic tokens" />
+
+# Semantic tokens
+
+Every semantic token in the catalog, with its name, its CSS variable, the primitive it uses and how it looks in the light and dark themes. The page is generated from `packages/themes/dist/catalog.json`, so run `npm run build` first.
+
+Semantic tokens are exported as CSS variables (`--orchestra-*`) in `light.css` and `dark.css`. They alias the [primitive tokens](?path=/docs/design-tokens-primitive-tokens--docs). Use these in UI code.
+
+export const TokenRow = ({ token }) => {
+  const css = cssName(token)
+  const { light, dark } = token.aliases
+  return (
+    <tr>
+      <td>
+        <code>{token.path}</code>
+        {css && (
+          <>
+            <br />
+            {css}
+          </>
+        )}
+      </td>
+      {token.differsByTheme ? (
+        <>
+          <td>
+            <span style={swatchStyle(token, 'light')} />
+            <code>{valueOf(token, 'light')}</code>
+          </td>
+          <td>
+            <span style={swatchStyle(token, 'dark')} />
+            <code>{valueOf(token, 'dark')}</code>
+          </td>
+        </>
+      ) : (
+        <td colSpan={2}>
+          <span style={swatchStyle(token, 'light')} />
+          <code>{valueOf(token, 'light')}</code> Same in both themes
+        </td>
+      )}
+      <td>
+        {light === dark ? (
+          <code>{light}</code>
+        ) : (
+          <>
+            Light <code>{light}</code>
+            <br />
+            Dark <code>{dark}</code>
+          </>
+        )}
+      </td>
+    </tr>
+  )
+}
+
+export const SectionTable = ({ group, tokens }) => (
+  <>
+    <h3>{group.id.replace(/-/g, ' ')}</h3>
+    <p>{group.summary}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Light</th>
+          <th>Dark</th>
+          <th>Primitive used</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map((token) => (
+          <TokenRow key={token.path} token={token} />
+        ))}
+      </tbody>
+    </table>
+  </>
+)
+
+export const TypographySection = ({ group }) => (
+  <>
+    <h3>{group.id}</h3>
+    <p>{group.summary} Values are the same in both themes.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Specimen</th>
+          <th>Font size</th>
+          <th>Line height</th>
+          <th>Primitive used</th>
+        </tr>
+      </thead>
+      <tbody>
+        {typographyRoles().map((role) => {
+          const size = typographyToken('font-size', role)
+          const line = typographyToken('line-height', role)
+          return (
+            <tr key={role}>
+              <td>
+                <code>{role}</code>
+              </td>
+              <td>
+                <p
+                  style={{
+                    fontSize: valueOf(size, 'light'),
+                    lineHeight: valueOf(line, 'light'),
+                    maxWidth: '24rem',
+                    margin: 0,
+                  }}
+                >
+                  The quick brown fox jumps over the lazy dog.
+                </p>
+              </td>
+              <td>
+                <code>{size.path}</code>
+                <br />
+                <code>{valueOf(size, 'light')}</code>
+              </td>
+              <td>
+                <code>{line.path}</code>
+                <br />
+                <code>{valueOf(line, 'light')}</code>
+              </td>
+              <td>
+                <code>{size.aliases.light}</code>
+                <br />
+                <code>{line.aliases.light}</code>
+              </td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
+  </>
+)
+
+{sectionsFor('semantic').map(({ group, tokens }) =>
+group.id === 'font' ? (
+<>
+<TypographySection key={group.id} group={group} />
+<SectionTable key={`${group.id}-all`} group={group} tokens={tokens} />
+</>
+) : (
+<SectionTable key={group.id} group={group} tokens={tokens} />
+),
+)}

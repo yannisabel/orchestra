@@ -75,10 +75,10 @@ grep_search("query": "MyClass|MyFunction", maxResults: 5)
 **Example**:
 
 ```
-Instead of: "I have a TypeScript project with components in src/,
-utils in lib/utils/, and tests in __tests__. Can you find..."
+Instead of: "I have a design tokens project with token files in tokens/,
+scripts in the package root, and guidance in guidance/. Can you find..."
 
-Use agent: runSubagent("Explore", "Find all custom React hooks in lib/")
+Use agent: runSubagent("Explore", "Find every script that reads dist/catalog.json")
 ```
 
 ### 4. Caching & Reuse
@@ -98,12 +98,12 @@ Use agent: runSubagent("Explore", "Find all custom React hooks in lib/")
 ```markdown
 # Build Commands
 
-- Build core: `npm run build --workspace=@orchestra-design-system/core`
-- Run tests: `npm run test -- packages/core`
-- Dev server: `npm run dev`
+- Build tokens: `npm run build`
+- Run tests: `npm test`
+- Check docs: `npm run check:docs`
 ```
 
-Then reference it: "Building uses `npm run build --workspace=@orchestra-design-system/core` (see /memories/repo/build.md)"
+Then reference it: "Building uses `npm run build` (see /memories/repo/build.md)"
 
 ### 5. Structured Responses
 
@@ -119,8 +119,8 @@ Then reference it: "Building uses `npm run build --workspace=@orchestra-design-s
 **Example**:
 
 ```
-❌ "Explain the full architecture of the component library"
-✅ "List the 3 main component categories in bullet format"
+❌ "Explain the full architecture of the token system"
+✅ "List the 3 main token patterns in bullet format"
 ```
 
 ### 6. Tool Efficiency

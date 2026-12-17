@@ -25,13 +25,24 @@ StyleDictionary.registerTransform({
 })
 
 StyleDictionary.registerTransform({
-  name: 'name/kebab-no-alias-no-component',
+  name: 'name/kebab-no-alias',
   type: transformTypes.name,
   transform: (token) => {
-    const path = token.path.filter(
-      (part) => part !== 'alias' && part !== 'component',
-    )
+    const path = token.path.filter((part) => part !== 'alias')
     return [PREFIX, ...path].join('-')
+  },
+})
+
+// CSS variables plus a reduced-motion block that zeroes every duration token.
+StyleDictionary.registerFormat({
+  name: 'css/variables-reduced-motion',
+  format: async (args) => {
+    const base = await StyleDictionary.hooks.formats[formats.cssVariables](args)
+    const durations = args.dictionary.allTokens
+      .filter((token) => (token.$type ?? token.type) === 'duration')
+      .map((token) => `    --${token.name}: 0ms;`)
+      .join('\n')
+    return `${base}\n@media (prefers-reduced-motion: reduce) {\n  ${args.options.reducedMotionSelector} {\n${durations}\n  }\n}\n`
   },
 })
 
@@ -40,7 +51,7 @@ StyleDictionary.registerTransformGroup({
   transforms: [
     ...StyleDictionary.hooks.transformGroups.css,
     sizePxToRem,
-    'name/kebab-no-alias-no-component',
+    'name/kebab-no-alias',
   ],
 })
 
@@ -48,20 +59,12 @@ const themes = [
   {
     name: 'light',
     selector: `:root, :host, .${PREFIX}-theme--light`,
-    input: [
-      './tokens/primitive.json',
-      './tokens/semantic.light.json',
-      './tokens/component.light.json',
-    ],
+    input: ['./tokens/primitive.json', './tokens/semantic.light.json'],
   },
   {
     name: 'dark',
     selector: `:host, .${PREFIX}-theme--dark`,
-    input: [
-      './tokens/primitive.json',
-      './tokens/semantic.dark.json',
-      './tokens/component.dark.json',
-    ],
+    input: ['./tokens/primitive.json', './tokens/semantic.dark.json'],
   },
 ]
 
@@ -77,10 +80,11 @@ for (const theme of themes) {
         files: [
           {
             destination: `${theme.name}.css`,
-            format: formats.cssVariables,
+            format: 'css/variables-reduced-motion',
             filter: (token) => !token.filePath.includes('primitive'),
             options: {
               selector: `${theme.selector} { color-scheme: ${theme.name}; }\n\n${theme.selector}`,
+              reducedMotionSelector: theme.selector,
               outputReferences: outputReferencesFilter,
             },
           },

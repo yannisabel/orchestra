@@ -1,0 +1,10 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import guidance from '../../../themes/guidance/AI-GUIDE.md?raw'
+
+<Meta title="Design tokens/Guidance" />
+
+<Markdown>
+  {resolveDocLinks(guidance, 'packages/themes/guidance/AI-GUIDE.md')}
+</Markdown>

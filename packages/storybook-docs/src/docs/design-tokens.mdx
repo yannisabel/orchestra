@@ -1,0 +1,8 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import themes from '../../../themes/README.md?raw'
+
+<Meta title="Design tokens/Overview" />
+
+<Markdown>{resolveDocLinks(themes, 'packages/themes/README.md')}</Markdown>
