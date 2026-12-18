@@ -1,0 +1,17 @@
+{
+  "components": {
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "introduction--docs",
+      "docs": {
+        "introduction--docs": {
+          "id": "introduction--docs",
+          "name": "Docs",
+          "path": "./src/docs/introduction.mdx",
+          "title": "Introduction",
+          "content": "import { Meta, Markdown } from '@storybook/addon-docs/blocks'\n\nimport readme from '../../README.md?raw'\n\n<Meta title=\"Introduction\" />\n\n<Markdown>{readme}</Markdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "name": "Select",
+      "path": "./src/components/select/select.stories.tsx",
+      "import": "import {\n  Select,\n  SelectContent,\n  SelectGroup,\n  SelectItem,\n  SelectLabel,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select';",
+      "stories": {
+        "components-select--default": {
+          "id": "components-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div>\n    <label htmlFor=\"fruit\" className={label}>\n      Fruit\n    </label>\n    <Select>\n      <SelectTrigger id=\"fruit\" className=\"w-56\">\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit} value={fruit.toLowerCase()}>\n            {fruit}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const Default = () => (\n  <div>\n    <label htmlFor=\"fruit\" className={label}>\n      Fruit\n    </label>\n    <Select>\n      <SelectTrigger id=\"fruit\" className=\"w-56\">\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit} value={fruit.toLowerCase()}>\n            {fruit}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ]
+        },
+        "components-select--grouped": {
+          "id": "components-select--grouped",
+          "name": "Grouped",
+          "snippet": "const Grouped = () => (\n  <div>\n    <label htmlFor=\"fruit-grouped\" className={label}>\n      Fruit\n    </label>\n    <Select>\n      <SelectTrigger id=\"fruit-grouped\" className=\"w-56\">\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectGroup>\n          <SelectLabel>Fruits</SelectLabel>\n          {fruits.map((fruit) => (\n            <SelectItem key={fruit} value={fruit.toLowerCase()}>\n              {fruit}\n            </SelectItem>\n          ))}\n          <SelectSeparator />\n          <SelectItem value=\"none\" disabled>\n            None (disabled)\n          </SelectItem>\n        </SelectGroup>\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const Grouped = () => (\n  <div>\n    <label htmlFor=\"fruit-grouped\" className={label}>\n      Fruit\n    </label>\n    <Select>\n      <SelectTrigger id=\"fruit-grouped\" className=\"w-56\">\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectGroup>\n          <SelectLabel>Fruits</SelectLabel>\n          {fruits.map((fruit) => (\n            <SelectItem key={fruit} value={fruit.toLowerCase()}>\n              {fruit}\n            </SelectItem>\n          ))}\n          <SelectSeparator />\n          <SelectItem value=\"none\" disabled>\n            None (disabled)\n          </SelectItem>\n        </SelectGroup>\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ]
+        },
+        "components-select--small": {
+          "id": "components-select--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <Select defaultValue=\"banana\">\n    <SelectTrigger size=\"sm\" className=\"w-56\" aria-label=\"Fruit\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent>\n      {fruits.map((fruit) => (\n        <SelectItem key={fruit} value={fruit.toLowerCase()}>\n          {fruit}\n        </SelectItem>\n      ))}\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const Small = () => (\n  <Select defaultValue=\"banana\">\n    <SelectTrigger size=\"sm\" className=\"w-56\" aria-label=\"Fruit\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent>\n      {fruits.map((fruit) => (\n        <SelectItem key={fruit} value={fruit.toLowerCase()}>\n          {fruit}\n        </SelectItem>\n      ))}\n    </SelectContent>\n  </Select>\n);"
+          ]
+        },
+        "components-select--disabled": {
+          "id": "components-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Select disabled defaultValue=\"apple\">\n    <SelectTrigger className=\"w-56\" aria-label=\"Fruit\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"apple\">Apple</SelectItem>\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Select disabled defaultValue=\"apple\">\n    <SelectTrigger className=\"w-56\" aria-label=\"Fruit\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"apple\">Apple</SelectItem>\n    </SelectContent>\n  </Select>\n);"
+          ]
+        },
+        "components-select--invalid": {
+          "id": "components-select--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <div>\n    <label htmlFor=\"fruit-invalid\" className={label}>\n      Fruit\n    </label>\n    <Select>\n      <SelectTrigger\n        id=\"fruit-invalid\"\n        className=\"w-56\"\n        aria-invalid=\"true\"\n        aria-describedby=\"fruit-error\"\n      >\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit} value={fruit.toLowerCase()}>\n            {fruit}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n    <p id=\"fruit-error\" className=\"mt-2 text-sm text-error-fg\">\n      Please select a fruit.\n    </p>\n  </div>\n);",
+          "template": [
+            "const Invalid = () => (\n  <div>\n    <label htmlFor=\"fruit-invalid\" className={label}>\n      Fruit\n    </label>\n    <Select>\n      <SelectTrigger\n        id=\"fruit-invalid\"\n        className=\"w-56\"\n        aria-invalid=\"true\"\n        aria-describedby=\"fruit-error\"\n      >\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit} value={fruit.toLowerCase()}>\n            {fruit}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n    <p id=\"fruit-error\" className=\"mt-2 text-sm text-error-fg\">\n      Please select a fruit.\n    </p>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

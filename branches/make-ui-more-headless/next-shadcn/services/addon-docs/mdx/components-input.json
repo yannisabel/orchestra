@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-input": {
+      "id": "components-input",
+      "name": "components-input",
+      "docs": {
+        "components-input--docs": {
+          "id": "components-input--docs",
+          "name": "Docs",
+          "path": "./src/components/input/input.mdx",
+          "title": "Components/Input",
+          "content": "import { Meta, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks'\n\nimport * as Stories from './input.stories'\nimport readme from './README.md?raw'\n\n<Meta of={Stories} />\n\n<Markdown>{readme}</Markdown>\n\n## With a label\n\n<Canvas of={Stories.WithLabel} />\n\n## Disabled\n\n<Canvas of={Stories.Disabled} />\n\n## Read only\n\n<Canvas of={Stories.ReadOnly} />\n\n## Invalid\n\n<Canvas of={Stories.Invalid} />\n\n## Props\n\n<Controls of={Stories.Default} />\n",
+          "summary": "## With a label ## Disabled ## Read only ## Invalid ## Props"
+        }
+      }
+    }
+  }
+}

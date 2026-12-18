@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/checkbox/checkbox.stories.tsx",
+      "import": "import { Checkbox } from '@/components/ui/checkbox';",
+      "stories": {
+        "components-checkbox--default": {
+          "id": "components-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Labelled id=\"terms\">\n  Accept the terms and conditions\n</Labelled>;",
+          "template": [
+            "const Default = () => <Labelled",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": " id=\"terms\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  Accept the terms and conditions\n</Labelled>;"
+          ]
+        },
+        "components-checkbox--checked": {
+          "id": "components-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => <Labelled id=\"newsletter\" defaultChecked>\n  Subscribe to the newsletter\n</Labelled>;",
+          "template": [
+            "const Checked = () => <Labelled",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": " id=\"newsletter\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "defaultChecked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  Subscribe to the newsletter\n</Labelled>;"
+          ]
+        },
+        "components-checkbox--indeterminate": {
+          "id": "components-checkbox--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => <Labelled id=\"all\" checked=\"indeterminate\">\n  Select all\n</Labelled>;",
+          "template": [
+            "const Indeterminate = () => <Labelled",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": " id=\"all\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": " checked=\"indeterminate\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "checked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  Select all\n</Labelled>;"
+          ]
+        },
+        "components-checkbox--disabled": {
+          "id": "components-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Labelled id=\"disabled-off\" disabled>\n      Disabled, unchecked\n    </Labelled>\n    <Labelled id=\"disabled-on\" disabled defaultChecked>\n      Disabled, checked\n    </Labelled>\n  </div>\n);",
+          "template": [
+            "const Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Labelled id=\"disabled-off\" disabled>\n      Disabled, unchecked\n    </Labelled>\n    <Labelled id=\"disabled-on\" disabled defaultChecked>\n      Disabled, checked\n    </Labelled>\n  </div>\n);"
+          ]
+        },
+        "components-checkbox--group": {
+          "id": "components-checkbox--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n  <fieldset className=\"flex flex-col gap-3\">\n    <legend className=\"mb-2 text-sm font-medium text-page-fg\">\n      Notifications\n    </legend>\n    <Labelled id=\"n-email\" defaultChecked>\n      Email\n    </Labelled>\n    <Labelled id=\"n-sms\">SMS</Labelled>\n    <Labelled id=\"n-push\" defaultChecked>\n      Push\n    </Labelled>\n  </fieldset>\n);",
+          "template": [
+            "const Group = () => (\n  <fieldset className=\"flex flex-col gap-3\">\n    <legend className=\"mb-2 text-sm font-medium text-page-fg\">\n      Notifications\n    </legend>\n    <Labelled id=\"n-email\" defaultChecked>\n      Email\n    </Labelled>\n    <Labelled id=\"n-sms\">SMS</Labelled>\n    <Labelled id=\"n-push\" defaultChecked>\n      Push\n    </Labelled>\n  </fieldset>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

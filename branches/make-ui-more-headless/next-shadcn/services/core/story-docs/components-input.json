@@ -1,0 +1,258 @@
+{
+  "components": {
+    "components-input": {
+      "id": "components-input",
+      "name": "Input",
+      "path": "./src/components/input/input.stories.tsx",
+      "import": "import { Input } from '@/components/ui/input';",
+      "stories": {
+        "components-input--default": {
+          "id": "components-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Input placeholder=\"Email address\" type=\"email\" aria-label=\"Email address\" />\n);",
+          "template": [
+            "const Default = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Email address\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Email address\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "type",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-input--with-label": {
+          "id": "components-input--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => <div>\n  <label htmlFor=\"email\" className={label}>\n    Email\n  </label>\n  <Input id=\"email\" placeholder=\"Email address\" type=\"email\" />\n</div>;",
+          "template": [
+            "const WithLabel = () => <div>\n  <label htmlFor=\"email\" className={label}>\n    Email\n  </label>\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": " id=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Email address\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "placeholder",
+                "type"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        },
+        "components-input--disabled": {
+          "id": "components-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Input\n    placeholder=\"Email address\"\n    type=\"email\"\n    disabled\n    defaultValue=\"name@example.com\"\n    aria-label=\"Email address\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Email address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Email address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "type",
+                "disabled",
+                "defaultValue",
+                "aria-label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-input--read-only": {
+          "id": "components-input--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n  <Input\n    placeholder=\"Email address\"\n    type=\"email\"\n    readOnly\n    defaultValue=\"name@example.com\"\n    aria-label=\"Email address\"\n  />\n);",
+          "template": [
+            "const ReadOnly = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Email address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Email address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "type",
+                "readOnly",
+                "defaultValue",
+                "aria-label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-input--invalid": {
+          "id": "components-input--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <div>\n  <label htmlFor=\"email-invalid\" className={label}>\n    Email\n  </label>\n  <Input\n    id=\"email-invalid\"\n    aria-invalid=\"true\"\n    aria-describedby=\"email-error\"\n    defaultValue=\"name@\"\n    placeholder=\"Email address\" type=\"email\"\n  />\n  <p id=\"email-error\" className=\"mt-2 text-sm text-error-fg\">\n    Enter a valid email address.\n  </p>\n</div>;",
+          "template": [
+            "const Invalid = () => <div>\n  <label htmlFor=\"email-invalid\" className={label}>\n    Email\n  </label>\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"email-invalid\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-invalid",
+              "text": "\n    aria-invalid=\"true\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-describedby",
+              "text": "\n    aria-describedby=\"email-error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"name@\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Email address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "aria-invalid",
+                "aria-describedby",
+                "defaultValue",
+                "placeholder",
+                "type"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n  <p id=\"email-error\" className=\"mt-2 text-sm text-error-fg\">\n    Enter a valid email address.\n  </p>\n</div>;"
+          ],
+          "description": "An invalid field pairs the error border with a message, never color alone."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

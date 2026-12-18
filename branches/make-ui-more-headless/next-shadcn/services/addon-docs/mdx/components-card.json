@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-card": {
+      "id": "components-card",
+      "name": "components-card",
+      "docs": {
+        "components-card--docs": {
+          "id": "components-card--docs",
+          "name": "Docs",
+          "path": "./src/components/card/card.mdx",
+          "title": "Components/Card",
+          "content": "import { Meta, Canvas, Markdown } from '@storybook/addon-docs/blocks'\n\nimport * as Stories from './card.stories'\nimport readme from './README.md?raw'\n\n<Meta of={Stories} />\n\n<Markdown>{readme}</Markdown>\n\n## Default\n\n<Canvas of={Stories.Default} />\n\n## With a form\n\n<Canvas of={Stories.WithForm} />\n",
+          "summary": "## Default ## With a form"
+        }
+      }
+    }
+  }
+}

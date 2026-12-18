@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "docs": {
+    "design-tokens-component-layer--docs": {
+      "id": "design-tokens-component-layer--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-component-layer--docs.json#/components/design-tokens-component-layer--docs/docs/design-tokens-component-layer--docs"
+      },
+      "title": "Design tokens/Component layer",
+      "summary": "---"
+    },
+    "design-tokens-component-tokens-generator--docs": {
+      "id": "design-tokens-component-tokens-generator--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-component-tokens-generator--docs.json#/components/design-tokens-component-tokens-generator--docs/docs/design-tokens-component-tokens-generator--docs"
+      },
+      "title": "Design tokens/Component tokens generator"
+    },
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/introduction--docs.json#/components/introduction--docs/docs/introduction--docs"
+      },
+      "title": "Introduction"
+    },
+    "design-tokens-tailwind-adapter--docs": {
+      "id": "design-tokens-tailwind-adapter--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-tailwind-adapter--docs.json#/components/design-tokens-tailwind-adapter--docs/docs/design-tokens-tailwind-adapter--docs"
+      },
+      "title": "Design tokens/Tailwind adapter",
+      "summary": "# Tailwind adapter `src/styles/orchestra-theme.css` maps Orchestra semantic tokens to Tail..."
+    },
+    "design-tokens-overview--docs": {
+      "id": "design-tokens-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-overview--docs.json#/components/design-tokens-overview--docs/docs/design-tokens-overview--docs"
+      },
+      "title": "Design tokens/Overview"
+    }
+  }
+}

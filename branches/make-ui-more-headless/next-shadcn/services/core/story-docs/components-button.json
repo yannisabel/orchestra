@@ -1,0 +1,79 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "./src/components/button/button.stories.tsx",
+      "import": "import { Button } from '@/components/ui/button';\nimport Link from 'next/link';\nimport { PlusIcon } from 'lucide-react';",
+      "stories": {
+        "components-button--default": {
+          "id": "components-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button>Save changes</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Save changes"
+            },
+            "</Button>;"
+          ]
+        },
+        "components-button--variants": {
+          "id": "components-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button>Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"outline\">Outline</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n    <Button variant=\"destructive\">Destructive</Button>\n    <Button variant=\"link\">Link</Button>\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button>Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"outline\">Outline</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n    <Button variant=\"destructive\">Destructive</Button>\n    <Button variant=\"link\">Link</Button>\n  </div>\n);"
+          ]
+        },
+        "components-button--sizes": {
+          "id": "components-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button size=\"sm\">Small</Button>\n    <Button>Default</Button>\n    <Button size=\"lg\">Large</Button>\n    <Button size=\"icon\" aria-label=\"Add item\">\n      <PlusIcon aria-hidden />\n    </Button>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button size=\"sm\">Small</Button>\n    <Button>Default</Button>\n    <Button size=\"lg\">Large</Button>\n    <Button size=\"icon\" aria-label=\"Add item\">\n      <PlusIcon aria-hidden />\n    </Button>\n  </div>\n);"
+          ]
+        },
+        "components-button--disabled": {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button disabled>Primary</Button>\n    <Button variant=\"secondary\" disabled>\n      Secondary\n    </Button>\n    <Button variant=\"outline\" disabled>\n      Outline\n    </Button>\n    <Button variant=\"ghost\" disabled>\n      Ghost\n    </Button>\n  </div>\n);",
+          "template": [
+            "const Disabled = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button disabled>Primary</Button>\n    <Button variant=\"secondary\" disabled>\n      Secondary\n    </Button>\n    <Button variant=\"outline\" disabled>\n      Outline\n    </Button>\n    <Button variant=\"ghost\" disabled>\n      Ghost\n    </Button>\n  </div>\n);"
+          ]
+        },
+        "components-button--with-icon": {
+          "id": "components-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button>\n    <PlusIcon aria-hidden />\n    New item\n  </Button>\n);",
+          "template": [
+            "const WithIcon = () => (\n  <Button>\n    <PlusIcon aria-hidden />\n    New item\n  </Button>\n);"
+          ]
+        },
+        "components-button--as-next-link": {
+          "id": "components-button--as-next-link",
+          "name": "As Next Link",
+          "snippet": "const AsNextLink = () => (\n  <Button asChild variant=\"secondary\">\n    <Link href=\"/pricing\">View pricing</Link>\n  </Button>\n);",
+          "template": [
+            "const AsNextLink = () => (\n  <Button asChild variant=\"secondary\">\n    <Link href=\"/pricing\">View pricing</Link>\n  </Button>\n);"
+          ],
+          "description": "`asChild` renders the button styles on a Next.js `Link`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "path": "./src/components/alert/alert.stories.tsx",
+      "import": "import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';\nimport { AlertTriangleIcon, CheckCircle2Icon, InfoIcon, XCircleIcon } from 'lucide-react';",
+      "stories": {
+        "components-alert--info": {
+          "id": "components-alert--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <Alert variant=\"info\">\n    <InfoIcon aria-hidden />\n    <AlertTitle>Heads up</AlertTitle>\n    <AlertDescription>\n      A new version of the design tokens is available.\n    </AlertDescription>\n  </Alert>\n);",
+          "template": [
+            "const Info = () => (\n  <Alert variant=\"info\">\n    <InfoIcon aria-hidden />\n    <AlertTitle>Heads up</AlertTitle>\n    <AlertDescription>\n      A new version of the design tokens is available.\n    </AlertDescription>\n  </Alert>\n);"
+          ]
+        },
+        "components-alert--success": {
+          "id": "components-alert--success",
+          "name": "Success",
+          "snippet": "const Success = () => (\n  <Alert variant=\"success\">\n    <CheckCircle2Icon aria-hidden />\n    <AlertTitle>Saved</AlertTitle>\n    <AlertDescription>Your changes were saved.</AlertDescription>\n  </Alert>\n);",
+          "template": [
+            "const Success = () => (\n  <Alert variant=\"success\">\n    <CheckCircle2Icon aria-hidden />\n    <AlertTitle>Saved</AlertTitle>\n    <AlertDescription>Your changes were saved.</AlertDescription>\n  </Alert>\n);"
+          ]
+        },
+        "components-alert--warning": {
+          "id": "components-alert--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => (\n  <Alert variant=\"warning\">\n    <AlertTriangleIcon aria-hidden />\n    <AlertTitle>Check your input</AlertTitle>\n    <AlertDescription>\n      This value will overwrite the existing one.\n    </AlertDescription>\n  </Alert>\n);",
+          "template": [
+            "const Warning = () => (\n  <Alert variant=\"warning\">\n    <AlertTriangleIcon aria-hidden />\n    <AlertTitle>Check your input</AlertTitle>\n    <AlertDescription>\n      This value will overwrite the existing one.\n    </AlertDescription>\n  </Alert>\n);"
+          ]
+        },
+        "components-alert--error": {
+          "id": "components-alert--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <Alert variant=\"error\">\n    <XCircleIcon aria-hidden />\n    <AlertTitle>Something went wrong</AlertTitle>\n    <AlertDescription>\n      Your changes could not be saved. Try again.\n    </AlertDescription>\n  </Alert>\n);",
+          "template": [
+            "const Error = () => (\n  <Alert variant=\"error\">\n    <XCircleIcon aria-hidden />\n    <AlertTitle>Something went wrong</AlertTitle>\n    <AlertDescription>\n      Your changes could not be saved. Try again.\n    </AlertDescription>\n  </Alert>\n);"
+          ]
+        },
+        "components-alert--all-variants": {
+          "id": "components-alert--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Alert variant=\"info\">\n      <InfoIcon aria-hidden />\n      <AlertTitle>Info</AlertTitle>\n      <AlertDescription>Neutral information.</AlertDescription>\n    </Alert>\n    <Alert variant=\"success\">\n      <CheckCircle2Icon aria-hidden />\n      <AlertTitle>Success</AlertTitle>\n      <AlertDescription>An action completed.</AlertDescription>\n    </Alert>\n    <Alert variant=\"warning\">\n      <AlertTriangleIcon aria-hidden />\n      <AlertTitle>Warning</AlertTitle>\n      <AlertDescription>Something needs attention.</AlertDescription>\n    </Alert>\n    <Alert variant=\"error\">\n      <XCircleIcon aria-hidden />\n      <AlertTitle>Error</AlertTitle>\n      <AlertDescription>Something went wrong.</AlertDescription>\n    </Alert>\n  </div>\n);",
+          "template": [
+            "const AllVariants = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Alert variant=\"info\">\n      <InfoIcon aria-hidden />\n      <AlertTitle>Info</AlertTitle>\n      <AlertDescription>Neutral information.</AlertDescription>\n    </Alert>\n    <Alert variant=\"success\">\n      <CheckCircle2Icon aria-hidden />\n      <AlertTitle>Success</AlertTitle>\n      <AlertDescription>An action completed.</AlertDescription>\n    </Alert>\n    <Alert variant=\"warning\">\n      <AlertTriangleIcon aria-hidden />\n      <AlertTitle>Warning</AlertTitle>\n      <AlertDescription>Something needs attention.</AlertDescription>\n    </Alert>\n    <Alert variant=\"error\">\n      <XCircleIcon aria-hidden />\n      <AlertTitle>Error</AlertTitle>\n      <AlertDescription>Something went wrong.</AlertDescription>\n    </Alert>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

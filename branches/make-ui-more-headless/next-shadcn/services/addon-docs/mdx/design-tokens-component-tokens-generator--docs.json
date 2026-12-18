@@ -1,0 +1,17 @@
+{
+  "components": {
+    "design-tokens-component-tokens-generator--docs": {
+      "id": "design-tokens-component-tokens-generator--docs",
+      "name": "design-tokens-component-tokens-generator--docs",
+      "docs": {
+        "design-tokens-component-tokens-generator--docs": {
+          "id": "design-tokens-component-tokens-generator--docs",
+          "name": "Docs",
+          "path": "./src/docs/component-tokens-generator.mdx",
+          "title": "Design tokens/Component tokens generator",
+          "content": "import { Meta, Markdown } from '@storybook/addon-docs/blocks'\n\nimport guide from '../../../component-tokens-generator/README.md?raw'\n\n<Meta title=\"Design tokens/Component tokens generator\" />\n\n<Markdown>{guide}</Markdown>\n"
+        }
+      }
+    }
+  }
+}

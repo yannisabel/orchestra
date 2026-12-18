@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "path": "./src/components/alert/alert.stories.tsx",
+      "name": "Alert",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Alert",
+        "exportName": "Alert",
+        "filePath": "src/components/ui/alert.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"info\" | \"success\" | \"warning\" | \"error\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'info'"
+            }
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"info\" | \"success\" | \"warning\" | \"error\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"warning\" | \"error\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

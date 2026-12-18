@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "components-alert",
+      "docs": {
+        "components-alert--docs": {
+          "id": "components-alert--docs",
+          "name": "Docs",
+          "path": "./src/components/alert/alert.mdx",
+          "title": "Components/Alert",
+          "content": "import { Meta, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks'\n\nimport * as Stories from './alert.stories'\nimport readme from './README.md?raw'\n\n<Meta of={Stories} />\n\n<Markdown>{readme}</Markdown>\n\n## Info\n\n<Canvas of={Stories.Info} />\n\n## Success\n\n<Canvas of={Stories.Success} />\n\n## Warning\n\n<Canvas of={Stories.Warning} />\n\n## Error\n\n<Canvas of={Stories.Error} />\n\n## All variants\n\n<Canvas of={Stories.AllVariants} />\n\n## Props\n\n<Controls of={Stories.Info} />\n",
+          "summary": "## Info ## Success ## Warning ## Error ## All variants ## Props"
+        }
+      }
+    }
+  }
+}

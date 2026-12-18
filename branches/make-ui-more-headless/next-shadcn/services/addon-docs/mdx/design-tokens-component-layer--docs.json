@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-component-layer--docs": {
+      "id": "design-tokens-component-layer--docs",
+      "name": "design-tokens-component-layer--docs",
+      "docs": {
+        "design-tokens-component-layer--docs": {
+          "id": "design-tokens-component-layer--docs",
+          "name": "Docs",
+          "path": "./src/docs/component-layer.mdx",
+          "title": "Design tokens/Component layer",
+          "content": "import { Meta, Markdown } from '@storybook/addon-docs/blocks'\n\nimport guide from '../../../themes/guidance/component-layer.md?raw'\nimport adapter from '../../../themes/guidance/adapters/web-css.md?raw'\n\n<Meta title=\"Design tokens/Component layer\" />\n\n<Markdown>{guide}</Markdown>\n\n---\n\n<Markdown>{adapter}</Markdown>\n",
+          "summary": "---"
+        }
+      }
+    }
+  }
+}

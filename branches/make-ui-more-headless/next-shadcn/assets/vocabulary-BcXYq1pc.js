@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t,n;function r(){return(r=e((()=>{t=[`borderColorArray`,`bkgColorArray`,`cScale`,`cScaleInv`,`cScaleLabel`,`seriesColorArray`,`plotColorArray`,`git`,`gitInv`,`gitBranchLabel`],n=RegExp(`^(${t.join(`|`)})(0|[1-9]\\d?)$`)})))()}export{t as n,r,n as t};

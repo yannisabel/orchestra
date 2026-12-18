@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "path": "./src/components/card/card.stories.tsx",
+      "import": "import { Button } from '@/components/ui/button';\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';\nimport { Input } from '@/components/ui/input';",
+      "stories": {
+        "components-card--default": {
+          "id": "components-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Card>\n    <CardHeader>\n      <CardTitle>Design tokens</CardTitle>\n      <CardDescription>Roles and states, in light and dark.</CardDescription>\n    </CardHeader>\n    <CardContent>\n      A card sits on the raised surface, so its text and border follow the\n      theme.\n    </CardContent>\n  </Card>\n);",
+          "template": [
+            "const Default = () => (\n  <Card>\n    <CardHeader>\n      <CardTitle>Design tokens</CardTitle>\n      <CardDescription>Roles and states, in light and dark.</CardDescription>\n    </CardHeader>\n    <CardContent>\n      A card sits on the raised surface, so its text and border follow the\n      theme.\n    </CardContent>\n  </Card>\n);"
+          ]
+        },
+        "components-card--with-form": {
+          "id": "components-card--with-form",
+          "name": "With Form",
+          "snippet": "const WithForm = () => (\n  <Card>\n    <CardHeader>\n      <CardTitle>Subscribe</CardTitle>\n      <CardDescription>Get updates when the tokens change.</CardDescription>\n    </CardHeader>\n    <CardContent>\n      <label htmlFor=\"card-email\" className=\"mb-2 block text-sm font-medium\">\n        Email\n      </label>\n      <Input id=\"card-email\" type=\"email\" placeholder=\"name@example.com\" />\n    </CardContent>\n    <CardFooter>\n      <Button>Subscribe</Button>\n      <Button variant=\"ghost\">Cancel</Button>\n    </CardFooter>\n  </Card>\n);",
+          "template": [
+            "const WithForm = () => (\n  <Card>\n    <CardHeader>\n      <CardTitle>Subscribe</CardTitle>\n      <CardDescription>Get updates when the tokens change.</CardDescription>\n    </CardHeader>\n    <CardContent>\n      <label htmlFor=\"card-email\" className=\"mb-2 block text-sm font-medium\">\n        Email\n      </label>\n      <Input id=\"card-email\" type=\"email\" placeholder=\"name@example.com\" />\n    </CardContent>\n    <CardFooter>\n      <Button>Subscribe</Button>\n      <Button variant=\"ghost\">Cancel</Button>\n    </CardFooter>\n  </Card>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

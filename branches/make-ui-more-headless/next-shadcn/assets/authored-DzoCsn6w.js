@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{g as t,l as n}from"./style-DjYl3w97.js";function r(e){let t=e.themeVariables,r=new Set;if(typeof t!=`object`||!t)return r;for(let[e,i]of Object.entries(t))typeof i==`string`&&n(i)!==void 0&&r.add(e);return r}function i(){return(i=e((()=>{t()})))()}export{i as n,r as t};

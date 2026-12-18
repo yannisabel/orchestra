@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "name": "components-select",
+      "docs": {
+        "components-select--docs": {
+          "id": "components-select--docs",
+          "name": "Docs",
+          "path": "./src/components/select/select.mdx",
+          "title": "Components/Select",
+          "content": "import { Meta, Canvas, Markdown } from '@storybook/addon-docs/blocks'\n\nimport * as Stories from './select.stories'\nimport readme from './README.md?raw'\n\n<Meta of={Stories} />\n\n<Markdown>{readme}</Markdown>\n\n## Default\n\n<Canvas of={Stories.Default} />\n\n## Grouped options\n\n<Canvas of={Stories.Grouped} />\n\n## Small\n\n<Canvas of={Stories.Small} />\n\n## Disabled\n\n<Canvas of={Stories.Disabled} />\n\n## Invalid\n\n<Canvas of={Stories.Invalid} />\n",
+          "summary": "## Default ## Grouped options ## Small ## Disabled ## Invalid"
+        }
+      }
+    }
+  }
+}

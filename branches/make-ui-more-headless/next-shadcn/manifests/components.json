@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-alert.json#/components/components-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-alert.json#/components/components-alert"
+      },
+      "docs": {
+        "components-alert--docs": {
+          "id": "components-alert--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/components-alert.json#/components/components-alert/docs/components-alert--docs"
+          },
+          "summary": "## Info ## Success ## Warning ## Error ## All variants ## Props"
+        }
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      },
+      "docs": {
+        "components-button--docs": {
+          "id": "components-button--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/components-button.json#/components/components-button/docs/components-button--docs"
+          },
+          "summary": "## Variants ## Sizes ## Disabled ## With an icon ## As a Next.js link ## Props"
+        }
+      }
+    },
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-card.json#/components/components-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-card.json#/components/components-card"
+      },
+      "docs": {
+        "components-card--docs": {
+          "id": "components-card--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/components-card.json#/components/components-card/docs/components-card--docs"
+          },
+          "summary": "## Default ## With a form"
+        }
+      }
+    },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      },
+      "docs": {
+        "components-checkbox--docs": {
+          "id": "components-checkbox--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/components-checkbox.json#/components/components-checkbox/docs/components-checkbox--docs"
+          },
+          "summary": "## Default ## Checked ## Indeterminate ## Disabled ## Group ## Props"
+        }
+      }
+    },
+    "components-input": {
+      "id": "components-input",
+      "name": "Input",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-input.json#/components/components-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-input.json#/components/components-input"
+      },
+      "docs": {
+        "components-input--docs": {
+          "id": "components-input--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/components-input.json#/components/components-input/docs/components-input--docs"
+          },
+          "summary": "## With a label ## Disabled ## Read only ## Invalid ## Props"
+        }
+      }
+    },
+    "components-select": {
+      "id": "components-select",
+      "name": "Select",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-select.json#/components/components-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-select.json#/components/components-select"
+      },
+      "docs": {
+        "components-select--docs": {
+          "id": "components-select--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/components-select.json#/components/components-select/docs/components-select--docs"
+          },
+          "summary": "## Default ## Grouped options ## Small ## Disabled ## Invalid"
+        }
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

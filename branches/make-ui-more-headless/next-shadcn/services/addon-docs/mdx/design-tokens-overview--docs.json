@@ -1,0 +1,17 @@
+{
+  "components": {
+    "design-tokens-overview--docs": {
+      "id": "design-tokens-overview--docs",
+      "name": "design-tokens-overview--docs",
+      "docs": {
+        "design-tokens-overview--docs": {
+          "id": "design-tokens-overview--docs",
+          "name": "Docs",
+          "path": "./src/docs/tokens.mdx",
+          "title": "Design tokens/Overview",
+          "content": "import { Meta, Markdown } from '@storybook/addon-docs/blocks'\n\nimport readme from '../../../themes/README.md?raw'\n\n<Meta title=\"Design tokens/Overview\" />\n\n{/* Consumer-facing part only: maintainer sections (rules, build, AI guidance) stay in the repo. */}\n\n<Markdown>{readme.split('### Design token rules')[0]}</Markdown>\n"
+        }
+      }
+    }
+  }
+}

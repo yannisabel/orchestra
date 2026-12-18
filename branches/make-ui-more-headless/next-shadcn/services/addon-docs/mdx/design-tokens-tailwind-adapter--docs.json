@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-tailwind-adapter--docs": {
+      "id": "design-tokens-tailwind-adapter--docs",
+      "name": "design-tokens-tailwind-adapter--docs",
+      "docs": {
+        "design-tokens-tailwind-adapter--docs": {
+          "id": "design-tokens-tailwind-adapter--docs",
+          "name": "Docs",
+          "path": "./src/docs/tailwind-adapter.mdx",
+          "title": "Design tokens/Tailwind adapter",
+          "content": "import { Meta, Source } from '@storybook/addon-docs/blocks'\n\nimport adapter from '../styles/orchestra-theme.css?raw'\n\n<Meta title=\"Design tokens/Tailwind adapter\" />\n\n# Tailwind adapter\n\n`src/styles/orchestra-theme.css` maps Orchestra semantic tokens to Tailwind colors, so components read `bg-field` and `text-field-fg-muted` instead of long `var(--orchestra-...)` values. Every value is a `var()` of an Orchestra token, so it follows the active theme.\n\n<Source code={adapter} language=\"css\" />\n",
+          "summary": "# Tailwind adapter `src/styles/orchestra-theme.css` maps Orchestra semantic tokens to Tail..."
+        }
+      }
+    }
+  }
+}

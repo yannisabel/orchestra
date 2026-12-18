@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "components-checkbox",
+      "docs": {
+        "components-checkbox--docs": {
+          "id": "components-checkbox--docs",
+          "name": "Docs",
+          "path": "./src/components/checkbox/checkbox.mdx",
+          "title": "Components/Checkbox",
+          "content": "import { Meta, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks'\n\nimport * as Stories from './checkbox.stories'\nimport readme from './README.md?raw'\n\n<Meta of={Stories} />\n\n<Markdown>{readme}</Markdown>\n\n## Default\n\n<Canvas of={Stories.Default} />\n\n## Checked\n\n<Canvas of={Stories.Checked} />\n\n## Indeterminate\n\n<Canvas of={Stories.Indeterminate} />\n\n## Disabled\n\n<Canvas of={Stories.Disabled} />\n\n## Group\n\n<Canvas of={Stories.Group} />\n\n## Props\n\n<Controls of={Stories.Default} />\n",
+          "summary": "## Default ## Checked ## Indeterminate ## Disabled ## Group ## Props"
+        }
+      }
+    }
+  }
+}
