@@ -1,0 +1,18 @@
+{
+  "components": {
+    "adapters-tailwind--docs": {
+      "id": "adapters-tailwind--docs",
+      "name": "adapters-tailwind--docs",
+      "docs": {
+        "adapters-tailwind--docs": {
+          "id": "adapters-tailwind--docs",
+          "name": "Docs",
+          "path": "./src/docs/tailwind-adapter.mdx",
+          "title": "Adapters/Tailwind",
+          "content": "import { Meta, Source } from '@storybook/addon-docs/blocks'\n\nimport adapter from '../styles/orchestra-theme.css?raw'\n\n<Meta title=\"Adapters/Tailwind\" />\n\n# Tailwind adapter\n\n`src/styles/orchestra-theme.css` maps Orchestra semantic tokens to Tailwind colors, so components read `bg-field` and `text-field-fg-muted` instead of long `var(--orchestra-...)` values. Every value is a `var()` of an Orchestra token, so it follows the active theme.\n\n## How to adapt tokens to Tailwind\n\n1. Import the light and dark theme CSS once, in the global stylesheet.\n2. Map each semantic token you need to a color in `@theme inline`, as this file does.\n3. Use the mapped names in components. Token gaps stay as local values until Orchestra adds the tokens.\n4. Check contrast in both themes.\n\n<Source code={adapter} language=\"css\" />\n",
+          "summary": "# Tailwind adapter `src/styles/orchestra-theme.css` maps Orchestra semantic tokens to Tail..."
+        }
+      }
+    }
+  }
+}

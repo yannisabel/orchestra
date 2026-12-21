@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,a as r,b as i,o as a,s as o}from"./blocks-C3SZI6Hn.js";function s(e){let t={em:`em`,p:`p`,...n(),...e.components};return l.jsxs(l.Fragment,{children:[l.jsxs(t.p,{children:[`// Drop the YAML frontmatter so only the guide body is rendered.
+const guide = skill.replace(/^---[\\s\\S]`,l.jsx(t.em,{children:`?---\\s`}),`/, '')`]}),`
+`,l.jsx(a,{title:`Adapters/Writing an adapter`}),`
+`,l.jsx(r,{children:guide})]})}function c(e={}){let{wrapper:t}={...n(),...e.components};return t?l.jsx(t,{...e,children:l.jsx(s,{...e})}):s(e)}var l;function u(){return(u=e((()=>{l=i(),t(),o()})))()}u();export{c as default};
