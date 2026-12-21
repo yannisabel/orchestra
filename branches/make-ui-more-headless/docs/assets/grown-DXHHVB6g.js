@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e,t){let r=t&&t.width>e.width+n?t.width:e.width,i=t&&t.height>e.height+n?t.height:e.height;return{width:r,height:i,dx:(r-e.width)/2,dy:(i-e.height)/2}}var n;function r(){return(r=e((()=>{n=.01})))()}export{r as n,t};

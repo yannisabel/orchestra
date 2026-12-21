@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,t as n}from"./canvas-CniXR8wh.js";import{i as r,r as i}from"./draw-CrapzztX.js";function a(e,t,r){let a=new n(0,0,r.styleCells);return i(a,0,0,t.text),a.ownership?.finish(0,0,[]),a.toString()}function o(){return(o=e((()=>{t(),r()})))()}o();export{a as ascii};

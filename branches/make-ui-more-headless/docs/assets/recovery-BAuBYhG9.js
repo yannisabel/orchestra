@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{r as t,t as n}from"./tokens-DbNWEa58.js";function r(e,t){e.recovering();let r=e.start,i=r;for(;e.kind!==n.EOF&&t[e.kind]!==1;)i=e.end,e.next();return{start:r,end:i}}function i(){return(i=e((()=>{t()})))()}export{r as n,i as t};

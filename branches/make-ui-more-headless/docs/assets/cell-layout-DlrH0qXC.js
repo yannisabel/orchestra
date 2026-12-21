@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e,t,n){return(t.units[`@mermaid-js/core/cell-layout`]??n)(e,t)}var n;function r(){return(r=e((()=>{n=`@mermaid-js/core/cell-layout`})))()}export{r as n,t as r,n as t};

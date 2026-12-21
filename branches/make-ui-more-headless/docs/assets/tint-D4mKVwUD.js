@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t,n;function r(){return(r=e((()=>{t=(e,t=16)=>`slot(bkgColorArray, ${e}, mix(background, borderColorArray${e}, ${t}%))`,n=e=>`slot(borderColorArray, ${e}, nodeBorder)`})))()}export{n,t as r,r as t};
