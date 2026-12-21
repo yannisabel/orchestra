@@ -10,13 +10,13 @@
       "title": "Design tokens/Component layer",
       "summary": "---"
     },
-    "design-tokens-component-tokens-generator--docs": {
-      "id": "design-tokens-component-tokens-generator--docs",
+    "design-tokens-design-tokens-cli--docs": {
+      "id": "design-tokens-design-tokens-cli--docs",
       "name": "Docs",
       "mdx": {
-        "$ref": "../services/addon-docs/mdx/design-tokens-component-tokens-generator--docs.json#/components/design-tokens-component-tokens-generator--docs/docs/design-tokens-component-tokens-generator--docs"
+        "$ref": "../services/addon-docs/mdx/design-tokens-design-tokens-cli--docs.json#/components/design-tokens-design-tokens-cli--docs/docs/design-tokens-design-tokens-cli--docs"
       },
-      "title": "Design tokens/Component tokens generator"
+      "title": "Design tokens/Design tokens CLI"
     },
     "introduction--docs": {
       "id": "introduction--docs",
