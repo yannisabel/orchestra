@@ -1,0 +1,1202 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root, :host, .orchestra-theme--light { color-scheme: light; }
+
+:root, :host, .orchestra-theme--light {
+  --orchestra-elevation-raised: 0px 0px 0px 1px #d1d9e040, 0px 6px 12px -3px #25292e0a, 0px 6px 18px 0px #25292e1f;
+  --orchestra-elevation-popover: 0px 8px 16px -4px #25292e14, 0px 4px 32px -4px #25292e14, 0px 24px 48px -12px #25292e14, 0px 48px 96px -24px #25292e14;
+  --orchestra-color-global-primary-container-default: #7639b6;
+  --orchestra-color-global-primary-content-default: #ffffff;
+  --orchestra-color-global-secondary-container-default: #d6d2dd;
+  --orchestra-color-global-secondary-content-default: #0c0a11;
+  --orchestra-color-global-page-container-default: #ffffff;
+  --orchestra-color-global-page-content-default: #17141c;
+  --orchestra-color-global-page-content-muted: #65616b;
+  --orchestra-color-global-page-border-default: #827e88;
+  --orchestra-color-global-raised-container-default: #f7f3ff;
+  --orchestra-color-global-raised-content-default: #17141c;
+  --orchestra-color-global-raised-content-muted: #65616b;
+  --orchestra-color-global-raised-border-default: #827e88;
+  --orchestra-color-surface-code-container-default: #f7f3ff;
+  --orchestra-color-surface-code-content-default: #17141c;
+  --orchestra-color-surface-code-content-comment: #65616b;
+  --orchestra-color-surface-code-content-keyword: #7639b6;
+  --orchestra-color-surface-code-content-string: #1c772b;
+  --orchestra-color-surface-code-content-number: #7d6000;
+  --orchestra-color-surface-code-content-function: #007198;
+  --orchestra-color-surface-code-content-attribute: #a43a3a;
+  --orchestra-color-surface-code-border-default: #827e88;
+  --orchestra-color-feedback-error-container-default: #ffebe8;
+  --orchestra-color-feedback-error-content-default: #7c2526;
+  --orchestra-color-feedback-error-border-default: #a43a3a;
+  --orchestra-color-feedback-success-container-default: #e4fde5;
+  --orchestra-color-feedback-success-content-default: #095719;
+  --orchestra-color-feedback-success-border-default: #1c772b;
+  --orchestra-color-feedback-warning-container-default: #fef5d7;
+  --orchestra-color-feedback-warning-content-default: #5c4500;
+  --orchestra-color-feedback-warning-border-default: #7d6000;
+  --orchestra-color-feedback-info-container-default: #dafcff;
+  --orchestra-color-feedback-info-content-default: #005272;
+  --orchestra-color-feedback-info-border-default: #007198;
+  --orchestra-color-edition-field-container-default: #f7f3ff;
+  --orchestra-color-edition-field-container-hover: #e9e6f1;
+  --orchestra-color-edition-field-container-active: #d6d2dd;
+  --orchestra-color-edition-field-container-disabled: #d6d2dd;
+  --orchestra-color-edition-field-container-readonly: #e9e6f1;
+  --orchestra-color-edition-field-content-default: #17141c;
+  --orchestra-color-edition-field-content-hover: #17141c;
+  --orchestra-color-edition-field-content-active: #0c0a11;
+  --orchestra-color-edition-field-content-disabled: #65616b;
+  --orchestra-color-edition-field-content-readonly: #49464f;
+  --orchestra-color-edition-field-content-muted: #65616b; /** Placeholder and hint text. Readable on the default, hover, active and readonly fills. */
+  --orchestra-color-edition-field-border-default: #827e88;
+  --orchestra-color-edition-field-border-hover: #65616b;
+  --orchestra-color-edition-field-border-active: #49464f;
+  --orchestra-color-edition-field-border-disabled: #bfbcc7;
+  --orchestra-color-edition-field-border-readonly: #827e88;
+  --orchestra-color-action-tertiary-content-default: #17141c;
+  --orchestra-color-action-tertiary-content-hover: #17141c;
+  --orchestra-color-action-tertiary-content-disabled: #827e88;
+  --orchestra-color-action-tertiary-content-active: #0c0a11;
+  --orchestra-color-action-tertiary-content-readonly: #65616b;
+  --orchestra-color-action-tertiary-container-default: rgba(0, 0, 0, 0);
+  --orchestra-color-action-tertiary-container-hover: #e9e6f1;
+  --orchestra-color-action-tertiary-container-active: #d6d2dd;
+  --orchestra-color-action-tertiary-container-disabled: rgba(0, 0, 0, 0);
+  --orchestra-color-action-tertiary-container-readonly: rgba(0, 0, 0, 0);
+  --orchestra-color-action-inline-content-default: #005272;
+  --orchestra-color-action-inline-content-hover: #00364e;
+  --orchestra-color-action-inline-content-active: #001b2b;
+  --orchestra-color-action-primary-container-default: #7639b6;
+  --orchestra-color-action-primary-container-hover: #5b1496;
+  --orchestra-color-action-primary-container-active: #3f0073;
+  --orchestra-color-action-primary-container-disabled: #bf9df1;
+  --orchestra-color-action-primary-container-readonly: #ab83e2;
+  --orchestra-color-action-primary-content-default: #ffffff;
+  --orchestra-color-action-primary-content-hover: #ffffff;
+  --orchestra-color-action-primary-content-active: #ffffff;
+  --orchestra-color-action-primary-content-disabled: #feeaff;
+  --orchestra-color-action-primary-content-readonly: #0c0a11;
+  --orchestra-color-action-secondary-container-default: #d6d2dd;
+  --orchestra-color-action-secondary-container-hover: #bfbcc7;
+  --orchestra-color-action-secondary-container-active: #a09ca7;
+  --orchestra-color-action-secondary-container-disabled: #ffffff;
+  --orchestra-color-action-secondary-container-readonly: #49464f;
+  --orchestra-color-action-secondary-content-default: #0c0a11;
+  --orchestra-color-action-secondary-content-hover: #0c0a11;
+  --orchestra-color-action-secondary-content-active: #000000;
+  --orchestra-color-action-secondary-content-disabled: #827e88;
+  --orchestra-color-action-secondary-content-readonly: #ffffff;
+  --orchestra-color-action-toggle-off-container-default: #f7f3ff;
+  --orchestra-color-action-toggle-off-container-hover: #d3b7ff;
+  --orchestra-color-action-toggle-off-container-active: #bf9df1;
+  --orchestra-color-action-toggle-off-container-disabled: #a09ca7;
+  --orchestra-color-action-toggle-off-container-highlight: #7639b6;
+  --orchestra-color-action-toggle-off-content-default: #17141c;
+  --orchestra-color-action-toggle-off-content-disabled: #49464f;
+  --orchestra-color-action-toggle-off-content-highlight: #ffffff;
+  --orchestra-color-action-toggle-off-content-active: #17141c;
+  --orchestra-color-action-toggle-off-content-hover: #17141c;
+  --orchestra-color-action-toggle-off-border-default: #2f2c34;
+  --orchestra-color-action-toggle-off-border-disabled: #827e88;
+  --orchestra-color-action-toggle-off-border-highlight: #17141c;
+  --orchestra-color-action-toggle-off-border-active: #17141c;
+  --orchestra-color-action-toggle-off-border-hover: #17141c;
+  --orchestra-color-action-toggle-on-container-default: #7639b6;
+  --orchestra-color-action-toggle-on-container-hover: #5b1496;
+  --orchestra-color-action-toggle-on-container-active: #3f0073;
+  --orchestra-color-action-toggle-on-container-disabled: #a09ca7;
+  --orchestra-color-action-toggle-on-container-highlight: #ab83e2;
+  --orchestra-color-action-toggle-on-content-highlight: #0c0a11;
+  --orchestra-color-action-toggle-on-content-disabled: #ffffff;
+  --orchestra-color-action-toggle-on-content-hover: #e9e6f1;
+  --orchestra-color-action-toggle-on-content-active: #e9e6f1;
+  --orchestra-color-action-toggle-on-content-default: #e9e6f1;
+  --orchestra-color-action-toggle-on-border-disabled: #bfbcc7;
+  --orchestra-color-action-toggle-on-border-highlight: #915ecf;
+  --orchestra-color-action-toggle-on-border-active: #65616b;
+  --orchestra-color-action-toggle-on-border-hover: #65616b;
+  --orchestra-color-action-toggle-on-border-default: #827e88;
+  --orchestra-color-brand-default: #7639b6;
+  --orchestra-color-brand-hover: #5b1496;
+  --orchestra-color-brand-disabled: #ab83e2;
+  --orchestra-color-brand-highlight: #ab83e2;
+  --orchestra-color-brand-active: #3f0073;
+  --orchestra-color-brand-readonly: #ab83e2;
+  --orchestra-font-text-font-family-sans: ui-sans-serif, system-ui, sans-serif;
+  --orchestra-font-text-font-size-caption: 0.75rem;
+  --orchestra-font-text-font-size-paragraph: 1rem;
+  --orchestra-font-text-font-size-title-1: 3rem;
+  --orchestra-font-text-font-size-title-2: 2.5rem;
+  --orchestra-font-text-font-size-title-3: 2rem;
+  --orchestra-font-text-font-size-title-4: 1.75rem;
+  --orchestra-font-text-font-size-title-5: 1.5rem;
+  --orchestra-font-text-font-size-title-6: 1.25rem;
+  --orchestra-font-text-line-height-caption: 1rem;
+  --orchestra-font-text-line-height-paragraph: 1.25rem;
+  --orchestra-font-text-line-height-title-1: 3.25rem;
+  --orchestra-font-text-line-height-title-2: 2.75rem;
+  --orchestra-font-text-line-height-title-3: 2.25rem;
+  --orchestra-font-text-line-height-title-4: 2rem;
+  --orchestra-font-text-line-height-title-5: 1.75rem;
+  --orchestra-font-text-line-height-title-6: 1.5rem;
+  --orchestra-font-text-font-weight-caption: 400;
+  --orchestra-font-text-font-weight-paragraph: 400;
+  --orchestra-font-text-font-weight-title-1: 700;
+  --orchestra-font-text-font-weight-title-2: 700;
+  --orchestra-font-text-font-weight-title-3: 700;
+  --orchestra-font-text-font-weight-title-4: 600;
+  --orchestra-font-text-font-weight-title-5: 600;
+  --orchestra-font-text-font-weight-title-6: 600;
+  --orchestra-font-text-letter-spacing-caption: 0.02em;
+  --orchestra-font-text-letter-spacing-paragraph: 0em;
+  --orchestra-font-text-letter-spacing-title-1: -0.02em;
+  --orchestra-font-text-letter-spacing-title-2: -0.02em;
+  --orchestra-font-text-letter-spacing-title-3: -0.02em;
+  --orchestra-font-text-letter-spacing-title-4: 0em;
+  --orchestra-font-text-letter-spacing-title-5: 0em;
+  --orchestra-font-text-letter-spacing-title-6: 0em;
+  --orchestra-font-code-font-family-mono: ui-monospace, Menlo, Monaco, 'Cascadia Mono', monospace;
+  --orchestra-spacing-edition-field-container-inline: 0.75rem;
+  --orchestra-spacing-surface-code-container: 0.5rem; /** Padding inside code surfaces: code blocks and terminal output. */
+  --orchestra-spacing-action-primary-container: 0.5rem;
+  --orchestra-spacing-action-primary-content: 0.5rem;
+  --orchestra-spacing-action-primary-small: 0.25rem;
+  --orchestra-spacing-action-primary-medium: 0.5rem;
+  --orchestra-spacing-action-primary-large: 1rem;
+  --orchestra-spacing-action-secondary-container: 0.5rem;
+  --orchestra-spacing-action-secondary-content: 0.5rem;
+  --orchestra-spacing-action-secondary-small: 0.25rem;
+  --orchestra-spacing-action-secondary-medium: 0.5rem;
+  --orchestra-spacing-action-secondary-large: 1rem;
+  --orchestra-spacing-action-tertiary-content: 0.5rem;
+  --orchestra-spacing-action-tertiary-container: 0.5rem;
+  --orchestra-spacing-action-tertiary-small: 0.25rem;
+  --orchestra-spacing-action-tertiary-medium: 0.5rem;
+  --orchestra-spacing-action-tertiary-large: 1rem;
+  --orchestra-radius-edition-field-container: 0.375rem;
+  --orchestra-radius-selection-container: 0.1875rem;
+  --orchestra-radius-surface-code-container: 0.25rem; /** Corner radius of code surfaces: inline code, code blocks and terminal output. */
+  --orchestra-radius-action-primary-container: 0.5rem;
+  --orchestra-radius-action-secondary-container: 0.5rem;
+  --orchestra-radius-action-tertiary-container: 0.5rem;
+  --orchestra-size-edition-field-border-width-default: 0.0625rem;
+  --orchestra-size-edition-field-container-medium: 2rem;
+  --orchestra-size-selection-container: 1rem;
+  --orchestra-size-surface-code-border-width: 0.0625rem; /** Border width of code surfaces: inline code, code blocks and terminal output. */
+  --orchestra-size-action-primary-border-width-default: 0.125rem;
+  --orchestra-size-action-primary-border-width-hover: 0.125rem;
+  --orchestra-size-action-primary-border-width-disabled: 0.125rem;
+  --orchestra-size-action-primary-border-width-active: 0.125rem;
+  --orchestra-size-action-primary-border-width-readonly: 0.125rem;
+  --orchestra-size-action-secondary-border-width-default: 0.125rem;
+  --orchestra-size-action-secondary-border-width-hover: 0.125rem;
+  --orchestra-size-action-secondary-border-width-disabled: 0.125rem;
+  --orchestra-size-action-secondary-border-width-highlight: 0.125rem;
+  --orchestra-size-action-secondary-border-width-active: 0.125rem;
+  --orchestra-size-action-secondary-border-width-readonly: 0.125rem;
+  --orchestra-size-action-common-container-large: 2.5rem;
+  --orchestra-size-action-common-container-medium: 2.25rem;
+  --orchestra-size-action-common-container-small: 2rem;
+  --orchestra-size-action-common-content-large: 1.5rem;
+  --orchestra-size-action-common-content-medium: 1.25rem;
+  --orchestra-size-action-common-content-small: 1rem;
+}
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:host, .orchestra-theme--dark { color-scheme: dark; }
+
+:host, .orchestra-theme--dark {
+  --orchestra-elevation-raised: 0px 0px 0px 1px #d1d9e040, 0px 6px 12px -3px #25292e0a, 0px 6px 18px 0px #25292e1f;
+  --orchestra-elevation-popover: 0px 8px 16px -4px #25292e14, 0px 4px 32px -4px #25292e14, 0px 24px 48px -12px #25292e14, 0px 48px 96px -24px #25292e14;
+  --orchestra-color-global-primary-container-default: #7639b6;
+  --orchestra-color-global-primary-content-default: #feeaff;
+  --orchestra-color-global-secondary-container-default: #49464f;
+  --orchestra-color-global-secondary-content-default: #e9e6f1;
+  --orchestra-color-global-page-container-default: #0c0a11;
+  --orchestra-color-global-page-content-default: #e9e6f1;
+  --orchestra-color-global-page-content-muted: #bfbcc7;
+  --orchestra-color-global-page-border-default: #827e88;
+  --orchestra-color-global-raised-container-default: #2f2c34;
+  --orchestra-color-global-raised-content-default: #e9e6f1;
+  --orchestra-color-global-raised-content-muted: #bfbcc7;
+  --orchestra-color-global-raised-border-default: #827e88;
+  --orchestra-color-surface-code-container-default: #2f2c34;
+  --orchestra-color-surface-code-content-default: #e9e6f1;
+  --orchestra-color-surface-code-content-comment: #a09ca7;
+  --orchestra-color-surface-code-content-keyword: #bf9df1;
+  --orchestra-color-surface-code-content-string: #8bd28f;
+  --orchestra-color-surface-code-content-number: #d6bd60;
+  --orchestra-color-surface-code-content-function: #63cdf2;
+  --orchestra-color-surface-code-content-attribute: #ff9e99;
+  --orchestra-color-surface-code-border-default: #827e88;
+  --orchestra-color-feedback-error-container-default: #1a0404;
+  --orchestra-color-feedback-error-content-default: #ff9e99;
+  --orchestra-color-feedback-error-border-default: #e97873;
+  --orchestra-color-feedback-success-container-default: #010f02;
+  --orchestra-color-feedback-success-content-default: #8bd28f;
+  --orchestra-color-feedback-success-border-default: #60b567;
+  --orchestra-color-feedback-warning-container-default: #110a00;
+  --orchestra-color-feedback-warning-content-default: #d6bd60;
+  --orchestra-color-feedback-warning-border-default: #ba9c1b;
+  --orchestra-color-feedback-info-container-default: #000e17;
+  --orchestra-color-feedback-info-content-default: #63cdf2;
+  --orchestra-color-feedback-info-border-default: #0aafd9;
+  --orchestra-color-edition-field-container-default: #2f2c34;
+  --orchestra-color-edition-field-container-hover: #2f2c34;
+  --orchestra-color-edition-field-container-active: #49464f;
+  --orchestra-color-edition-field-container-disabled: #0c0a11;
+  --orchestra-color-edition-field-container-readonly: #0c0a11;
+  --orchestra-color-edition-field-content-default: #e9e6f1;
+  --orchestra-color-edition-field-content-hover: #f7f3ff;
+  --orchestra-color-edition-field-content-active: #d3b7ff;
+  --orchestra-color-edition-field-content-disabled: #827e88;
+  --orchestra-color-edition-field-content-readonly: #bfbcc7;
+  --orchestra-color-edition-field-content-muted: #d6d2dd; /** Placeholder and hint text. Readable on the default, hover, active and readonly fills. */
+  --orchestra-color-edition-field-border-default: #827e88;
+  --orchestra-color-edition-field-border-hover: #a09ca7;
+  --orchestra-color-edition-field-border-active: #bf9df1;
+  --orchestra-color-edition-field-border-disabled: #49464f;
+  --orchestra-color-edition-field-border-readonly: #827e88;
+  --orchestra-color-action-tertiary-content-default: #d6d2dd;
+  --orchestra-color-action-tertiary-content-hover: #d6d2dd;
+  --orchestra-color-action-tertiary-content-disabled: #a09ca7;
+  --orchestra-color-action-tertiary-content-active: #d6d2dd;
+  --orchestra-color-action-tertiary-content-readonly: #a09ca7;
+  --orchestra-color-action-tertiary-container-default: #17141c;
+  --orchestra-color-action-tertiary-container-hover: #2f2c34;
+  --orchestra-color-action-tertiary-container-active: #17141c;
+  --orchestra-color-action-tertiary-container-disabled: rgba(0, 0, 0, 0);
+  --orchestra-color-action-tertiary-container-readonly: rgba(0, 0, 0, 0);
+  --orchestra-color-action-inline-content-default: #8fe2ff;
+  --orchestra-color-action-inline-content-hover: #63cdf2;
+  --orchestra-color-action-inline-content-active: #0aafd9;
+  --orchestra-color-action-primary-container-default: #7639b6;
+  --orchestra-color-action-primary-container-hover: #5b1496;
+  --orchestra-color-action-primary-container-active: #3f0073;
+  --orchestra-color-action-primary-container-disabled: #3f0073;
+  --orchestra-color-action-primary-container-readonly: #7639b6;
+  --orchestra-color-action-primary-content-default: #feeaff;
+  --orchestra-color-action-primary-content-hover: #feeaff;
+  --orchestra-color-action-primary-content-active: #feeaff;
+  --orchestra-color-action-primary-content-disabled: #65616b;
+  --orchestra-color-action-primary-content-readonly: #d6d2dd;
+  --orchestra-color-action-secondary-container-default: #49464f;
+  --orchestra-color-action-secondary-container-hover: #2f2c34;
+  --orchestra-color-action-secondary-container-active: #17141c;
+  --orchestra-color-action-secondary-container-disabled: #17141c;
+  --orchestra-color-action-secondary-container-readonly: #2f2c34;
+  --orchestra-color-action-secondary-content-default: #e9e6f1;
+  --orchestra-color-action-secondary-content-hover: #f7f3ff;
+  --orchestra-color-action-secondary-content-active: #ffffff;
+  --orchestra-color-action-secondary-content-disabled: #827e88;
+  --orchestra-color-action-secondary-content-readonly: #bfbcc7;
+  --orchestra-color-action-toggle-off-container-default: rgba(0, 0, 0, 0);
+  --orchestra-color-action-toggle-off-container-disabled: rgba(0, 0, 0, 0);
+  --orchestra-color-action-toggle-off-container-highlight: #7639b6;
+  --orchestra-color-action-toggle-off-container-active: #2f2c34;
+  --orchestra-color-action-toggle-off-container-hover: #49464f;
+  --orchestra-color-action-toggle-off-content-disabled: #827e88;
+  --orchestra-color-action-toggle-off-content-highlight: #d6d2dd;
+  --orchestra-color-action-toggle-off-content-active: #d6d2dd;
+  --orchestra-color-action-toggle-off-content-hover: #bfbcc7;
+  --orchestra-color-action-toggle-off-content-default: #bfbcc7;
+  --orchestra-color-action-toggle-off-border-highlight: #a09ca7;
+  --orchestra-color-action-toggle-off-border-disabled: #49464f;
+  --orchestra-color-action-toggle-off-border-active: #bfbcc7;
+  --orchestra-color-action-toggle-off-border-hover: #bfbcc7;
+  --orchestra-color-action-toggle-off-border-default: #827e88;
+  --orchestra-color-action-toggle-on-container-disabled: #49464f;
+  --orchestra-color-action-toggle-on-container-default: #7639b6;
+  --orchestra-color-action-toggle-on-container-active: #5b1496;
+  --orchestra-color-action-toggle-on-container-highlight: #ab83e2;
+  --orchestra-color-action-toggle-on-container-hover: #7639b6;
+  --orchestra-color-action-toggle-on-content-highlight: #0c0a11;
+  --orchestra-color-action-toggle-on-content-disabled: #17141c;
+  --orchestra-color-action-toggle-on-content-active: #d6d2dd;
+  --orchestra-color-action-toggle-on-content-hover: #d6d2dd;
+  --orchestra-color-action-toggle-on-content-default: #d6d2dd;
+  --orchestra-color-action-toggle-on-border-disabled: #827e88;
+  --orchestra-color-action-toggle-on-border-highlight: #ab83e2;
+  --orchestra-color-action-toggle-on-border-active: #d6d2dd;
+  --orchestra-color-action-toggle-on-border-hover: #d6d2dd;
+  --orchestra-color-action-toggle-on-border-default: #d6d2dd;
+  --orchestra-color-brand-default: #7639b6;
+  --orchestra-color-brand-hover: #25004d;
+  --orchestra-color-brand-disabled: #49464f;
+  --orchestra-color-brand-highlight: #ab83e2;
+  --orchestra-color-brand-active: #25004d;
+  --orchestra-color-brand-readonly: #5b1496;
+  --orchestra-font-text-font-family-sans: ui-sans-serif, system-ui, sans-serif;
+  --orchestra-font-text-font-size-caption: 0.75rem;
+  --orchestra-font-text-font-size-paragraph: 1rem;
+  --orchestra-font-text-font-size-title-1: 3rem;
+  --orchestra-font-text-font-size-title-2: 2.5rem;
+  --orchestra-font-text-font-size-title-3: 2rem;
+  --orchestra-font-text-font-size-title-4: 1.75rem;
+  --orchestra-font-text-font-size-title-5: 1.5rem;
+  --orchestra-font-text-font-size-title-6: 1.25rem;
+  --orchestra-font-text-line-height-caption: 1rem;
+  --orchestra-font-text-line-height-paragraph: 1.25rem;
+  --orchestra-font-text-line-height-title-1: 3.25rem;
+  --orchestra-font-text-line-height-title-2: 2.75rem;
+  --orchestra-font-text-line-height-title-3: 2.25rem;
+  --orchestra-font-text-line-height-title-4: 2rem;
+  --orchestra-font-text-line-height-title-5: 1.75rem;
+  --orchestra-font-text-line-height-title-6: 1.5rem;
+  --orchestra-font-text-font-weight-caption: 400;
+  --orchestra-font-text-font-weight-paragraph: 400;
+  --orchestra-font-text-font-weight-title-1: 700;
+  --orchestra-font-text-font-weight-title-2: 700;
+  --orchestra-font-text-font-weight-title-3: 700;
+  --orchestra-font-text-font-weight-title-4: 600;
+  --orchestra-font-text-font-weight-title-5: 600;
+  --orchestra-font-text-font-weight-title-6: 600;
+  --orchestra-font-text-letter-spacing-caption: 0.02em;
+  --orchestra-font-text-letter-spacing-paragraph: 0em;
+  --orchestra-font-text-letter-spacing-title-1: -0.02em;
+  --orchestra-font-text-letter-spacing-title-2: -0.02em;
+  --orchestra-font-text-letter-spacing-title-3: -0.02em;
+  --orchestra-font-text-letter-spacing-title-4: 0em;
+  --orchestra-font-text-letter-spacing-title-5: 0em;
+  --orchestra-font-text-letter-spacing-title-6: 0em;
+  --orchestra-font-code-font-family-mono: ui-monospace, Menlo, Monaco, 'Cascadia Mono', monospace;
+  --orchestra-spacing-edition-field-container-inline: 0.75rem;
+  --orchestra-spacing-surface-code-container: 0.5rem; /** Padding inside code surfaces: code blocks and terminal output. */
+  --orchestra-spacing-action-primary-container: 0.5rem;
+  --orchestra-spacing-action-primary-content: 0.5rem;
+  --orchestra-spacing-action-primary-small: 0.25rem;
+  --orchestra-spacing-action-primary-medium: 0.5rem;
+  --orchestra-spacing-action-primary-large: 1rem;
+  --orchestra-spacing-action-secondary-container: 0.5rem;
+  --orchestra-spacing-action-secondary-content: 0.5rem;
+  --orchestra-spacing-action-secondary-small: 0.25rem;
+  --orchestra-spacing-action-secondary-medium: 0.5rem;
+  --orchestra-spacing-action-secondary-large: 1rem;
+  --orchestra-spacing-action-tertiary-content: 0.5rem;
+  --orchestra-spacing-action-tertiary-container: 0.5rem;
+  --orchestra-spacing-action-tertiary-small: 0.25rem;
+  --orchestra-spacing-action-tertiary-medium: 0.5rem;
+  --orchestra-spacing-action-tertiary-large: 1rem;
+  --orchestra-radius-edition-field-container: 0.375rem;
+  --orchestra-radius-selection-container: 0.1875rem;
+  --orchestra-radius-surface-code-container: 0.25rem; /** Corner radius of code surfaces: inline code, code blocks and terminal output. */
+  --orchestra-radius-action-primary-container: 0.5rem;
+  --orchestra-radius-action-secondary-container: 0.5rem;
+  --orchestra-radius-action-tertiary-container: 0.5rem;
+  --orchestra-size-edition-field-border-width-default: 0.0625rem;
+  --orchestra-size-edition-field-container-medium: 2rem;
+  --orchestra-size-selection-container: 1rem;
+  --orchestra-size-surface-code-border-width: 0.0625rem; /** Border width of code surfaces: inline code, code blocks and terminal output. */
+  --orchestra-size-action-primary-border-width-default: 0.125rem;
+  --orchestra-size-action-primary-border-width-hover: 0.125rem;
+  --orchestra-size-action-primary-border-width-disabled: 0.125rem;
+  --orchestra-size-action-primary-border-width-active: 0.125rem;
+  --orchestra-size-action-primary-border-width-readonly: 0.125rem;
+  --orchestra-size-action-secondary-border-width-default: 0.125rem;
+  --orchestra-size-action-secondary-border-width-hover: 0.125rem;
+  --orchestra-size-action-secondary-border-width-disabled: 0.125rem;
+  --orchestra-size-action-secondary-border-width-highlight: 0.125rem;
+  --orchestra-size-action-secondary-border-width-active: 0.125rem;
+  --orchestra-size-action-secondary-border-width-readonly: 0.125rem;
+  --orchestra-size-action-common-container-large: 2.5rem;
+  --orchestra-size-action-common-container-medium: 2.25rem;
+  --orchestra-size-action-common-container-small: 2rem;
+  --orchestra-size-action-common-content-large: 1.5rem;
+  --orchestra-size-action-common-content-medium: 1.25rem;
+  --orchestra-size-action-common-content-small: 1rem;
+}
+
+html {
+  --mat-sys-background: #fef8fc;
+  --mat-sys-error: #ba1a1a;
+  --mat-sys-error-container: #ffdad6;
+  --mat-sys-inverse-on-surface: #f5eff4;
+  --mat-sys-inverse-primary: #d5baff;
+  --mat-sys-inverse-surface: #323033;
+  --mat-sys-on-background: #1d1b1e;
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-on-error-container: #93000a;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-on-primary-container: #5f00c0;
+  --mat-sys-on-primary-fixed: #270057;
+  --mat-sys-on-primary-fixed-variant: #5f00c0;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-on-secondary-container: #4b4357;
+  --mat-sys-on-secondary-fixed: #1f182a;
+  --mat-sys-on-secondary-fixed-variant: #4b4357;
+  --mat-sys-on-surface: #1d1b1e;
+  --mat-sys-on-surface-variant: #49454e;
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-on-tertiary-container: #0000ef;
+  --mat-sys-on-tertiary-fixed: #00006e;
+  --mat-sys-on-tertiary-fixed-variant: #0000ef;
+  --mat-sys-outline: #7b757f;
+  --mat-sys-outline-variant: #cbc4cf;
+  --mat-sys-primary: #7d00fa;
+  --mat-sys-primary-container: #ecdcff;
+  --mat-sys-primary-fixed: #ecdcff;
+  --mat-sys-primary-fixed-dim: #d5baff;
+  --mat-sys-scrim: #000000;
+  --mat-sys-secondary: #645b70;
+  --mat-sys-secondary-container: #eadef7;
+  --mat-sys-secondary-fixed: #eadef7;
+  --mat-sys-secondary-fixed-dim: #cec2db;
+  --mat-sys-shadow: #000000;
+  --mat-sys-surface: #fef8fc;
+  --mat-sys-surface-bright: #fef8fc;
+  --mat-sys-surface-container: #f2ecf1;
+  --mat-sys-surface-container-high: #ede6eb;
+  --mat-sys-surface-container-highest: #e6e1e6;
+  --mat-sys-surface-container-low: #f8f2f6;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-dim: #ded8dd;
+  --mat-sys-surface-tint: #7d00fa;
+  --mat-sys-surface-variant: #e8e0eb;
+  --mat-sys-tertiary: #343dff;
+  --mat-sys-tertiary-container: #e0e0ff;
+  --mat-sys-tertiary-fixed: #e0e0ff;
+  --mat-sys-tertiary-fixed-dim: #bec2ff;
+  --mat-sys-neutral-variant20: #332f37;
+  --mat-sys-neutral10: #1d1b1e;
+  --mat-sys-level0: 0px 0px 0px 0px rgba(0, 0, 0, 0.2), 0px 0px 0px 0px rgba(0, 0, 0, 0.14), 0px 0px 0px 0px rgba(0, 0, 0, 0.12);
+  --mat-sys-level1: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  --mat-sys-level2: 0px 3px 3px -2px rgba(0, 0, 0, 0.2), 0px 3px 4px 0px rgba(0, 0, 0, 0.14), 0px 1px 8px 0px rgba(0, 0, 0, 0.12);
+  --mat-sys-level3: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+  --mat-sys-level4: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12);
+  --mat-sys-level5: 0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12);
+  --mat-sys-body-large: 400 1rem / 1.5rem system-ui;
+  --mat-sys-body-large-font: system-ui;
+  --mat-sys-body-large-line-height: 1.5rem;
+  --mat-sys-body-large-size: 1rem;
+  --mat-sys-body-large-tracking: 0.031rem;
+  --mat-sys-body-large-weight: 400;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem system-ui;
+  --mat-sys-body-medium-font: system-ui;
+  --mat-sys-body-medium-line-height: 1.25rem;
+  --mat-sys-body-medium-size: 0.875rem;
+  --mat-sys-body-medium-tracking: 0.016rem;
+  --mat-sys-body-medium-weight: 400;
+  --mat-sys-body-small: 400 0.75rem / 1rem system-ui;
+  --mat-sys-body-small-font: system-ui;
+  --mat-sys-body-small-line-height: 1rem;
+  --mat-sys-body-small-size: 0.75rem;
+  --mat-sys-body-small-tracking: 0.025rem;
+  --mat-sys-body-small-weight: 400;
+  --mat-sys-display-large: 400 3.562rem / 4rem system-ui;
+  --mat-sys-display-large-font: system-ui;
+  --mat-sys-display-large-line-height: 4rem;
+  --mat-sys-display-large-size: 3.562rem;
+  --mat-sys-display-large-tracking: -0.016rem;
+  --mat-sys-display-large-weight: 400;
+  --mat-sys-display-medium: 400 2.812rem / 3.25rem system-ui;
+  --mat-sys-display-medium-font: system-ui;
+  --mat-sys-display-medium-line-height: 3.25rem;
+  --mat-sys-display-medium-size: 2.812rem;
+  --mat-sys-display-medium-tracking: 0;
+  --mat-sys-display-medium-weight: 400;
+  --mat-sys-display-small: 400 2.25rem / 2.75rem system-ui;
+  --mat-sys-display-small-font: system-ui;
+  --mat-sys-display-small-line-height: 2.75rem;
+  --mat-sys-display-small-size: 2.25rem;
+  --mat-sys-display-small-tracking: 0;
+  --mat-sys-display-small-weight: 400;
+  --mat-sys-headline-large: 400 2rem / 2.5rem system-ui;
+  --mat-sys-headline-large-font: system-ui;
+  --mat-sys-headline-large-line-height: 2.5rem;
+  --mat-sys-headline-large-size: 2rem;
+  --mat-sys-headline-large-tracking: 0;
+  --mat-sys-headline-large-weight: 400;
+  --mat-sys-headline-medium: 400 1.75rem / 2.25rem system-ui;
+  --mat-sys-headline-medium-font: system-ui;
+  --mat-sys-headline-medium-line-height: 2.25rem;
+  --mat-sys-headline-medium-size: 1.75rem;
+  --mat-sys-headline-medium-tracking: 0;
+  --mat-sys-headline-medium-weight: 400;
+  --mat-sys-headline-small: 400 1.5rem / 2rem system-ui;
+  --mat-sys-headline-small-font: system-ui;
+  --mat-sys-headline-small-line-height: 2rem;
+  --mat-sys-headline-small-size: 1.5rem;
+  --mat-sys-headline-small-tracking: 0;
+  --mat-sys-headline-small-weight: 400;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem system-ui;
+  --mat-sys-label-large-font: system-ui;
+  --mat-sys-label-large-line-height: 1.25rem;
+  --mat-sys-label-large-size: 0.875rem;
+  --mat-sys-label-large-tracking: 0.006rem;
+  --mat-sys-label-large-weight: 500;
+  --mat-sys-label-large-weight-prominent: 700;
+  --mat-sys-label-medium: 500 0.75rem / 1rem system-ui;
+  --mat-sys-label-medium-font: system-ui;
+  --mat-sys-label-medium-line-height: 1rem;
+  --mat-sys-label-medium-size: 0.75rem;
+  --mat-sys-label-medium-tracking: 0.031rem;
+  --mat-sys-label-medium-weight: 500;
+  --mat-sys-label-medium-weight-prominent: 700;
+  --mat-sys-label-small: 500 0.688rem / 1rem system-ui;
+  --mat-sys-label-small-font: system-ui;
+  --mat-sys-label-small-line-height: 1rem;
+  --mat-sys-label-small-size: 0.688rem;
+  --mat-sys-label-small-tracking: 0.031rem;
+  --mat-sys-label-small-weight: 500;
+  --mat-sys-title-large: 400 1.375rem / 1.75rem system-ui;
+  --mat-sys-title-large-font: system-ui;
+  --mat-sys-title-large-line-height: 1.75rem;
+  --mat-sys-title-large-size: 1.375rem;
+  --mat-sys-title-large-tracking: 0;
+  --mat-sys-title-large-weight: 400;
+  --mat-sys-title-medium: 500 1rem / 1.5rem system-ui;
+  --mat-sys-title-medium-font: system-ui;
+  --mat-sys-title-medium-line-height: 1.5rem;
+  --mat-sys-title-medium-size: 1rem;
+  --mat-sys-title-medium-tracking: 0.009rem;
+  --mat-sys-title-medium-weight: 500;
+  --mat-sys-title-small: 500 0.875rem / 1.25rem system-ui;
+  --mat-sys-title-small-font: system-ui;
+  --mat-sys-title-small-line-height: 1.25rem;
+  --mat-sys-title-small-size: 0.875rem;
+  --mat-sys-title-small-tracking: 0.006rem;
+  --mat-sys-title-small-weight: 500;
+  --mat-sys-corner-extra-large: 28px;
+  --mat-sys-corner-extra-large-top: 28px 28px 0 0;
+  --mat-sys-corner-extra-small: 4px;
+  --mat-sys-corner-extra-small-top: 4px 4px 0 0;
+  --mat-sys-corner-full: 9999px;
+  --mat-sys-corner-large: 16px;
+  --mat-sys-corner-large-end: 0 16px 16px 0;
+  --mat-sys-corner-large-start: 16px 0 0 16px;
+  --mat-sys-corner-large-top: 16px 16px 0 0;
+  --mat-sys-corner-medium: 12px;
+  --mat-sys-corner-none: 0;
+  --mat-sys-corner-small: 8px;
+  --mat-sys-dragged-state-layer-opacity: 0.16;
+  --mat-sys-focus-state-layer-opacity: 0.12;
+  --mat-sys-hover-state-layer-opacity: 0.08;
+  --mat-sys-pressed-state-layer-opacity: 0.12;
+}
+/*
+ * Orchestra design tokens for Angular Material.
+ *
+ * Angular Material 3 reads two layers of CSS custom properties:
+ *   --mat-sys-*          system roles (primary, surface, outline, error ...)
+ *   --mat-<component>-*  component tokens, with the system role as default
+ *
+ * This file sets both from Orchestra tokens, so every Material color follows
+ * the active Orchestra theme. Material models hover and pressed as a
+ * "state layer" overlay with one color and an opacity. Orchestra has an
+ * explicit color per state, so each state layer is set to the Orchestra state
+ * color at full opacity (see "State layers" below). Focus has no Orchestra
+ * token: Material's focus indicator is hidden so the browser outline shows.
+ *
+ * LOCAL VALUE FOR AN ORCHESTRA GAP - not a design token (see `gaps` in the
+ * catalog): elevation (--gap-shadow-raised).
+ */
+
+:root {
+  --gap-shadow-raised: 0 4px 12px rgb(0 0 0 / 25%);
+
+  /* System roles */
+  --mat-sys-primary: var(--orchestra-color-global-primary-container-default);
+  --mat-sys-on-primary: var(--orchestra-color-global-primary-content-default);
+  --mat-sys-secondary-container: var(
+    --orchestra-color-global-secondary-container-default
+  );
+  --mat-sys-on-secondary-container: var(
+    --orchestra-color-global-secondary-content-default
+  );
+  --mat-sys-surface: var(--orchestra-color-global-page-container-default);
+  --mat-sys-background: var(--orchestra-color-global-page-container-default);
+  --mat-sys-on-surface: var(--orchestra-color-global-page-content-default);
+  --mat-sys-on-background: var(--orchestra-color-global-page-content-default);
+  --mat-sys-on-surface-variant: var(
+    --orchestra-color-global-page-content-muted
+  );
+  --mat-sys-surface-container-lowest: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container-low: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container-high: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container-highest: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-variant: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-outline: var(--orchestra-color-global-page-border-default);
+  --mat-sys-outline-variant: var(
+    --orchestra-color-global-raised-border-default
+  );
+  --mat-sys-error: var(--orchestra-color-feedback-error-border-default);
+  --mat-sys-on-error: var(--orchestra-color-feedback-error-container-default);
+  --mat-sys-error-container: var(
+    --orchestra-color-feedback-error-container-default
+  );
+  --mat-sys-on-error-container: var(
+    --orchestra-color-feedback-error-content-default
+  );
+
+  /* No focus ring tokens: hide Material's focus indicator, keep the browser outline */
+  --mat-focus-indicator-display: none;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--orchestra-color-global-page-container-default);
+  color: var(--orchestra-color-global-page-content-default);
+}
+
+/* Buttons: size, radius and padding from the action tokens */
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button,
+.mat-tonal-button {
+  --mat-button-filled-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-tonal-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-outlined-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-text-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-filled-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-button-tonal-container-shape: var(
+    --orchestra-radius-action-secondary-container
+  );
+  --mat-button-outlined-container-shape: var(
+    --orchestra-radius-action-tertiary-container
+  );
+  --mat-button-text-container-shape: var(
+    --orchestra-radius-action-tertiary-container
+  );
+  --mat-button-filled-horizontal-padding: var(
+    --orchestra-spacing-action-primary-large
+  );
+  --mat-button-tonal-horizontal-padding: var(
+    --orchestra-spacing-action-secondary-large
+  );
+  --mat-button-outlined-horizontal-padding: var(
+    --orchestra-spacing-action-tertiary-large
+  );
+  --mat-button-text-horizontal-padding: var(
+    --orchestra-spacing-action-tertiary-large
+  );
+  --mat-button-outlined-outline-width: 1px;
+
+  /*
+   * Icon: Material puts a mat-icon before the label. Its gap is the content
+   * spacing of the action. The padding is the same on both sides, so there is
+   * no offset to pull the icon towards the edge.
+   */
+  --mat-button-filled-icon-spacing: var(
+    --orchestra-spacing-action-primary-content
+  );
+  --mat-button-tonal-icon-spacing: var(
+    --orchestra-spacing-action-secondary-content
+  );
+  --mat-button-outlined-icon-spacing: var(
+    --orchestra-spacing-action-tertiary-content
+  );
+  --mat-button-text-icon-spacing: var(
+    --orchestra-spacing-action-tertiary-content
+  );
+  --mat-button-filled-icon-offset: 0px;
+  --mat-button-tonal-icon-offset: 0px;
+  --mat-button-outlined-icon-offset: 0px;
+  --mat-button-text-icon-offset: 0px;
+}
+
+/* The icon takes the content size of the action instead of Material's 1.125rem. */
+.mat-mdc-unelevated-button > mat-icon.mat-icon,
+.mat-mdc-outlined-button > mat-icon.mat-icon,
+.mat-mdc-button > mat-icon.mat-icon,
+.mat-tonal-button > mat-icon.mat-icon {
+  width: var(--orchestra-size-action-common-content-medium);
+  height: var(--orchestra-size-action-common-content-medium);
+  font-size: var(--orchestra-size-action-common-content-medium);
+  /* Material sets min-height: fit-content: a normal line height would make the box taller than the svg. */
+  line-height: 1;
+}
+
+.mat-mdc-unelevated-button > mat-icon.mat-icon > svg,
+.mat-mdc-outlined-button > mat-icon.mat-icon > svg,
+.mat-mdc-button > mat-icon.mat-icon > svg,
+.mat-tonal-button > mat-icon.mat-icon > svg {
+  display: block;
+}
+
+/* Filled: color.action.primary */
+.mat-mdc-unelevated-button {
+  --mat-button-filled-container-color: var(
+    --orchestra-color-action-primary-container-default
+  );
+  --mat-button-filled-label-text-color: var(
+    --orchestra-color-action-primary-content-default
+  );
+  --mat-button-filled-disabled-container-color: var(
+    --orchestra-color-action-primary-container-disabled
+  );
+  --mat-button-filled-disabled-label-text-color: var(
+    --orchestra-color-action-primary-content-disabled
+  );
+  --mat-button-filled-state-layer-color: var(
+    --orchestra-color-action-primary-container-default
+  );
+  --mat-button-filled-hover-state-layer-opacity: 1;
+  --mat-button-filled-focus-state-layer-opacity: 1;
+  --mat-button-filled-pressed-state-layer-opacity: 1;
+}
+
+/* Tonal: color.action.secondary */
+.mat-tonal-button {
+  --mat-button-tonal-container-color: var(
+    --orchestra-color-action-secondary-container-default
+  );
+  --mat-button-tonal-label-text-color: var(
+    --orchestra-color-action-secondary-content-default
+  );
+  --mat-button-tonal-disabled-container-color: var(
+    --orchestra-color-action-secondary-container-disabled
+  );
+  --mat-button-tonal-disabled-label-text-color: var(
+    --orchestra-color-action-secondary-content-disabled
+  );
+  --mat-button-tonal-state-layer-color: var(
+    --orchestra-color-action-secondary-container-default
+  );
+  --mat-button-tonal-hover-state-layer-opacity: 1;
+  --mat-button-tonal-focus-state-layer-opacity: 1;
+  --mat-button-tonal-pressed-state-layer-opacity: 1;
+}
+
+/* Outlined and text: color.action.tertiary */
+.mat-mdc-outlined-button {
+  --mat-button-outlined-label-text-color: var(
+    --orchestra-color-action-tertiary-content-default
+  );
+  --mat-button-outlined-outline-color: var(
+    --orchestra-color-global-page-border-default
+  );
+  --mat-button-outlined-disabled-label-text-color: var(
+    --orchestra-color-action-tertiary-content-disabled
+  );
+  --mat-button-outlined-disabled-outline-color: var(
+    --orchestra-color-global-page-border-default
+  );
+  --mat-button-outlined-hover-state-layer-opacity: 1;
+  --mat-button-outlined-focus-state-layer-opacity: 1;
+  --mat-button-outlined-pressed-state-layer-opacity: 1;
+}
+
+.mat-mdc-button:not(.mat-mdc-outlined-button):not(
+    .mat-mdc-unelevated-button
+  ):not(.mat-tonal-button) {
+  --mat-button-text-label-text-color: var(
+    --orchestra-color-action-tertiary-content-default
+  );
+  --mat-button-text-disabled-label-text-color: var(
+    --orchestra-color-action-tertiary-content-disabled
+  );
+  --mat-button-text-hover-state-layer-opacity: 1;
+  --mat-button-text-focus-state-layer-opacity: 1;
+  --mat-button-text-pressed-state-layer-opacity: 1;
+}
+
+/*
+ * State layers. Material has one state-layer color per button, so each state
+ * rule below swaps in the Orchestra container color for that state.
+ */
+.mat-mdc-unelevated-button:hover {
+  --mat-button-filled-state-layer-color: var(
+    --orchestra-color-action-primary-container-hover
+  );
+}
+.mat-mdc-unelevated-button:active {
+  --mat-button-filled-state-layer-color: var(
+    --orchestra-color-action-primary-container-active
+  );
+}
+
+.mat-tonal-button:hover {
+  --mat-button-tonal-state-layer-color: var(
+    --orchestra-color-action-secondary-container-hover
+  );
+}
+.mat-tonal-button:active {
+  --mat-button-tonal-state-layer-color: var(
+    --orchestra-color-action-secondary-container-active
+  );
+}
+
+.mat-mdc-outlined-button:hover {
+  --mat-button-outlined-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-hover
+  );
+}
+.mat-mdc-outlined-button:active {
+  --mat-button-outlined-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-active
+  );
+}
+
+.mat-mdc-button:not(.mat-mdc-outlined-button):not(
+    .mat-mdc-unelevated-button
+  ):not(.mat-tonal-button):hover {
+  --mat-button-text-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-hover
+  );
+}
+.mat-mdc-button:not(.mat-mdc-outlined-button):not(
+    .mat-mdc-unelevated-button
+  ):not(.mat-tonal-button):active {
+  --mat-button-text-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-active
+  );
+}
+
+/* Form field (outlined) and select trigger: color.edition.field */
+.mat-mdc-form-field {
+  --mat-form-field-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  /* Material derives the real height from this padding and the 1.5rem line, not from the height token. */
+  --mat-form-field-container-vertical-padding: calc(
+    (var(--orchestra-size-action-common-container-medium) - 1.5rem) / 2
+  );
+  --mat-form-field-outlined-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-form-field-outlined-outline-color: var(
+    --orchestra-color-edition-field-border-default
+  );
+  --mat-form-field-outlined-hover-outline-color: var(
+    --orchestra-color-edition-field-border-hover
+  );
+  --mat-form-field-outlined-disabled-outline-color: var(
+    --orchestra-color-edition-field-border-disabled
+  );
+  --mat-form-field-outlined-error-outline-color: var(
+    --orchestra-color-feedback-error-border-default
+  );
+  --mat-form-field-outlined-error-hover-outline-color: var(
+    --orchestra-color-feedback-error-border-default
+  );
+  --mat-form-field-outlined-focus-outline-color: var(
+    --orchestra-color-edition-field-border-active
+  );
+  --mat-form-field-outlined-focus-label-text-color: var(
+    --orchestra-color-edition-field-content-active
+  );
+  --mat-form-field-focus-select-arrow-color: var(
+    --orchestra-color-edition-field-content-active
+  );
+  --mat-form-field-outlined-outline-width: 1px;
+  --mat-form-field-outlined-input-text-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-form-field-outlined-input-text-placeholder-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-form-field-outlined-disabled-input-text-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-form-field-outlined-label-text-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-form-field-outlined-hover-label-text-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-form-field-outlined-disabled-label-text-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-form-field-outlined-error-label-text-color: var(
+    --orchestra-color-feedback-error-content-default
+  );
+  --mat-form-field-outlined-error-hover-label-text-color: var(
+    --orchestra-color-feedback-error-content-default
+  );
+  --mat-form-field-outlined-caret-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-form-field-error-text-color: var(
+    --orchestra-color-feedback-error-content-default
+  );
+  --mat-form-field-enabled-select-arrow-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-form-field-disabled-select-arrow-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-form-field-hover-state-layer-opacity: 0;
+  --mat-form-field-focus-state-layer-opacity: 0;
+  --mat-select-enabled-trigger-text-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-select-disabled-trigger-text-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-select-placeholder-text-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-select-enabled-arrow-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-select-focused-arrow-color: var(
+    --orchestra-color-edition-field-content-active
+  );
+  --mat-select-disabled-arrow-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-select-invalid-arrow-color: var(
+    --orchestra-color-feedback-error-border-default
+  );
+}
+
+/* The field fill, by state. Material's outlined field has no fill token. */
+.mat-mdc-form-field .mdc-text-field--outlined {
+  background-color: var(--orchestra-color-edition-field-container-default);
+  border-radius: var(--orchestra-radius-action-primary-container);
+}
+.mat-mdc-form-field:hover .mdc-text-field--outlined {
+  background-color: var(--orchestra-color-edition-field-container-hover);
+}
+.mat-mdc-form-field.mat-form-field-disabled .mdc-text-field--outlined {
+  background-color: var(--orchestra-color-edition-field-container-disabled);
+}
+
+/* Select panel and options: color.global.raised and color.action.tertiary */
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  --mat-select-panel-background-color: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-option-label-text-color: var(
+    --orchestra-color-action-tertiary-content-default
+  );
+  --mat-option-hover-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-hover
+  );
+  --mat-option-selected-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-active
+  );
+  --mat-option-selected-state-label-text-color: var(
+    --orchestra-color-action-tertiary-content-active
+  );
+  border: 1px solid var(--orchestra-color-global-raised-border-default);
+  border-radius: var(--orchestra-radius-action-tertiary-container);
+  box-shadow: var(--gap-shadow-raised);
+}
+.mat-mdc-option.mdc-list-item--disabled .mdc-list-item__primary-text {
+  color: var(--orchestra-color-action-tertiary-content-disabled);
+}
+
+/* Checkbox: color.action.toggle */
+.mat-mdc-checkbox {
+  --mat-checkbox-label-text-color: var(
+    --orchestra-color-global-page-content-default
+  );
+  --mat-checkbox-disabled-label-color: var(
+    --orchestra-color-global-page-content-muted
+  );
+  --mat-checkbox-unselected-icon-color: var(
+    --orchestra-color-action-toggle-off-border-default
+  );
+  --mat-checkbox-unselected-hover-icon-color: var(
+    --orchestra-color-action-toggle-off-border-hover
+  );
+  --mat-checkbox-selected-icon-color: var(
+    --orchestra-color-action-toggle-on-container-default
+  );
+  --mat-checkbox-selected-hover-icon-color: var(
+    --orchestra-color-action-toggle-on-container-hover
+  );
+  --mat-checkbox-selected-pressed-icon-color: var(
+    --orchestra-color-action-toggle-on-container-active
+  );
+  --mat-checkbox-selected-checkmark-color: var(
+    --orchestra-color-action-toggle-on-content-default
+  );
+  --mat-checkbox-disabled-unselected-icon-color: var(
+    --orchestra-color-action-toggle-off-border-disabled
+  );
+  --mat-checkbox-disabled-selected-icon-color: var(
+    --orchestra-color-action-toggle-on-container-disabled
+  );
+  --mat-checkbox-disabled-selected-checkmark-color: var(
+    --orchestra-color-action-toggle-on-content-disabled
+  );
+  --mat-checkbox-unselected-hover-state-layer-opacity: 0;
+  --mat-checkbox-unselected-focus-state-layer-opacity: 0;
+  --mat-checkbox-unselected-pressed-state-layer-opacity: 0;
+  --mat-checkbox-selected-hover-state-layer-opacity: 0;
+  --mat-checkbox-selected-focus-state-layer-opacity: 0;
+  --mat-checkbox-selected-pressed-state-layer-opacity: 0;
+}
+
+/* Card (outlined): color.global.raised */
+.mat-mdc-card {
+  --mat-card-outlined-container-color: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-card-outlined-outline-color: var(
+    --orchestra-color-global-raised-border-default
+  );
+  --mat-card-outlined-outline-width: 1px;
+  --mat-card-outlined-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-card-elevated-container-color: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-card-elevated-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-card-subtitle-text-color: var(
+    --orchestra-color-global-raised-content-muted
+  );
+  color: var(--orchestra-color-global-raised-content-default);
+}
+
+.orchestra-theme--dark {
+  --background-color: #000;
+  --color: #fff;
+  --border-color: #3c3c3c;
+}
+
+.orchestra-theme--light {
+  --background-color: #fff;
+  --color: #000;
+  --border-color: #d3d3d3;
+}
+
+body,
+.sbdocs-wrapper.sbdocs,
+.sbdocs-preview.sb-unstyled,
+.sbdocs-content [class*='sbdocs-'],
+.sbdocs-content th,
+.sbdocs-content tr,
+.sbdocs-content td {
+  background-color: var(--background-color);
+}
+
+.sbdocs,
+.sbdocs-content,
+/* Docs prose only: .docs-story holds live component previews, whose token colors (e.g. disabled) must not be overridden. */
+.sbdocs-content :is(p, li, span, div, blockquote, .docblock-argstable, .docblock-argstable-body):not(.docs-story, .docs-story *) {
+  color: var(--color);
+}
+
+.docblock-code-toggle,
+.sbdocs-content
+  :is(h1, h2, h3, h4, h5, h6, th, tr, td):not(.docs-story, .docs-story *) {
+  color: var(--color) !important;
+}
+
+.sbdocs-content a:not(.docs-story, .docs-story *) {
+  color: var(--color);
+}
+
+/* Syntax highlighting: the highlighter's token types map to the code content roles. */
+.sbdocs.sbdocs-content .token {
+  color: var(--orchestra-color-surface-code-content-default) !important;
+}
+
+.sbdocs.sbdocs-content .token.comment,
+.sbdocs.sbdocs-content .token.prolog,
+.sbdocs.sbdocs-content .token.doctype,
+.sbdocs.sbdocs-content .token.cdata {
+  color: var(--orchestra-color-surface-code-content-comment) !important;
+}
+
+.sbdocs.sbdocs-content .token.keyword,
+.sbdocs.sbdocs-content .token.tag,
+.sbdocs.sbdocs-content .token.selector,
+.sbdocs.sbdocs-content .token.atrule,
+.sbdocs.sbdocs-content .token.important {
+  color: var(--orchestra-color-surface-code-content-keyword) !important;
+}
+
+.sbdocs.sbdocs-content .token.string,
+.sbdocs.sbdocs-content .token.char,
+.sbdocs.sbdocs-content .token.attr-value,
+.sbdocs.sbdocs-content .token.inserted,
+.sbdocs.sbdocs-content .token.url {
+  color: var(--orchestra-color-surface-code-content-string) !important;
+}
+
+.sbdocs.sbdocs-content .token.number,
+.sbdocs.sbdocs-content .token.boolean,
+.sbdocs.sbdocs-content .token.constant,
+.sbdocs.sbdocs-content .token.symbol {
+  color: var(--orchestra-color-surface-code-content-number) !important;
+}
+
+.sbdocs.sbdocs-content .token.function,
+.sbdocs.sbdocs-content .token.class-name {
+  color: var(--orchestra-color-surface-code-content-function) !important;
+}
+
+.sbdocs.sbdocs-content .token.property,
+.sbdocs.sbdocs-content .token.attr-name,
+.sbdocs.sbdocs-content .token.namespace {
+  color: var(--orchestra-color-surface-code-content-attribute) !important;
+}
+
+.sbdocs-content th,
+.sbdocs-content tr,
+.sbdocs-content td,
+.sbdocs-preview {
+  border-color: var(--border-color) !important;
+}
+
+/* Props table (ArgsTable) is itself table.docblock-argstable. Storybook's light docs theme and its generated .css-* rules outrank plain selectors, so the Orchestra page and field tokens are applied with !important. */
+.docblock-argstable,
+.docblock-argstable th,
+.docblock-argstable td,
+.docblock-argstable tr,
+.docblock-argstable tbody > tr > * {
+  background-color: var(
+    --orchestra-color-global-page-container-default
+  ) !important;
+  color: var(--orchestra-color-global-page-content-default) !important;
+  border-color: var(--orchestra-color-global-page-border-default) !important;
+}
+
+.docblock-argstable input,
+.docblock-argstable select,
+.docblock-argstable textarea,
+.docblock-argstable button {
+  background-color: var(
+    --orchestra-color-edition-field-container-default
+  ) !important;
+  color: var(--orchestra-color-edition-field-content-default) !important;
+  border-color: var(--orchestra-color-edition-field-border-default) !important;
+}
+
+/* Code (inline and blocks) uses the code tokens: surface, text and border. */
+.sbdocs.sbdocs-content code,
+.sbdocs.sbdocs-content pre,
+.sbdocs.sbdocs-content .docblock-source {
+  background-color: var(--orchestra-color-surface-code-container-default);
+  color: var(--orchestra-color-surface-code-content-default) !important;
+  border-color: var(--orchestra-color-surface-code-border-default) !important;
+}
+
