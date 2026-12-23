@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "status": "Group guidance is derived from token structure, values and current component usage. Every group is 'draft' until the design owner confirms its intent; open questions list what could not be derived.",
+  "gaps": [
+    {
+      "id": "motion",
+      "description": "No duration, easing, or reduced-motion tokens.",
+      "reportedBy": [
+        {
+          "app": "shadcn Select app",
+          "component": "Select",
+          "need": "Popup open and close timing, with a reduced-motion variant.",
+          "stopgap": "The app disables the animation with a prefers-reduced-motion rule."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "description": "No breakpoint, z-index, opacity, or generic layout spacing tokens. Spacing tokens exist only for actions and editable fields."
+    }
+  ],
+  "groups": [
+    {
+      "id": "primitive-color",
+      "match": [
+        "color.purple",
+        "color.grey",
+        "color.white",
+        "color.black",
+        "color.transparent",
+        "color.green",
+        "color.yellow",
+        "color.red",
+        "color.blue",
+        "color.shadow-light",
+        "color.shadow-dark",
+        "color.shadow-highlight"
+      ],
+      "status": "draft",
+      "summary": "Raw color ramps. Not exported to consumers.",
+      "use": "Only as the target of aliases when defining semantic tokens.",
+      "avoid": [
+        "Referencing primitives directly from UI code; they are not in the published theme output.",
+        "Choosing a semantic token by matching its current color value."
+      ],
+      "openQuestions": [
+        "green, yellow and red are not referenced by any semantic token. Are they reserved for feedback roles?"
+      ]
+    },
+    {
+      "id": "primitive-scale",
+      "match": ["scale"],
+      "status": "draft",
+      "summary": "Raw size scale (x1 = 0.5rem) used for spacing, radius, border width, control size, and font size and line height.",
+      "use": "Only as the target of aliases when defining semantic tokens.",
+      "avoid": ["Referencing scale steps directly from UI code."]
+    },
+    {
+      "id": "global-page",
+      "match": ["color.global.page"],
+      "status": "draft",
+      "summary": "The base surface of a page or app (container) and the text (content, default and muted) and border that sit directly on it.",
+      "use": "Page background, body text, secondary text and hints, and dividers on the page. Apply the container to the root of the page in every theme.",
+      "avoid": [
+        "Using the page container as the fill of a popup, menu or card: use the raised surface so it can be told apart.",
+        "Using muted text for anything the user must read to complete a task, or as the only cue for a state."
+      ],
+      "pairing": "content.default on container.default (structural pair, at least 14.79:1). content.muted and border.default are rated against both the page and raised surfaces in contrastOnSurface: muted at least 6.04:1 and border at least 3.97:1. These surfaces are the reference for every contrastOnSurface rating.",
+      "openQuestions": [
+        "Is a single border.default enough, or are separate divider and strong border roles needed?"
+      ],
+      "changes": [
+        "Added to answer the surface-and-text, muted-text and neutral-border gaps found by the shadcn Select app (page background, page text, muted text and borders).",
+        "The light raised surface is grey.50 (was white), so it reads as a surface on the white page."
+      ]
+    },
+    {
+      "id": "global-raised",
+      "match": ["color.global.raised"],
+      "status": "draft",
+      "summary": "A surface above the page, such as a popup, menu or card (container), with its text (default and muted) and border.",
+      "use": "Fill of popups, menus, dialogs and cards, with the content and border tokens of this group for the text and edge on it. Pair with popover.depth-1 to popover.depth-3 (cards) or popover.depth-3 (popups and menus) for the shadow.",
+      "avoid": [
+        "Relying on the border or a shadow alone to separate it from the page in the dark theme: add the popover.depth token with the border.",
+        "Using page content tokens on it without checking contrast: both content groups are rated on both surfaces in the catalog."
+      ],
+      "pairing": "content.default on container.default (structural pair, at least 14.79:1). content.muted and border.default are rated against both surfaces in contrastOnSurface: muted at least 6.04:1 and border at least 3.97:1.",
+      "changes": [
+        "Added to answer the popup surface, popup edge and separator needs found by the shadcn Select app.",
+        "The dark raised surface is grey.800 (was grey.900), a visible step from the grey.950 page."
+      ]
+    },
+    {
+      "id": "global-primary",
+      "match": ["color.global.primary"],
+      "status": "draft",
+      "summary": "The primary accent of the app (container) and the text on it (content). A global variant, not an action token.",
+      "use": "Primary accent fill of a page or app, such as the primary role of a component library. Use the action tokens for interactive controls with states.",
+      "avoid": [
+        "Using it as the state-driven fill of a button or control: use color.action with its states."
+      ],
+      "pairing": "content.default on container.default. Rate the pair with the contrast tools in the catalog before use.",
+      "changes": [
+        "Added so the Angular Material primary role is not built from action tokens. Same values as the action primary default."
+      ]
+    },
+    {
+      "id": "global-secondary",
+      "match": ["color.global.secondary"],
+      "status": "draft",
+      "summary": "The secondary accent of the app (container) and the text on it (content). A global variant, not an action token.",
+      "use": "Secondary accent fill of a page or app, such as the secondary-container role of a component library. Use the action tokens for interactive controls with states.",
+      "avoid": [
+        "Using it as the state-driven fill of a button or control: use color.action with its states."
+      ],
+      "pairing": "content.default on container.default. Rate the pair with the contrast tools in the catalog before use.",
+      "changes": [
+        "Added so the Angular Material secondary-container role is not built from action tokens. Same values as the action secondary default."
+      ]
+    },
+    {
+      "id": "surface-code",
+      "match": ["color.surface.code"],
+      "status": "draft",
+      "summary": "A surface for code and preformatted text (container), with its text (default), border and the text colors of highlighted syntax (content comment, keyword, string, number, function and attribute).",
+      "use": "Fill, text and edge of inline code, code blocks, terminal output and other monospaced snippets, in documentation and in product UI. Map the highlighter's token types to the content roles: comment (comments), keyword (keywords, tags, selectors), string (strings, attribute values), number (numbers, booleans, constants), function (functions, class names), attribute (properties, attribute names). Punctuation and operators use content.default.",
+      "avoid": [
+        "Using the raised surface for code: it is white in the light theme and only 1.1:1 from the page in the dark theme, so a snippet does not stand out. Use this surface.",
+        "Using the highlighter's own theme colors: they are built for one background and become unreadable in the other theme.",
+        "Using the syntax roles outside code, or as the only way to tell things apart: they are for highlighting only.",
+        "Placing text other than the content of this group on the container without checking contrast."
+      ],
+      "pairing": "Every content role is rated on container.default in the catalog (contrast): content.default at least 11.14:1, the syntax roles at least 5.04:1. border.default is at least 3.46:1 against the code surface.",
+      "openQuestions": [
+        "Do more syntax roles (for example type, variable or regex) deserve their own token, or are six enough?",
+        "Is a muted text role needed for line numbers, apart from content.comment?"
+      ],
+      "changes": [
+        "Added because Storybook code elements kept a fixed light fill in the dark theme and the text became barely visible.",
+        "Added the six syntax roles because the highlighter's colors (for example .token.function) were barely visible on the dark code surface."
+      ]
+    },
+    {
+      "id": "feedback",
+      "match": ["color.feedback"],
+      "status": "draft",
+      "summary": "Status roles error, success, warning and info, each with a subtle container, text (content) and border.",
+      "use": "Validation messages, inline alerts and invalid or confirmed field states. Use content for the message text and border for the field or alert edge; the container is the subtle fill behind a message.",
+      "avoid": [
+        "Using color as the only indicator: always add an icon or a text message.",
+        "Using error colors for destructive but valid actions, or warning for errors."
+      ],
+      "pairing": "content.default on container.default (structural pairs, at least 7.9:1). content and border are also rated against the global page and raised surfaces: content at least 8.57:1 and border at least 5.5:1.",
+      "openQuestions": [
+        "Only the default state exists. Are hover, active or disabled variants needed (for example for dismissible alerts)?",
+        "The roles use the red, green, yellow and blue ramps. Is info meant to be blue, or should it be neutral?"
+      ],
+      "changes": [
+        "Added to answer the feedback-roles gap: the Select app needed an invalid state (border and message color)."
+      ]
+    },
+    {
+      "id": "edition-field",
+      "match": ["color.edition.field"],
+      "status": "draft",
+      "summary": "Editable fields such as inputs, text areas and select triggers: the fill (container), the text (content, plus muted for placeholders and hints) and the edge (border), per state.",
+      "use": "Style every control where the user types or chooses a value. Take fill from container.<state>, text from content.<state> and the edge from border.<state> of the same state. Use content.muted for placeholders and hints, and the border as the 3:1 boundary of the field.",
+      "avoid": [
+        "Using action.secondary tokens for a field: they are for buttons.",
+        "Dropping the border to rely on the fill: the light fill is nearly white, so the border is what identifies the field.",
+        "Using content.muted for text the user must read, or on states it is not rated for (disabled).",
+        "Showing the invalid state with color alone: pair feedback.error with a message."
+      ],
+      "pairing": "content.<state> on container.<state> (structural pairs: at least 16.66:1 in the light theme and 6.04:1 in the dark theme, except disabled, which is exempt). content.muted is rated on the default and hover containers: at least 5.53:1 (light) and 6.21:1 (dark). border.<state> is rated against both global surfaces in contrastOnSurface: default 3.97:1 (light) and 4.59:1 (dark); the disabled border is exempt. States: default, hover, active (open or pressed), disabled, readonly. For the invalid state use color.feedback.error.border and content.",
+      "openQuestions": [
+        "The dark readonly border is grey.500, like the default, so readonly is told apart by the fill only. Should it be different?"
+      ],
+      "changes": [
+        "Added to give editable fields their own colors. The dark theme keeps the default, hover, active and disabled fills of the shadcn Select, except as listed below.",
+        "Light fills are tinted to read as fields without relying on the border: default grey.50 (was white), hover grey.100 (was grey.50) and active grey.200 (was grey.50). Disabled and readonly are unchanged. The border strength is unchanged.",
+        "Replaces the secondary border and muted text tokens that were added first for the Select (never released): they moved into this group.",
+        "Dark fills are darker so inputs do not glow on the dark page: default grey.800 (unchanged), hover grey.800 (was grey.700), active grey.700 (was grey.600), readonly grey.950 (was grey.900). Hover now differs from the default by border only. The dark disabled fill stays grey.950."
+      ]
+    },
+    {
+      "id": "edition-field-geometry",
+      "match": ["radius.edition", "spacing.edition", "size.edition"],
+      "status": "draft",
+      "summary": "Geometry of editable fields: corner radius (container, 0.375rem), inline padding (container, 0.75rem), border width (default, 0.0625rem) and medium container height (2rem).",
+      "use": "Corner radius, inline padding, border width and height of inputs, text areas and select triggers. Use with color.edition.field for the colors of the same control.",
+      "avoid": [
+        "Using the action radius, spacing or sizes for a field: those are for buttons.",
+        "Mixing a field's geometry with action geometry on the same control."
+      ],
+      "changes": [
+        "Added to answer the form-field gap found by the shadcn Select app, which borrowed these values from action.secondary and action.common. Values follow the Primer design system (medium radius, thin border, medium control height)."
+      ]
+    },
+    {
+      "id": "selection-geometry",
+      "match": ["radius.selection", "size.selection"],
+      "status": "draft",
+      "summary": "Geometry of selection controls such as checkboxes and radios: corner radius (container, 0.1875rem) and box size (container, 1rem).",
+      "use": "Corner radius and box size of the box of a checkbox, radio or switch. Use with color.action.toggle for its colors.",
+      "avoid": [
+        "Using the action radius or sizes for a selection control.",
+        "Using a different box size per state, so the control does not shift when it changes."
+      ],
+      "changes": [
+        "Added to answer the selection-control-geometry gap. Values follow the Primer design system (small radius and a 1rem box)."
+      ]
+    },
+    {
+      "id": "elevation",
+      "match": ["popover"],
+      "status": "draft",
+      "summary": "Shadows that lift a surface above the page, grouped under popover: popover.depth-1 to popover.depth-3 (cards, raised surfaces and, at the highest lift, menus, popups, select lists and sticky panels). Values are Orchestra's own floating shadows, modelled on the Primer layering method.",
+      "use": "Shadow of a surface from color.global.raised. Use popover.depth-1 for resting cards, popover.depth-2 for raised cards and hover, and popover.depth-3 for menus, popups, select lists and sticky panels.",
+      "avoid": [
+        "Using a shadow on the page or on inert content.",
+        "Relying on a shadow alone to separate a surface in the dark theme: pair it with the raised border.",
+        "Stacking depth tokens on one surface: use one level per surface."
+      ],
+      "changes": [
+        "Added to answer the elevation gap found by the shadcn Select app, which needed a popup shadow per theme (stopgap shadow-popup). Values follow the Primer design system (floating small and medium shadows).",
+        "Replaced elevation.raised with the depth-1 to depth-3 scale and gave popover new values, so the shadows no longer copy Primer's exact values. Dark values use higher opacity.",
+        "Moved shadow colors to the color.shadow-light, color.shadow-dark and color.shadow-highlight primitives and offsets, blur and spread to scale steps. Negative spreads were dropped because the scale has no negative steps."
+      ]
+    },
+
+    {
+      "id": "action-primary",
+      "match": ["color.action.primary"],
+      "status": "draft",
+      "summary": "Filled, highest-emphasis action. A container (background) and content (foreground) pair per state.",
+      "use": "The main action of a view. Take background from container.<state> and foreground from content.<state> of the same state.",
+      "avoid": [
+        "Mixing container and content from different states.",
+        "Using more than one primary action as the main call to action in the same region."
+      ],
+      "pairing": "content.<state> on container.<state>. States: default, hover, active, disabled, readonly.",
+      "changes": [
+        "Disabled container is purple.300 in the light theme (lighter than the purple.600 default) and purple.800 in the dark theme (a dark purple primitive, clearly purple, with a grey.600 label). Both keep the purple family and are at least 12 from the default. Earlier they were purple.400 in light and a neutral grey.700 in dark.",
+        "Primary content (default, hover, active) is grey.100 in the light theme and purple.50 in the dark theme, instead of white, so the label is dimmed while the purple container stays. Contrast on purple.600 is 5.6:1 in light and 6.1:1 in dark. Dark disabled content is grey.600 (about 3:1 on the purple.950 disabled container, a dimmed label as in Material 3 disabled tokens); it is exempt from contrast but stays a visible step from the default.",
+        "Light theme readonly content is grey.950 on the purple.400 readonly container (about 6.6:1). It was grey.200 (about 2:1), so readonly keeps the purple fill with dark text.",
+        "Light theme disabled content is purple.50 (#feeaff), the lightest purple, so it reads as a faded label. The default label is white, 5.4 from it. The light disabled-distance minimum is 5 (dark stays 12) because white leaves no room for a lighter disabled label at 12. Hover and active follow the default at white."
+      ]
+    },
+    {
+      "id": "action-secondary",
+      "match": ["color.action.secondary"],
+      "status": "draft",
+      "summary": "Neutral filled action with a container and content pair per state.",
+      "use": "Alternative or supporting actions next to a primary action.",
+      "avoid": ["Mixing container and content from different states."],
+      "pairing": "content.<state> on container.<state>. States: default, hover, active, disabled, readonly.",
+      "openQuestions": [
+        "The light theme readonly fill is grey.700 with white text (about 9.2:1), darker than the grey.200 default. The dark theme readonly fill (grey.800) is also darker than its grey.700 default. Is the light readonly look intended, and should both themes match?"
+      ],
+      "changes": [
+        "Dark theme values now differ from light: a dark grey fill (grey.700, lightened from grey.800) with light text, instead of the light fill used in both themes. Found by the shadcn Select app, where the light fill was very bright on a dark page. Hover (grey.800) and active (grey.900) are darker than the default, and readonly is grey.800 with its own lighter text.",
+        "Light theme disabled container is now grey.100 (less prominent than the grey.200 default) and disabled content grey.500. Before, the disabled fill (grey.400) was darker and more prominent than the enabled control.",
+        "Disabled container is now white in the light theme (it was grey.100, only 6 from the grey.200 default) and grey.900 in the dark theme (it was grey.950, and grey.900 was the readonly fill; readonly is now grey.800). Disabled colors must be a visible step from their default."
+      ]
+    },
+    {
+      "id": "action-tertiary",
+      "match": ["color.action.tertiary"],
+      "status": "draft",
+      "summary": "Low-emphasis action with a transparent container at rest and a fill on hover and active.",
+      "use": "Low-priority actions that should not compete with primary or secondary actions.",
+      "avoid": [
+        "Assuming a verified contrast at rest on an arbitrary background: the container is transparent. Resting text is rated against the global page and raised surfaces only."
+      ],
+      "pairing": "hover and active: content.<state> on container.<state>. Resting, disabled and readonly states sit on a surface: use contrastOnSurface in the catalog (rated against color.global.page and color.global.raised).",
+      "openQuestions": [
+        "Readonly and disabled text is not required to meet 4.5:1 in the light theme (disabled is 3.97:1 on white). Is that intended?"
+      ],
+      "changes": [
+        "Light theme now uses dark text (grey.900) on light hover and active fills (grey.100, grey.200). Before, both themes used light grey text (grey.200), which was unreadable on the white page of the light theme. Found by the shadcn Select app."
+      ]
+    },
+    {
+      "id": "action-inline",
+      "match": ["color.action.inline"],
+      "status": "draft",
+      "summary": "Foreground-only color for an inline text action. No container or border tokens.",
+      "use": "Text-like actions inside running content.",
+      "avoid": [
+        "Using color as the only link cue. Add a non-color cue such as an underline.",
+        "Using it on a surface other than the global page or raised surfaces without checking contrast."
+      ],
+      "pairing": "Surface-dependent. No background pair is defined; use contrastOnSurface in the catalog (rated against color.global.page and color.global.raised): at least 7.06:1 in every state in both themes.",
+      "openQuestions": [
+        "Is this group still needed? It is not used by the consumer app tests so far."
+      ],
+      "changes": [
+        "Light theme text is now dark blue (blue.700 default, blue.800 hover, blue.900 active): 8.57:1 or more on white. Before, the light theme used pale blue.200 (1.45:1 on white). Found by rating text against the new surface tokens.",
+        "Dark theme active text is now blue.400 (7.63:1). Before it was blue.600 (3.58:1 on the page)."
+      ]
+    },
+    {
+      "id": "action-toggle",
+      "match": ["color.action.toggle"],
+      "status": "draft",
+      "summary": "Selection control colors (for example a checkbox) for the off and on states: container, content (the mark) and border per interaction state.",
+      "use": "Controls that hold a selected or unselected state. Choose on or off by the control's value, then the interaction state.",
+      "avoid": [
+        "Mixing tokens from the on and off branches for one state.",
+        "Using the highlight state as a general selection or hover color."
+      ],
+      "pairing": "content on container within the same on/off branch and state. Borders are rated against the global page and raised surfaces in contrastOnSurface.",
+      "openQuestions": [
+        "toggle.on.container.disabled and content.disabled are identical in the light theme (1:1). Is the mark meant to disappear?",
+        "toggle.on.container.disabled and content.disabled are identical in the light theme (1:1). Is the mark meant to disappear?",
+        "toggle.on.border.highlight is purple.500 (about 4.5:1 on white). What does highlight communicate?",
+        "The light toggle.on border is grey.500 (3.97:1 on white) and the dark toggle.on border is grey.200 on the dark page. Should the light border be darker, or is the purple fill enough?",
+        "toggle.off.container.default is transparent, so the off-state box sits on whichever surface is behind it."
+      ],
+      "changes": [
+        "Light theme on border is grey.500 (default), grey.600 (hover and active) and purple.500 (highlight), at least 3:1 on white. It was grey.200 (1.49:1), which failed the border rule. Light theme on border disabled is grey.300, a visible step from the grey.500 default.",
+        "Dark theme on content highlight is grey.950 on the purple.400 highlight container (about 6.6:1). It was grey.200 (about 2:1).",
+        "Light theme off border disabled is now grey.500 (it was grey.700, close to the grey.800 default). Disabled colors must now be a visible step from their default (see the guide)."
+      ]
+    },
+    {
+      "id": "brand",
+      "match": ["color.brand"],
+      "status": "draft",
+      "summary": "Brand purple with the interaction states default, hover, active, disabled, readonly and highlight.",
+      "use": "Brand-colored emphasis, selecting the state that matches the interaction.",
+      "avoid": [
+        "Using brand colors for text without verifying contrast. No foreground pair is defined."
+      ],
+      "pairing": "No paired foreground token exists.",
+      "openQuestions": [
+        "What is the intended scope of these tokens compared with action.primary?",
+        "In the dark theme, hover and active both resolve to purple.900. Is that intended?"
+      ],
+      "changes": [
+        "Dark theme disabled is now grey.700 (neutral). It was purple.700, too close to the purple.600 default."
+      ]
+    },
+    {
+      "id": "spacing-action",
+      "match": ["spacing.action"],
+      "status": "draft",
+      "summary": "Padding steps (small 0.25rem, medium 0.5rem, large 1rem) and container and content gaps (0.5rem) for actions.",
+      "use": "Inner spacing of action controls. Use the variant that matches the action's emphasis; values are currently equal across variants.",
+      "avoid": ["Using action spacing for general page layout."],
+      "openQuestions": [
+        "Are primary, secondary and tertiary spacing meant to diverge later? If not, the variants are redundant."
+      ]
+    },
+    {
+      "id": "surface-code-geometry",
+      "match": [
+        "radius.surface.code",
+        "size.surface.code",
+        "spacing.surface.code"
+      ],
+      "status": "draft",
+      "summary": "Corner radius (container), border width and padding (container) of code surfaces: inline code, code blocks and terminal output.",
+      "use": "Corner radius, border width and padding of the code surface from surface-code, so inline code, tables and blocks share one shape.",
+      "avoid": [
+        "Using the action radius or border width for code: those are for interactive controls.",
+        "Using a different radius or border width per code element, which makes inline and table code look different."
+      ],
+      "changes": [
+        "Added so code has its own radius and border width instead of Storybook defaults (3px radius and a 0.8px border on inline code, none on table code)."
+      ]
+    },
+    {
+      "id": "radius-action",
+      "match": ["radius.action"],
+      "status": "draft",
+      "summary": "Corner radius of action containers (0.5rem for all variants).",
+      "use": "Corner radius of action controls.",
+      "avoid": [
+        "Using it for non-action surfaces without a defined radius token."
+      ]
+    },
+    {
+      "id": "size-border-width",
+      "match": ["size.action.primary", "size.action.secondary"],
+      "status": "draft",
+      "summary": "Border width per interaction state for primary and secondary actions (0.125rem, equal to 2px at a 16px root).",
+      "use": "Border width of action containers for the matching state.",
+      "avoid": ["Using a border width as a general size."],
+      "openQuestions": [
+        "size.action.secondary.border-width.highlight is 0.5rem while every other state is 0.125rem. Intended?",
+        "Primary has no highlight border width. Is that intended?"
+      ]
+    },
+    {
+      "id": "size-action",
+      "match": ["size.action.common"],
+      "status": "draft",
+      "summary": "Shared action sizes: container height (small 2rem, medium 2.25rem, large 2.5rem) and content/icon size (small 1rem, medium 1.25rem, large 1.5rem).",
+      "use": "Size of an action control and the icon or content inside it. Choose the size modifier once per control and keep container and content sizes matching.",
+      "avoid": ["Mixing a large container with a small content size."],
+      "openQuestions": [
+        "Container sizes are 32, 36 and 40 CSS pixels at a 16px root. The catalog does not verify pointer target size against the WCAG 2.2 minimum of 24 by 24; are larger targets required for touch?"
+      ]
+    },
+    {
+      "id": "font",
+      "match": ["font"],
+      "status": "draft",
+      "summary": "Font family, font size, line height, font weight and letter spacing, all by text role. Family: sans (system UI stack) for text and mono (system monospace stack) for code. Size and line height: caption (font 0.75rem, line 1rem), paragraph (font 1rem, line 1.25rem) and six title levels, title-1 (largest, font 3rem) to title-6 (font 1.25rem, line 1.5rem), all taken from the primitive scale. Line height is at least the font size of the same role. Weight by text role: caption and paragraph 400, title-1 to title-3 700, title-4 to title-6 600. Letter spacing by text role: caption wide (0.02em), paragraph normal, title-1 to title-3 tight (-0.02em), title-4 to title-6 normal. Primitive weights run from 300 to 900; letter spacing steps are tight, normal, wide and wider.",
+      "use": "Font family, size, line height, weight and letter spacing of a text role. Set them all from the same role so the line height matches its font size.",
+      "avoid": [
+        "Setting a font weight or letter spacing that does not come from the role's token.",
+        "Using a line height smaller than its font size.",
+        "Setting a font size without its matching line height.",
+        "Using the mono family for body or heading text."
+      ],
+      "openQuestions": [
+        "Only system stacks are tokenized and no web font is loaded. Should a brand font family be added?",
+        "The weight and letter spacing per role are a draft choice. Does the design owner confirm them?",
+        "The scale has no 0.875rem (14px) step, so body text in the docs stays at 13px or 14px outside the tokens. Should a step be added to the primitive scale?"
+      ],
+      "changes": [
+        "Font size and line height added to answer the control text size gap found by the shadcn Select app (stopgap text-size 0.875rem)."
+      ]
+    }
+  ]
+}

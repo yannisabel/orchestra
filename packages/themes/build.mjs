@@ -25,12 +25,10 @@ StyleDictionary.registerTransform({
 })
 
 StyleDictionary.registerTransform({
-  name: 'name/kebab-no-alias-no-component',
+  name: 'name/kebab-no-alias',
   type: transformTypes.name,
   transform: (token) => {
-    const path = token.path.filter(
-      (part) => part !== 'alias' && part !== 'component',
-    )
+    const path = token.path.filter((part) => part !== 'alias')
     return [PREFIX, ...path].join('-')
   },
 })
@@ -40,7 +38,7 @@ StyleDictionary.registerTransformGroup({
   transforms: [
     ...StyleDictionary.hooks.transformGroups.css,
     sizePxToRem,
-    'name/kebab-no-alias-no-component',
+    'name/kebab-no-alias',
   ],
 })
 
@@ -48,20 +46,12 @@ const themes = [
   {
     name: 'light',
     selector: `:root, :host, .${PREFIX}-theme--light`,
-    input: [
-      './tokens/primitive.json',
-      './tokens/semantic.light.json',
-      './tokens/component.light.json',
-    ],
+    input: ['./tokens/primitive.json', './tokens/semantic.light.json'],
   },
   {
     name: 'dark',
     selector: `:host, .${PREFIX}-theme--dark`,
-    input: [
-      './tokens/primitive.json',
-      './tokens/semantic.dark.json',
-      './tokens/component.dark.json',
-    ],
+    input: ['./tokens/primitive.json', './tokens/semantic.dark.json'],
   },
 ]
 

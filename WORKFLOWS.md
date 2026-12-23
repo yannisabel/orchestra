@@ -1,48 +1,38 @@
 # Maintainer Workflows
 
-This guide defines the expected workflow for the three most common repo tasks: component work, token work, and package release. It is intentionally short and should stay aligned with the repo architecture contract.
+This guide defines the expected workflow for the most common repo tasks: token work, recording a missing token, package release, and publishing the Storybooks. It is intentionally short and should stay aligned with the repo architecture contract.
 
-## 1. Add or update a component
-
-When a change belongs to the component system:
-
-1. Update the Stencil source under `packages/core/src/components`.
-2. Keep the component API and props aligned with the web component contract.
-3. Add or update Storybook stories in `packages/storybook/src`.
-4. Verify behavior with Storybook/Vitest play tests.
-5. Rebuild the core package so generated wrapper outputs refresh.
-6. Check the wrapper packages for any generated diffs, but do not hand-author duplicate logic.
-
-Important:
-
-- The source-of-truth is Stencil, not React/Vue/Angular.
-- Wrapper packages should remain generated surfaces unless the underlying Stencil output target changes.
-
-## 2. Update design tokens
+## 1. Update design tokens
 
 When visual primitives or theme values change:
 
-1. Edit token files in `packages/themes/tokens`.
-2. Rebuild the theme package.
-3. Check downstream component stories and visual output in Storybook.
-4. Verify the change does not require a new component contract unless the semantics changed.
+1. Edit token files in `packages/themes/tokens` (`primitive.json`, `semantic.light.json`, `semantic.dark.json`).
+2. Update the matching group in `packages/themes/guidance/token-groups.json` (`use`, `avoid`, `pairing`, `openQuestions`, and `changes` when the value or role changed). If the token is used by a component pattern, update `packages/themes/guidance/component-patterns.json` too.
+3. Rebuild: `npm run build`. The build fails if a token has no guidance group, the guidance drifted, or a component pattern rule no longer matches a token.
+4. Check the catalog contrast ratings (`dist/catalog.json`) in both themes.
+5. Run `npm test` and `npm run monitoring:themes`. The report lists contrast that is not approved, tokens without guidance, the decisions of each component pattern and the open gaps: review what your change touches.
 
 Important:
 
 - `packages/themes` owns token semantics and generated output.
-- Component changes should consume the updated tokens rather than re-implement them in component code.
+- Name tokens by role. Component names never belong in token paths.
+- Every semantic token exists in both themes.
 
-## 3. Release a package
+## 2. Record a missing token
 
-Use the package-level release scripts from the repo root:
+When an app or component needs a token that does not exist:
+
+1. Do not invent a token. Use a clearly marked local value in the app.
+2. Add or extend an entry under `gaps` in `packages/themes/guidance/token-groups.json` with `reportedBy`: `app`, `component`, `need` and `stopgap`.
+3. When the design owner decides, add the tokens (workflow 1), remove the gap, and note the origin in the new group's `changes`.
+
+## 3. Release the package
+
+Use the package-level release script from the repo root:
 
 ```bash
-npm run release:core
-npm run release:react
-npm run release:vue
-npm run release:angular
+npm run release:themes:dry
 npm run release:themes
-npm run release:icons-library
 ```
 
 Before release:
@@ -51,15 +41,22 @@ Before release:
 npm run check:docs
 npm run lint
 npm run build
-npm run test
+npm test
 ```
+
+The `Release` GitHub workflow runs the same steps on `main` (dry run by default).
 
 Important:
 
-- Do not release a package without verifying the repo docs and AI guidance still match the real state.
-- Treat generated wrappers as derived artifacts of the Stencil build, not independent authored packages.
+- Do not release without verifying the repo docs and AI guidance still match the real state.
+- `npm run release:design-tokens-cli` (and `:dry`) releases the CLI the same way; it has its own version, tag and changelog.
+- `design-tokens-cli` ships in its package, reads the catalog of the installed themes package, and must stay free of other dependencies.
 
-## 4. Repo guardrail
+## 4. Publish the Storybooks
+
+Every push to a non-main branch deploys a preview of both Storybooks to GitHub Pages under `/branches/<branch>/` and comments the URL on the open pull request. `main` is deployed after a real release, or on demand with the **Deploy Main Storybook** workflow. Build the same site locally with `npm run build` then `npm run build:pages` (output in `./pages`). Details, workflow files and required permissions: [.github/DEPLOYMENT.md](.github/DEPLOYMENT.md).
+
+## 5. Repo guardrail
 
 Before merging a repo-wide or package-wide change, run:
 
@@ -67,24 +64,4 @@ Before merging a repo-wide or package-wide change, run:
 npm run check:docs
 ```
 
-If the package graph, package names, output targets, or repo responsibilities changed, update the related docs in the same change.
-
-## 5. Breaking API changes (core)
-
-The core public API is tracked in `packages/core/custom-elements.json`, which is generated on every core build. The `api-compatibility` CI job fails a PR that removes or changes public API without declaring it.
-
-- Additions are non-breaking. Removing or changing a prop, attribute, type, default, method, event, slot, CSS property, or CSS part is breaking.
-- Exceptions: widening a union type (e.g. `'a' | 'b'` to `'a' | 'b' | 'c'`) keeps the previous default, and appending optional method parameters, are non-breaking. Changing a default, even from none to a value, is breaking.
-- For a breaking change, at least one commit in the PR range (`merge-base..HEAD`, merges excluded) must be a Conventional Commit with `!` in the header and a `BREAKING CHANGE:` footer explaining the change. It does not have to be the last commit:
-
-```text
-feat(core)!: replace button variant with kind
-
-BREAKING CHANGE: the variant prop is removed; use kind instead.
-```
-
-- A `!` or `BREAKING CHANGE` footer drives a major version bump on release (`release-it` with the conventional commits preset).
-
-- Commit the regenerated `custom-elements.json` with the change. The job fails if it is out of date.
-- The job is skipped when the base branch has no `packages/core/custom-elements.json` yet (for example, before the manifest was first merged).
-- To run the same check locally, use `npm run check:api` (see [scripts/README.md](./.github/scripts/README.md)).
+If the package graph, package names, token tiers, or repo responsibilities changed, update the related docs in the same change.

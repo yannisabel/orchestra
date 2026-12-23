@@ -3,25 +3,37 @@ import path from 'node:path'
 
 const repoRoot = process.cwd()
 const expectedPackages = [
-  '@orchestra-design-system/core',
   '@orchestra-design-system/themes',
-  '@orchestra-design-system/icons-library',
-  '@orchestra-design-system/storybook',
-  '@orchestra-design-system/react',
-  '@orchestra-design-system/vue',
-  '@orchestra-design-system/angular',
+  '@orchestra-design-system/design-tokens-cli',
+  '@orchestra-design-system/storybook-next-shadcn',
+  '@orchestra-design-system/storybook-angular-material',
+  '@orchestra-design-system/storybook-docs',
+]
+
+// Packages that were removed. Docs must not point to them any more.
+const removedPackages = [
+  'core',
+  'react',
+  'vue',
+  'angular',
+  'storybook',
+  'icons-library',
 ]
 
 const docs = [
   'README.md',
-  'packages/core/README.md',
-  'packages/themes/README.md',
-  'packages/storybook/README.md',
-  'packages/react/README.md',
-  'packages/vue/README.md',
-  'packages/angular/README.md',
-  'packages/icons-library/README.md',
+  'ARCHITECTURE.md',
+  'WORKFLOWS.md',
+  '.github/DEPLOYMENT.md',
   'AGENTS.md',
+  'packages/themes/README.md',
+  'packages/storybook-next-shadcn/README.md',
+  'packages/storybook-angular-material/README.md',
+  'packages/storybook-docs/README.md',
+  'packages/themes/guidance/AI-GUIDE.md',
+  'packages/themes/guidance/component-layer.md',
+  'packages/design-tokens-cli/README.md',
+  'packages/themes/guidance/adapters/web-css.md',
   ...fs
     .readdirSync(path.join(repoRoot, '.github/skills'), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -55,6 +67,24 @@ for (const pkg of expectedPackages) {
 
   if (!names.includes(pkg)) {
     issues.push(`Package name missing from workspace: ${pkg}`)
+  }
+}
+
+const removedPattern = new RegExp(
+  `(?:@orchestra-design-system/|packages/)(?:${removedPackages.join('|')})(?![\\w-])`,
+)
+for (const doc of docs) {
+  const filePath = path.join(repoRoot, doc)
+  if (!fs.existsSync(filePath)) continue
+  const match = fs.readFileSync(filePath, 'utf8').match(removedPattern)
+  if (match) {
+    issues.push(`${doc} mentions a removed package: ${match[0]}`)
+  }
+}
+
+for (const name of removedPackages) {
+  if (fs.existsSync(path.join(repoRoot, 'packages', name))) {
+    issues.push(`Removed package still exists: packages/${name}`)
   }
 }
 

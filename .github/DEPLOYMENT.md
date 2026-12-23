@@ -1,151 +1,91 @@
 # GitHub Deployment Strategy
 
-This repository uses separate workflows for package releases and Storybook deployments.
+This repository uses separate workflows for the npm package releases (`themes` and `design-tokens-cli`) and for the reference Storybooks on GitHub Pages.
 
 ## Overview
 
-- **Package Release Workflow**: manual, main branch only, publishes npm packages under `@orchestra-design-system/*`
-- **Storybook Branch Previews**: automatic on push, deploys non-main branches to branch paths in GitHub Pages
-- **Storybook Main Deployment**: runs after a successful non-dry package release, or on demand via the manual Storybook workflow (no version bump or npm publish)
+- **Release workflow**: manual, `main` only, publishes `@orchestra-design-system/themes`, then `@orchestra-design-system/design-tokens-cli`, to npm. Each package has its own version, tag and changelog.
+- **Storybook branch previews**: automatic on push, deploys non-main branches to branch paths in GitHub Pages.
+- **Storybook branch pruning**: removes previews of deleted branches so the Pages site stays under its size limit.
+- **Storybook main deployment**: runs after a successful non-dry release, or on demand through the manual workflow (no version bump, no npm publish).
+
+## What is published
+
+The Pages site has one landing page and one Storybook per library:
+
+```text
+/                      landing page (.github/pages/index.html)
+/next-shadcn/          Next.js and shadcn/ui Storybook
+/angular-material/     Angular and Angular Material Storybook
+/branches/<branch>/    the same three, for a non-main branch
+```
+
+`npm run build:pages` builds both Storybooks and assembles them with the landing page in `./pages` (`scripts/build-pages.mjs`). Build the tokens first with `npm run build`: both Storybooks import the generated theme CSS. Only `@orchestra-design-system/themes` and `@orchestra-design-system/design-tokens-cli` are published to npm; the Storybook packages are private.
 
 ## Release Workflow
 
 **File**: `.github/workflows/release.yml`
 
-### Trigger
+Triggered manually with `workflow_dispatch` and a `dry-run` input (default `true`). The job runs only on `main`.
 
-Release is manually triggered with `workflow_dispatch` and supports a `dry-run` input.
+1. Preflight checks for `NPM_TOKEN`, npm scope access and `GITHUB_TOKEN` API access.
+2. Install dependencies, build the tokens and run the tests.
+3. Check that the working tree is clean.
+4. Run `npm run release:themes:dry` (dry run) or `npm run release:themes` (real release) with release-it. Then do the same for the CLI with `npm run release:design-tokens-cli:dry` or `npm run release:design-tokens-cli`; it runs second because it peers on the themes catalog.
 
-- Default: `dry-run: true`
-- Branch guard: job runs only on `main`
-
-### Release Flow
-
-1. Run preflight permission checks (`NPM_TOKEN`, npm scope access, `GITHUB_TOKEN` API access)
-2. Install dependencies and build all packages
-3. Configure git identity
-4. Validate internal package version/dependency alignment
-5. Execute release mode via `.github/scripts/release-packages.cjs`
-
-#### Dry-run mode (`dry-run: true`)
-
-- Computes shared version from `core` dry-run.
-- Runs remaining package dry-runs with the shared version.
-
-#### Real release mode (`dry-run: false`)
-
-- Syncs internal dependency ranges to the shared release version
-- Publishes all packages with `--no-github` (npm publish first)
-- Refreshes and commits lockfile if needed
-- After publish succeeds for all packages, creates GitHub Releases from generated package tags
-- Adds a migration note automatically on first `0.0.1` releases under the new scope
-
-This guarantees GitHub releases are created only after successful package publishing.
-
-### Published Packages
-
-Release workflow publishes these packages:
-
-- `@orchestra-design-system/core`
-- `@orchestra-design-system/react`
-- `@orchestra-design-system/angular`
-- `@orchestra-design-system/vue`
-- `@orchestra-design-system/themes`
-- `@orchestra-design-system/icons-library`
-
-`@orchestra-design-system/storybook` is not published to npm.
-
-### Changelog Behavior
-
-Each publishable package maintains its own `CHANGELOG.md` and is updated by release-it conventional changelog plugin during release.
+After a real release, the `deploy-storybook-main` job publishes the Storybooks (see below).
 
 ## Storybook Deployment
 
-### Branch Preview Workflow
+### Branch previews
 
 **File**: `.github/workflows/storybook-deploy.yml`
 
-- Trigger: push to all branches
-- For non-main branches: builds and deploys to `gh-pages` under:
+- Trigger: push to any branch.
+- Non-main branches are built with `npm run build:pages`, stripped of `.map` files, and deployed to `gh-pages` under `/branches/{sanitized-branch-name}/` (`/` in the branch name becomes `-`).
+- `main` is intentionally skipped here.
+- A second job waits until GitHub Pages serves the branch, and a third comments the preview URL on the open pull request (updating the same comment on later pushes).
+- Writes to `gh-pages` share the `storybook-gh-pages` concurrency group.
 
-`/branches/{sanitized-branch-name}/`
+### Branch preview pruning
 
-- For `main`: this workflow intentionally skips main deployment
+**File**: `.github/workflows/storybook-branch-cleanup.yml` ("Prune Storybook Branch Previews")
 
-### Main Storybook Deployment (Post-Release)
+- Trigger: branch `delete` events, a daily schedule and `workflow_dispatch`.
+- Removes `branches/{sanitized-branch-name}/` folders whose branch no longer exists on the remote. It aborts without changes if the remote branch list is empty.
+- Why: GitHub Pages sites must stay under 1 GB. Previews are otherwise kept forever (`keep_files: true`) and the Pages build starts failing.
+
+### Main deployment after a release
 
 **File**: `.github/workflows/release.yml` (`deploy-storybook-main` job)
 
-- Runs only when:
-  - release job succeeds
-  - branch is `main`
-  - `dry-run` is `false`
+Runs only when the release job succeeds, the branch is `main` and `dry-run` is `false`. It installs, builds the tokens, runs `npm run build:pages` and deploys `./pages` to the GitHub Pages root, keeping existing files (so branch previews stay).
 
-- Steps:
-  - install dependencies
-  - build packages
-  - build Storybook
-  - deploy to GitHub Pages root
+### Manual main deployment
 
-This ensures main Storybook is updated only after a successful real package release.
+**File**: `.github/workflows/storybook-main-deploy.yml` ("Deploy Main Storybook")
 
-### Manual Main Storybook Deployment
-
-**File**: `.github/workflows/storybook-main-deploy.yml` (workflow: "Deploy Main Storybook")
-
-- Trigger: `workflow_dispatch`, run from `main` only
-- Use it to publish documentation changes without bumping package versions or publishing to npm
-- Steps are the same as the post-release job: install, build packages, build Storybook, deploy to GitHub Pages root
-- Uses a concurrency group so it does not overlap with another main Pages deployment
+- Trigger: `workflow_dispatch`, from `main` only.
+- Publishes documentation changes without a version bump or an npm publish.
+- Same steps as the post-release job. It uses a concurrency group so it does not overlap with another main Pages deployment.
 
 ## Required Secrets and Permissions
 
-### Secrets
-
-- `NPM_TOKEN`: npm automation token with publish rights to `@orchestra-design-system`. If the preflight fails with `E401`, the token is invalid, expired, or revoked: generate a new token on npmjs.com and replace the repository secret.
-- `GITHUB_TOKEN`: provided by GitHub Actions
-
-### Job Permissions
-
-- `contents: write` is required for tags/releases and `gh-pages` deployment
-
-## Operational Notes
-
-- Release is not automatic on push; it is manually dispatched.
-- Use dry-run by default to validate release readiness before publishing.
-- If npm scope access fails (`E404 Scope not found`), verify the npm org and token permissions.
-- First release under `@orchestra-design-system` is expected to start at `0.0.1`.
+- `NPM_TOKEN`: npm automation token with publish rights to `@orchestra-design-system`. If the preflight fails with `E401`, the token is invalid, expired or revoked: create a new token on npmjs.com and replace the repository secret.
+- `GITHUB_TOKEN`: provided by GitHub Actions.
+- `contents: write` is required for releases and `gh-pages` deployment. `pages: read` and `pull-requests: write` are used by the preview jobs.
+- In the repository settings, GitHub Pages must serve the `gh-pages` branch.
 
 ## Local Validation
 
-### Validate package build
-
 ```bash
-npm run build
-```
-
-### Validate Storybook build
-
-```bash
-npm run build:storybook
-```
-
-### Validate release commands without publishing
-
-```bash
-npm run release:core:dry
-npm run release:react:dry
-npm run release:angular:dry
-npm run release:vue:dry
+npm run build          # tokens, theme CSS and catalog
+npm run build:pages    # both Storybooks and the landing page in ./pages
 npm run release:themes:dry
-npm run release:icons-library:dry
+npm run release:design-tokens-cli:dry
 ```
 
 ## References
 
-- `.github/scripts/README.md` (release helper scripts and usage)
-
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [GitHub Pages Documentation](https://docs.github.com/en/pages)
-- [release-it Documentation](https://github.com/release-it/release-it)
-- [Lerna Documentation](https://lerna.js.org/)

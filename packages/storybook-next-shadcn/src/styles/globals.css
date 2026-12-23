@@ -1,0 +1,6 @@
+@import '@orchestra-design-system/themes/light.css';
+@import '@orchestra-design-system/themes/dark.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './orchestra-theme.css';

@@ -1,0 +1,32 @@
+import { Meta, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './button.stories'
+import readme from './README.md?raw'
+
+<Meta of={Stories} />
+
+<Markdown>{readme}</Markdown>
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## With an icon
+
+<Canvas of={Stories.WithIcon} />
+
+## As a Next.js link
+
+<Canvas of={Stories.AsNextLink} />
+
+## Props
+
+<Controls of={Stories.Default} />

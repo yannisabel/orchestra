@@ -1,0 +1,8 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import readme from '../../../../README.md?raw'
+
+<Meta title="Introduction" />
+
+<Markdown>{resolveDocLinks(readme, 'README.md')}</Markdown>

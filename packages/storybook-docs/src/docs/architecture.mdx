@@ -1,0 +1,8 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import architecture from '../../../../ARCHITECTURE.md?raw'
+
+<Meta title="Infrastructure/Architecture" />
+
+<Markdown>{resolveDocLinks(architecture, 'ARCHITECTURE.md')}</Markdown>
