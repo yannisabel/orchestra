@@ -1,0 +1,10 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import guide from '../../../themes/guidance/component-layer.md?raw'
+
+<Meta title="Design tokens/Component layer" />
+
+<Markdown>
+  {resolveDocLinks(guide, 'packages/themes/guidance/component-layer.md')}
+</Markdown>

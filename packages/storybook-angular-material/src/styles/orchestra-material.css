@@ -1,0 +1,491 @@
+/*
+ * Orchestra design tokens for Angular Material.
+ *
+ * Angular Material 3 reads two layers of CSS custom properties:
+ *   --mat-sys-*          system roles (primary, surface, outline, error ...)
+ *   --mat-<component>-*  component tokens, with the system role as default
+ *
+ * This file sets both from Orchestra tokens, so every Material color follows
+ * the active Orchestra theme. Material models hover and pressed as a
+ * "state layer" overlay with one color and an opacity. Orchestra has an
+ * explicit color per state, so each state layer is set to the Orchestra state
+ * color at full opacity (see "State layers" below). Focus has no Orchestra
+ * token: Material's focus indicator is hidden so the browser outline shows.
+ */
+
+:root {
+  /* System roles */
+  --mat-sys-primary: var(--orchestra-color-global-primary-container-default);
+  --mat-sys-on-primary: var(--orchestra-color-global-primary-content-default);
+  --mat-sys-secondary-container: var(
+    --orchestra-color-global-secondary-container-default
+  );
+  --mat-sys-on-secondary-container: var(
+    --orchestra-color-global-secondary-content-default
+  );
+  --mat-sys-surface: var(--orchestra-color-global-page-container-default);
+  --mat-sys-background: var(--orchestra-color-global-page-container-default);
+  --mat-sys-on-surface: var(--orchestra-color-global-page-content-default);
+  --mat-sys-on-background: var(--orchestra-color-global-page-content-default);
+  --mat-sys-on-surface-variant: var(
+    --orchestra-color-global-page-content-muted
+  );
+  --mat-sys-surface-container-lowest: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container-low: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container-high: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-container-highest: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-surface-variant: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-sys-outline: var(--orchestra-color-global-page-border-default);
+  --mat-sys-outline-variant: var(
+    --orchestra-color-global-raised-border-default
+  );
+  --mat-sys-error: var(--orchestra-color-feedback-error-border-default);
+  --mat-sys-on-error: var(--orchestra-color-feedback-error-container-default);
+  --mat-sys-error-container: var(
+    --orchestra-color-feedback-error-container-default
+  );
+  --mat-sys-on-error-container: var(
+    --orchestra-color-feedback-error-content-default
+  );
+
+  /* No focus ring tokens: hide Material's focus indicator, keep the browser outline */
+  --mat-focus-indicator-display: none;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--orchestra-color-global-page-container-default);
+  color: var(--orchestra-color-global-page-content-default);
+}
+
+/* Buttons: size, radius and padding from the action tokens */
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button,
+.mat-tonal-button {
+  --mat-button-filled-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-tonal-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-outlined-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-text-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  --mat-button-filled-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-button-tonal-container-shape: var(
+    --orchestra-radius-action-secondary-container
+  );
+  --mat-button-outlined-container-shape: var(
+    --orchestra-radius-action-tertiary-container
+  );
+  --mat-button-text-container-shape: var(
+    --orchestra-radius-action-tertiary-container
+  );
+  --mat-button-filled-horizontal-padding: var(
+    --orchestra-spacing-action-primary-large
+  );
+  --mat-button-tonal-horizontal-padding: var(
+    --orchestra-spacing-action-secondary-large
+  );
+  --mat-button-outlined-horizontal-padding: var(
+    --orchestra-spacing-action-tertiary-large
+  );
+  --mat-button-text-horizontal-padding: var(
+    --orchestra-spacing-action-tertiary-large
+  );
+  --mat-button-outlined-outline-width: 1px;
+
+  /*
+   * Icon: Material puts a mat-icon before the label. Its gap is the content
+   * spacing of the action. The padding is the same on both sides, so there is
+   * no offset to pull the icon towards the edge.
+   */
+  --mat-button-filled-icon-spacing: var(
+    --orchestra-spacing-action-primary-content
+  );
+  --mat-button-tonal-icon-spacing: var(
+    --orchestra-spacing-action-secondary-content
+  );
+  --mat-button-outlined-icon-spacing: var(
+    --orchestra-spacing-action-tertiary-content
+  );
+  --mat-button-text-icon-spacing: var(
+    --orchestra-spacing-action-tertiary-content
+  );
+  --mat-button-filled-icon-offset: 0px;
+  --mat-button-tonal-icon-offset: 0px;
+  --mat-button-outlined-icon-offset: 0px;
+  --mat-button-text-icon-offset: 0px;
+}
+
+/* The icon takes the content size of the action instead of Material's 1.125rem. */
+.mat-mdc-unelevated-button > mat-icon.mat-icon,
+.mat-mdc-outlined-button > mat-icon.mat-icon,
+.mat-mdc-button > mat-icon.mat-icon,
+.mat-tonal-button > mat-icon.mat-icon {
+  width: var(--orchestra-size-action-common-content-medium);
+  height: var(--orchestra-size-action-common-content-medium);
+  font-size: var(--orchestra-size-action-common-content-medium);
+  /* Material sets min-height: fit-content: a normal line height would make the box taller than the svg. */
+  line-height: 1;
+}
+
+.mat-mdc-unelevated-button > mat-icon.mat-icon > svg,
+.mat-mdc-outlined-button > mat-icon.mat-icon > svg,
+.mat-mdc-button > mat-icon.mat-icon > svg,
+.mat-tonal-button > mat-icon.mat-icon > svg {
+  display: block;
+}
+
+/* Filled: color.action.primary */
+.mat-mdc-unelevated-button {
+  --mat-button-filled-container-color: var(
+    --orchestra-color-action-primary-container-default
+  );
+  --mat-button-filled-label-text-color: var(
+    --orchestra-color-action-primary-content-default
+  );
+  --mat-button-filled-disabled-container-color: var(
+    --orchestra-color-action-primary-container-disabled
+  );
+  --mat-button-filled-disabled-label-text-color: var(
+    --orchestra-color-action-primary-content-disabled
+  );
+  --mat-button-filled-state-layer-color: var(
+    --orchestra-color-action-primary-container-default
+  );
+  --mat-button-filled-hover-state-layer-opacity: 1;
+  --mat-button-filled-focus-state-layer-opacity: 1;
+  --mat-button-filled-pressed-state-layer-opacity: 1;
+}
+
+/* Tonal: color.action.secondary */
+.mat-tonal-button {
+  --mat-button-tonal-container-color: var(
+    --orchestra-color-action-secondary-container-default
+  );
+  --mat-button-tonal-label-text-color: var(
+    --orchestra-color-action-secondary-content-default
+  );
+  --mat-button-tonal-disabled-container-color: var(
+    --orchestra-color-action-secondary-container-disabled
+  );
+  --mat-button-tonal-disabled-label-text-color: var(
+    --orchestra-color-action-secondary-content-disabled
+  );
+  --mat-button-tonal-state-layer-color: var(
+    --orchestra-color-action-secondary-container-default
+  );
+  --mat-button-tonal-hover-state-layer-opacity: 1;
+  --mat-button-tonal-focus-state-layer-opacity: 1;
+  --mat-button-tonal-pressed-state-layer-opacity: 1;
+}
+
+/* Outlined and text: color.action.tertiary */
+.mat-mdc-outlined-button {
+  --mat-button-outlined-label-text-color: var(
+    --orchestra-color-action-tertiary-content-default
+  );
+  --mat-button-outlined-outline-color: var(
+    --orchestra-color-global-page-border-default
+  );
+  --mat-button-outlined-disabled-label-text-color: var(
+    --orchestra-color-action-tertiary-content-disabled
+  );
+  --mat-button-outlined-disabled-outline-color: var(
+    --orchestra-color-global-page-border-default
+  );
+  --mat-button-outlined-hover-state-layer-opacity: 1;
+  --mat-button-outlined-focus-state-layer-opacity: 1;
+  --mat-button-outlined-pressed-state-layer-opacity: 1;
+}
+
+.mat-mdc-button:not(.mat-mdc-outlined-button):not(
+    .mat-mdc-unelevated-button
+  ):not(.mat-tonal-button) {
+  --mat-button-text-label-text-color: var(
+    --orchestra-color-action-tertiary-content-default
+  );
+  --mat-button-text-disabled-label-text-color: var(
+    --orchestra-color-action-tertiary-content-disabled
+  );
+  --mat-button-text-hover-state-layer-opacity: 1;
+  --mat-button-text-focus-state-layer-opacity: 1;
+  --mat-button-text-pressed-state-layer-opacity: 1;
+}
+
+/*
+ * State layers. Material has one state-layer color per button, so each state
+ * rule below swaps in the Orchestra container color for that state.
+ */
+.mat-mdc-unelevated-button:hover {
+  --mat-button-filled-state-layer-color: var(
+    --orchestra-color-action-primary-container-hover
+  );
+}
+.mat-mdc-unelevated-button:active {
+  --mat-button-filled-state-layer-color: var(
+    --orchestra-color-action-primary-container-active
+  );
+}
+
+.mat-tonal-button:hover {
+  --mat-button-tonal-state-layer-color: var(
+    --orchestra-color-action-secondary-container-hover
+  );
+}
+.mat-tonal-button:active {
+  --mat-button-tonal-state-layer-color: var(
+    --orchestra-color-action-secondary-container-active
+  );
+}
+
+.mat-mdc-outlined-button:hover {
+  --mat-button-outlined-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-hover
+  );
+}
+.mat-mdc-outlined-button:active {
+  --mat-button-outlined-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-active
+  );
+}
+
+.mat-mdc-button:not(.mat-mdc-outlined-button):not(
+    .mat-mdc-unelevated-button
+  ):not(.mat-tonal-button):hover {
+  --mat-button-text-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-hover
+  );
+}
+.mat-mdc-button:not(.mat-mdc-outlined-button):not(
+    .mat-mdc-unelevated-button
+  ):not(.mat-tonal-button):active {
+  --mat-button-text-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-active
+  );
+}
+
+/* Form field (outlined) and select trigger: color.edition.field */
+.mat-mdc-form-field {
+  --mat-form-field-container-height: var(
+    --orchestra-size-action-common-container-medium
+  );
+  /* Material derives the real height from this padding and the 1.5rem line, not from the height token. */
+  --mat-form-field-container-vertical-padding: calc(
+    (var(--orchestra-size-action-common-container-medium) - 1.5rem) / 2
+  );
+  --mat-form-field-outlined-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-form-field-outlined-outline-color: var(
+    --orchestra-color-edition-field-border-default
+  );
+  --mat-form-field-outlined-hover-outline-color: var(
+    --orchestra-color-edition-field-border-hover
+  );
+  --mat-form-field-outlined-disabled-outline-color: var(
+    --orchestra-color-edition-field-border-disabled
+  );
+  --mat-form-field-outlined-error-outline-color: var(
+    --orchestra-color-feedback-error-border-default
+  );
+  --mat-form-field-outlined-error-hover-outline-color: var(
+    --orchestra-color-feedback-error-border-default
+  );
+  --mat-form-field-outlined-focus-outline-color: var(
+    --orchestra-color-edition-field-border-active
+  );
+  --mat-form-field-outlined-focus-label-text-color: var(
+    --orchestra-color-edition-field-content-active
+  );
+  --mat-form-field-focus-select-arrow-color: var(
+    --orchestra-color-edition-field-content-active
+  );
+  --mat-form-field-outlined-outline-width: 1px;
+  --mat-form-field-outlined-input-text-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-form-field-outlined-input-text-placeholder-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-form-field-outlined-disabled-input-text-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-form-field-outlined-label-text-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-form-field-outlined-hover-label-text-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-form-field-outlined-disabled-label-text-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-form-field-outlined-error-label-text-color: var(
+    --orchestra-color-feedback-error-content-default
+  );
+  --mat-form-field-outlined-error-hover-label-text-color: var(
+    --orchestra-color-feedback-error-content-default
+  );
+  --mat-form-field-outlined-caret-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-form-field-error-text-color: var(
+    --orchestra-color-feedback-error-content-default
+  );
+  --mat-form-field-enabled-select-arrow-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-form-field-disabled-select-arrow-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-form-field-hover-state-layer-opacity: 0;
+  --mat-form-field-focus-state-layer-opacity: 0;
+  --mat-select-enabled-trigger-text-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-select-disabled-trigger-text-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-select-placeholder-text-color: var(
+    --orchestra-color-edition-field-content-muted
+  );
+  --mat-select-enabled-arrow-color: var(
+    --orchestra-color-edition-field-content-default
+  );
+  --mat-select-focused-arrow-color: var(
+    --orchestra-color-edition-field-content-active
+  );
+  --mat-select-disabled-arrow-color: var(
+    --orchestra-color-edition-field-content-disabled
+  );
+  --mat-select-invalid-arrow-color: var(
+    --orchestra-color-feedback-error-border-default
+  );
+}
+
+/* The field fill, by state. Material's outlined field has no fill token. */
+.mat-mdc-form-field .mdc-text-field--outlined {
+  background-color: var(--orchestra-color-edition-field-container-default);
+  border-radius: var(--orchestra-radius-action-primary-container);
+}
+.mat-mdc-form-field:hover .mdc-text-field--outlined {
+  background-color: var(--orchestra-color-edition-field-container-hover);
+}
+.mat-mdc-form-field.mat-form-field-disabled .mdc-text-field--outlined {
+  background-color: var(--orchestra-color-edition-field-container-disabled);
+}
+
+/* Select panel and options: color.global.raised and color.action.tertiary */
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  --mat-select-panel-background-color: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-option-label-text-color: var(
+    --orchestra-color-action-tertiary-content-default
+  );
+  --mat-option-hover-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-hover
+  );
+  --mat-option-selected-state-layer-color: var(
+    --orchestra-color-action-tertiary-container-active
+  );
+  --mat-option-selected-state-label-text-color: var(
+    --orchestra-color-action-tertiary-content-active
+  );
+  border: 1px solid var(--orchestra-color-global-raised-border-default);
+  border-radius: var(--orchestra-radius-action-tertiary-container);
+  box-shadow: var(--orchestra-popover-depth-3);
+}
+.mat-mdc-option.mdc-list-item--disabled .mdc-list-item__primary-text {
+  color: var(--orchestra-color-action-tertiary-content-disabled);
+}
+
+/* Checkbox: color.action.toggle */
+.mat-mdc-checkbox {
+  --mat-checkbox-label-text-color: var(
+    --orchestra-color-global-page-content-default
+  );
+  --mat-checkbox-disabled-label-color: var(
+    --orchestra-color-global-page-content-muted
+  );
+  --mat-checkbox-unselected-icon-color: var(
+    --orchestra-color-action-toggle-off-border-default
+  );
+  --mat-checkbox-unselected-hover-icon-color: var(
+    --orchestra-color-action-toggle-off-border-hover
+  );
+  --mat-checkbox-selected-icon-color: var(
+    --orchestra-color-action-toggle-on-container-default
+  );
+  --mat-checkbox-selected-hover-icon-color: var(
+    --orchestra-color-action-toggle-on-container-hover
+  );
+  --mat-checkbox-selected-pressed-icon-color: var(
+    --orchestra-color-action-toggle-on-container-active
+  );
+  --mat-checkbox-selected-checkmark-color: var(
+    --orchestra-color-action-toggle-on-content-default
+  );
+  --mat-checkbox-disabled-unselected-icon-color: var(
+    --orchestra-color-action-toggle-off-border-disabled
+  );
+  --mat-checkbox-disabled-selected-icon-color: var(
+    --orchestra-color-action-toggle-on-container-disabled
+  );
+  --mat-checkbox-disabled-selected-checkmark-color: var(
+    --orchestra-color-action-toggle-on-content-disabled
+  );
+  --mat-checkbox-unselected-hover-state-layer-opacity: 0;
+  --mat-checkbox-unselected-focus-state-layer-opacity: 0;
+  --mat-checkbox-unselected-pressed-state-layer-opacity: 0;
+  --mat-checkbox-selected-hover-state-layer-opacity: 0;
+  --mat-checkbox-selected-focus-state-layer-opacity: 0;
+  --mat-checkbox-selected-pressed-state-layer-opacity: 0;
+}
+
+/* Card (outlined): color.global.raised */
+.mat-mdc-card {
+  --mat-card-outlined-container-color: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-card-outlined-outline-color: var(
+    --orchestra-color-global-raised-border-default
+  );
+  --mat-card-outlined-outline-width: 1px;
+  --mat-card-outlined-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-card-elevated-container-color: var(
+    --orchestra-color-global-raised-container-default
+  );
+  --mat-card-elevated-container-elevation: var(--orchestra-popover-depth-2);
+  --mat-card-elevated-container-shape: var(
+    --orchestra-radius-action-primary-container
+  );
+  --mat-card-subtitle-text-color: var(
+    --orchestra-color-global-raised-content-muted
+  );
+  color: var(--orchestra-color-global-raised-content-default);
+}

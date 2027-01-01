@@ -1,0 +1,190 @@
+.orchestra-theme--dark,
+.orchestra-theme--light {
+  --background-color: var(--orchestra-color-global-page-container-default);
+  --color: var(--orchestra-color-global-page-content-default);
+  --border-color: var(--orchestra-color-global-page-border-default);
+}
+
+body {
+  color: var(--color);
+}
+
+body,
+.sbdocs-wrapper.sbdocs,
+.sbdocs-preview.sb-unstyled,
+.sbdocs-content [class*='sbdocs-'],
+.sbdocs-content th,
+.sbdocs-content tr,
+.sbdocs-content td {
+  background-color: var(--background-color);
+}
+
+.sbdocs,
+.sbdocs-content,
+/* Docs prose only: .docs-story holds live component previews, whose token colors (e.g. disabled) must not be overridden. */
+.sbdocs-content :is(p, li, span, div, blockquote, .docblock-argstable, .docblock-argstable-body):not(.docs-story, .docs-story *) {
+  color: var(--color);
+}
+
+.docblock-code-toggle,
+.sbdocs-content
+  :is(h1, h2, h3, h4, h5, h6, th, tr, td):not(.docs-story, .docs-story *) {
+  color: var(--color) !important;
+}
+
+.sbdocs-content a:not(.docs-story, .docs-story *) {
+  color: var(--color);
+}
+
+/* Syntax highlighting: the highlighter's token types map to the code content roles. */
+.sbdocs.sbdocs-content .token {
+  color: var(--orchestra-color-surface-code-content-default) !important;
+}
+
+.sbdocs.sbdocs-content .token.comment,
+.sbdocs.sbdocs-content .token.prolog,
+.sbdocs.sbdocs-content .token.doctype,
+.sbdocs.sbdocs-content .token.cdata {
+  color: var(--orchestra-color-surface-code-content-comment) !important;
+}
+
+.sbdocs.sbdocs-content .token.keyword,
+.sbdocs.sbdocs-content .token.tag,
+.sbdocs.sbdocs-content .token.selector,
+.sbdocs.sbdocs-content .token.atrule,
+.sbdocs.sbdocs-content .token.important {
+  color: var(--orchestra-color-surface-code-content-keyword) !important;
+}
+
+.sbdocs.sbdocs-content .token.string,
+.sbdocs.sbdocs-content .token.char,
+.sbdocs.sbdocs-content .token.attr-value,
+.sbdocs.sbdocs-content .token.inserted,
+.sbdocs.sbdocs-content .token.url {
+  color: var(--orchestra-color-surface-code-content-string) !important;
+}
+
+.sbdocs.sbdocs-content .token.number,
+.sbdocs.sbdocs-content .token.boolean,
+.sbdocs.sbdocs-content .token.constant,
+.sbdocs.sbdocs-content .token.symbol {
+  color: var(--orchestra-color-surface-code-content-number) !important;
+}
+
+.sbdocs.sbdocs-content .token.function,
+.sbdocs.sbdocs-content .token.class-name {
+  color: var(--orchestra-color-surface-code-content-function) !important;
+}
+
+.sbdocs.sbdocs-content .token.property,
+.sbdocs.sbdocs-content .token.attr-name,
+.sbdocs.sbdocs-content .token.namespace {
+  color: var(--orchestra-color-surface-code-content-attribute) !important;
+}
+
+.sbdocs-content th,
+.sbdocs-content tr,
+.sbdocs-content td,
+.sbdocs-preview {
+  border-color: var(--border-color) !important;
+}
+
+/* Props table (ArgsTable) is itself table.docblock-argstable. Storybook's light docs theme and its generated .css-* rules outrank plain selectors, so the Orchestra page and field tokens are applied with !important. */
+.docblock-argstable,
+.docblock-argstable th,
+.docblock-argstable td,
+.docblock-argstable tr,
+.docblock-argstable tbody > tr > * {
+  background-color: var(
+    --orchestra-color-global-page-container-default
+  ) !important;
+  color: var(--orchestra-color-global-page-content-default) !important;
+  border-color: var(--orchestra-color-global-page-border-default) !important;
+}
+
+.docblock-argstable input,
+.docblock-argstable select,
+.docblock-argstable textarea,
+.docblock-argstable button {
+  background-color: var(
+    --orchestra-color-edition-field-container-default
+  ) !important;
+  color: var(--orchestra-color-edition-field-content-default) !important;
+  border-color: var(--orchestra-color-edition-field-border-default) !important;
+}
+
+/* Code (inline, in tables and blocks) shares one style: font, caption size, code tokens. */
+.sbdocs.sbdocs-content :is(code, pre, .docblock-source),
+.sbdocs.sbdocs-content .docblock-source :is(pre, code) {
+  font-family: ui-monospace, Menlo, Monaco, 'Cascadia Mono', monospace;
+  font-size: var(--orchestra-font-text-font-size-caption);
+  line-height: var(--orchestra-font-text-line-height-caption);
+  padding: 3px 5px;
+  border-style: solid;
+  border-width: var(--orchestra-size-surface-code-border-width);
+  border-radius: var(--orchestra-radius-surface-code-container);
+  background-color: var(--orchestra-color-surface-code-container-default);
+  color: var(--orchestra-color-surface-code-content-default) !important;
+  border-color: var(--orchestra-color-surface-code-border-default) !important;
+}
+
+/* A code block draws its surface and border once, on the .docblock-source container. The pre that wraps it is only a layout element. */
+.sbdocs.sbdocs-content pre:has(> .docblock-source) {
+  padding: 0;
+  border-width: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.sbdocs.sbdocs-content .docblock-source :is(pre, code) {
+  padding: 0;
+  border-width: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* Code blocks get a larger padding from the spacing token, so the text sits inside the surface. */
+.sbdocs.sbdocs-content .docblock-source {
+  padding: var(--orchestra-spacing-surface-code-container);
+}
+
+/* Typography: body text uses the paragraph role, headings the title levels (h1 is title-1) and code the caption role. */
+.sbdocs.sbdocs-content {
+  font-size: var(--orchestra-font-text-font-size-paragraph);
+  line-height: var(--orchestra-font-text-line-height-paragraph);
+}
+
+.sbdocs.sbdocs-content :is(p, li, blockquote) {
+  font-size: var(--orchestra-font-text-font-size-paragraph);
+  line-height: var(--orchestra-font-text-line-height-paragraph);
+}
+
+.sbdocs.sbdocs-content h1 {
+  font-size: var(--orchestra-font-text-font-size-title-1);
+  line-height: var(--orchestra-font-text-line-height-title-1);
+}
+
+.sbdocs.sbdocs-content h2 {
+  font-size: var(--orchestra-font-text-font-size-title-2);
+  line-height: var(--orchestra-font-text-line-height-title-2);
+}
+
+.sbdocs.sbdocs-content h3 {
+  font-size: var(--orchestra-font-text-font-size-title-3);
+  line-height: var(--orchestra-font-text-line-height-title-3);
+}
+
+.sbdocs.sbdocs-content h4 {
+  font-size: var(--orchestra-font-text-font-size-title-4);
+  line-height: var(--orchestra-font-text-line-height-title-4);
+}
+
+.sbdocs.sbdocs-content h5 {
+  font-size: var(--orchestra-font-text-font-size-title-5);
+  line-height: var(--orchestra-font-text-line-height-title-5);
+}
+
+.sbdocs.sbdocs-content h6 {
+  font-size: var(--orchestra-font-text-font-size-title-6);
+  line-height: var(--orchestra-font-text-line-height-title-6);
+}

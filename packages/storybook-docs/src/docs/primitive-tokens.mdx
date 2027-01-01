@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { sectionsFor, swatchStyle, usedByOf, valueOf } from './token-data'
+
+<Meta title="Design tokens/Primitive tokens" />
+
+# Primitive tokens
+
+Every primitive token in the catalog: the raw color and size steps that semantic tokens alias. Primitives are not exported as CSS variables, so use the [semantic tokens](?path=/docs/design-tokens-semantic-tokens--docs) in UI code. The page is generated from `packages/themes/dist/catalog.json`, so run `npm run build` first.
+
+export const TokenRow = ({ token }) => (
+  <tr>
+    <td>
+      <code>{token.path}</code>
+    </td>
+    <td>
+      <span style={swatchStyle(token, 'light')} />
+      <code>{valueOf(token, 'light')}</code>
+    </td>
+    <td>
+      {usedByOf(token.path).map((path) => (
+        <div key={path}>
+          <code>{path}</code>
+        </div>
+      ))}
+    </td>
+  </tr>
+)
+
+export const SectionTable = ({ group, tokens }) => (
+  <>
+    <h3>{group.id.replace(/-/g, ' ')}</h3>
+    <p>{group.summary}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Value</th>
+          <th>Used by</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map((token) => (
+          <TokenRow key={token.path} token={token} />
+        ))}
+      </tbody>
+    </table>
+  </>
+)
+
+{sectionsFor('primitive').map(({ group, tokens }) => <SectionTable key={group.id} group={group} tokens={tokens} />)}

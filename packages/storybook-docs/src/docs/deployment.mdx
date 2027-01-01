@@ -1,0 +1,8 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import deployment from '../../../../.github/DEPLOYMENT.md?raw'
+
+<Meta title="Infrastructure/Deployment" />
+
+<Markdown>{resolveDocLinks(deployment, '.github/DEPLOYMENT.md')}</Markdown>

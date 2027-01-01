@@ -3,21 +3,28 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "Theme CSS entry points for Orchestra design system",
+  "description": "Design tokens, theme CSS, a token catalog and usage guidance for the Orchestra design system",
   "exports": {
     "./light.css": "./dist/css/light.css",
     "./dark.css": "./dist/css/dark.css",
+    "./catalog.json": "./dist/catalog.json",
+    "./contrast.mjs": "./contrast.mjs",
+    "./guidance/*": "./guidance/*",
     "./dist/css/light.css": "./dist/css/light.css",
     "./dist/css/dark.css": "./dist/css/dark.css",
     "./dist/*": "./dist/*"
   },
   "files": [
+    "contrast.mjs",
     "tokens",
+    "guidance",
     "dist",
     "README.md"
   ],
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node catalog.mjs",
+    "catalog": "node catalog.mjs",
+    "test": "node --test catalog.test.mjs monitoring.test.mjs",
     "monitoring": "node monitoring.mjs",
     "prepublishOnly": "npm run build"
   },

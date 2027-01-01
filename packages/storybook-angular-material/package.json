@@ -1,0 +1,41 @@
+{
+  "name": "@orchestra-design-system/storybook-angular-material",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Storybook with Angular and Angular Material components styled with Orchestra design tokens",
+  "scripts": {
+    "storybook": "ng run storybook-angular-material:storybook",
+    "build": "ng run storybook-angular-material:build-storybook",
+    "build-storybook": "ng run storybook-angular-material:build-storybook"
+  },
+  "dependencies": {
+    "@angular/animations": "^22.3.3",
+    "@angular/cdk": "^22.3.4",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/material": "^22.3.4",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/platform-browser-dynamic": "^22.3.3",
+    "@orchestra-design-system/themes": "*",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.9.1",
+    "zone.js": "^0.16.4"
+  },
+  "devDependencies": {
+    "@angular-devkit/architect": "^0.2203.2",
+    "@angular-devkit/build-angular": "^22.3.2",
+    "@angular-devkit/core": "^22.3.2",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.3",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/angular": "^11.0.7",
+    "mermaid": "^13.0.0",
+    "react": "^19.3.1",
+    "storybook": "^11.0.7",
+    "typescript": "^6.0.3"
+  }
+}

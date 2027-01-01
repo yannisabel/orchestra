@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="orchestra-theme--dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{PAGE_TITLE}}</title>
-    <link rel="stylesheet" href="../dist/css/light.css" />
+    <link rel="stylesheet" href="../dist/css/dark.css" />
     <style>
       body {
         font-family: system-ui, sans-serif;
         margin: var(--orchestra-size-action-common-content-large);
         color: var(--orchestra-color-action-secondary-content-default);
-        background: var(--orchestra-color-action-inner-ring);
+        background: var(--orchestra-color-global-page-container-default);
       }
       h1 {
         font-size: 20px;
         margin: 0 0 var(--orchestra-spacing-action-primary-medium);
-        color: var(--orchestra-color-brand-active);
+        color: var(--orchestra-color-global-page-content-default);
       }
       p.meta {
-        color: var(--orchestra-color-action-secondary-container-readonly);
+        color: var(--orchestra-color-global-page-content-muted);
         margin: 0 0 var(--orchestra-spacing-action-primary-large);
         font-size: 13px;
       }
@@ -49,7 +49,7 @@
       th small {
         display: block;
         font-weight: 400;
-        color: var(--orchestra-color-action-secondary-container-readonly);
+        color: var(--orchestra-color-global-page-content-muted);
         margin-top: var(--orchestra-spacing-action-primary-small);
       }
       td.issue {
@@ -58,7 +58,7 @@
       td.issue small {
         display: block;
         margin-top: var(--orchestra-spacing-action-primary-small);
-        color: var(--orchestra-color-brand-active);
+        color: var(--orchestra-color-feedback-error-content-default);
       }
       td ul {
         margin: 0;
@@ -78,7 +78,7 @@
         vertical-align: middle;
       }
       .missing {
-        color: var(--orchestra-color-brand-active);
+        color: var(--orchestra-color-feedback-error-content-default);
       }
       h2 {
         font-size: 16px;

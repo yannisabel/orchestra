@@ -1,0 +1,24 @@
+import { Meta, Canvas, Markdown } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './button.stories'
+import readme from './README.md?raw'
+
+<Meta of={Stories} />
+
+<Markdown>{readme}</Markdown>
+
+## Default
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+## Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## With icon
+
+<Canvas of={Stories.WithIcon} />

@@ -1,0 +1,10 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import webCss from '../../../themes/guidance/adapters/web-css.md?raw'
+
+<Meta title="Adapters/Web CSS" />
+
+<Markdown>
+  {resolveDocLinks(webCss, 'packages/themes/guidance/adapters/web-css.md')}
+</Markdown>

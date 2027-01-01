@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "status": "draft",
+  "patterns": [
+    {
+      "id": "action",
+      "summary": "A control the user presses: button, icon button, toolbar action.",
+      "examples": ["button", "icon-button", "toolbar-action"],
+      "variants": ["primary", "secondary", "tertiary"],
+      "tokens": [
+        {
+          "to": "container.padding-inline",
+          "range": [
+            "spacing.action.{variant}.small",
+            "spacing.action.{variant}.medium",
+            "spacing.action.{variant}.large"
+          ],
+          "default": "spacing.action.{variant}.large",
+          "why": "An action is wider than it is tall: inline padding is a choice between the spacing steps, and defaults to the large one."
+        },
+        {
+          "to": "container.padding-block",
+          "range": [
+            "spacing.action.{variant}.small",
+            "spacing.action.{variant}.medium",
+            "spacing.action.{variant}.large"
+          ],
+          "default": "spacing.action.{variant}.medium",
+          "why": "Block padding is a choice between the same steps, and defaults to the medium one."
+        },
+        {
+          "to": "container.height",
+          "range": [
+            "size.action.common.container.small",
+            "size.action.common.container.medium",
+            "size.action.common.container.large"
+          ],
+          "default": "size.action.common.container.medium",
+          "why": "The size of the action: one of the shared container heights, the same for every variant."
+        },
+        {
+          "to": "content.size",
+          "range": [
+            "size.action.common.content.small",
+            "size.action.common.content.medium",
+            "size.action.common.content.large"
+          ],
+          "default": "size.action.common.content.medium",
+          "why": "Icon size: one of the shared content sizes. It normally follows the container height."
+        }
+      ],
+      "useDirectly": [
+        {
+          "from": "color.action.{variant}",
+          "for": "Container, content and border colors in every state."
+        },
+        {
+          "from": "radius.action.{variant}",
+          "for": "Corner radius."
+        },
+        {
+          "from": "size.action.{variant}.border-width",
+          "for": "Border width in every state."
+        },
+        {
+          "from": "spacing.action.{variant}.content",
+          "for": "Space between an icon and a label."
+        }
+      ],
+      "openQuestions": [
+        "Are the padding steps (large inline, medium block) the intended defaults for every action, or only for buttons with a label?",
+        "Should the icon size follow the container height automatically (small with small, and so on) instead of being chosen separately?"
+      ]
+    },
+    {
+      "id": "field",
+      "summary": "An editable element: text input, text area, search box.",
+      "examples": ["input", "text-area", "search"],
+      "tokens": [],
+      "useDirectly": [
+        {
+          "from": "color.edition.field",
+          "for": "Fill, text, placeholder (content.muted) and border in every state."
+        },
+        {
+          "from": "radius.edition.field",
+          "for": "Corner radius of the field container."
+        },
+        {
+          "from": "spacing.edition.field",
+          "for": "Inline padding of the field container."
+        },
+        {
+          "from": "size.edition.field",
+          "for": "Border width and the medium container height."
+        },
+        {
+          "from": "color.feedback.error",
+          "for": "Border and message for an invalid value."
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "summary": "A field that opens a list of options: select, combobox, dropdown.",
+      "examples": ["select", "combobox", "dropdown"],
+      "tokens": [],
+      "useDirectly": [
+        {
+          "from": "color.edition.field",
+          "for": "The trigger is an editable field: fill, text, placeholder and border in every state."
+        },
+        {
+          "from": "radius.edition.field",
+          "for": "Corner radius and inline padding of the trigger, as for a field."
+        },
+        {
+          "from": "color.global.raised",
+          "for": "The popup sits above the page: its fill, border, and the text of group labels and separators."
+        },
+        {
+          "from": "popover",
+          "for": "Shadow that lifts the popup above the page."
+        },
+        {
+          "from": "color.action.tertiary",
+          "for": "Options behave like tertiary actions: fill and text in every state."
+        },
+        {
+          "from": "color.feedback.error",
+          "for": "Border and message for an invalid value."
+        }
+      ],
+      "openQuestions": [
+        "Should options get their own tokens (menu item) instead of reusing the tertiary action?"
+      ]
+    },
+    {
+      "id": "toggle",
+      "summary": "A control with an on and an off state: checkbox, radio, switch.",
+      "examples": ["checkbox", "radio", "switch"],
+      "tokens": [],
+      "useDirectly": [
+        {
+          "from": "color.action.toggle",
+          "for": "Box fill, mark and border for on and off in every state."
+        },
+        {
+          "from": "radius.selection",
+          "for": "Corner radius of the box."
+        },
+        {
+          "from": "size.selection",
+          "for": "Width and height of the box."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "summary": "An inert region on the page.",
+      "examples": [],
+      "tokens": [],
+      "useDirectly": [
+        {
+          "from": "color.global.raised",
+          "for": "Fill, text, muted text and border."
+        }
+      ],
+      "gaps": ["layout"],
+      "openQuestions": [
+        "Do cards need their own radius and spacing, or does layout stay outside the tokens?"
+      ]
+    },
+    {
+      "id": "popover",
+      "summary": "A region that opens above the page on demand: popup, dialog, tooltip.",
+      "examples": ["popup", "dialog", "tooltip"],
+      "tokens": [],
+      "useDirectly": [
+        {
+          "from": "color.global.raised",
+          "for": "Fill, text, muted text and border."
+        },
+        {
+          "from": "popover",
+          "for": "Shadow that lifts the region above the page."
+        }
+      ],
+      "gaps": ["layout"],
+      "openQuestions": [
+        "Do popovers need their own radius and spacing, or does layout stay outside the tokens?"
+      ]
+    },
+    {
+      "id": "feedback",
+      "summary": "A message about status: alert, banner, inline message, toast.",
+      "examples": ["alert", "banner", "inline-message", "toast"],
+      "variants": ["error", "success", "warning", "info"],
+      "tokens": [],
+      "useDirectly": [
+        {
+          "from": "color.feedback.{variant}",
+          "for": "Container, content and border."
+        }
+      ],
+      "openQuestions": [
+        "Only the default state exists. Are hover, active or disabled variants needed for dismissible messages?"
+      ]
+    }
+  ]
+}

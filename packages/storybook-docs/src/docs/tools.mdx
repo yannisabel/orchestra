@@ -1,0 +1,10 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+import { resolveDocLinks } from './resolve-doc-links'
+import cli from '../../../design-tokens-cli/README.md?raw'
+
+<Meta title="Tools/Design tokens CLI" />
+
+<Markdown>
+  {resolveDocLinks(cli, 'packages/design-tokens-cli/README.md')}
+</Markdown>
